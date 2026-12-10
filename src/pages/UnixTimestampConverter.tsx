@@ -79,7 +79,13 @@ export function UnixTimestampConverter() {
     },
     {
       label: 'Input Units',
-      value: parsedDate ? (parsedDate.isMilliseconds ? 'Milliseconds' : 'Seconds') : 'Invalid',
+      value: parsedDate
+        ? parsedDate.isHex
+          ? 'Hexadecimal'
+          : parsedDate.isMilliseconds
+            ? 'Milliseconds'
+            : 'Seconds'
+        : 'Invalid',
       icon: History,
     },
     {
@@ -97,11 +103,11 @@ export function UnixTimestampConverter() {
       <Breadcrumbs items={[{ label: 'Tools', to: '/' }, { label: 'Unix Timestamp Converter' }]} />
 
       <ToolHeader
-        title="Unix Timestamp"
+        title="Unix & Linux Timestamp"
         highlight="Converter"
-        description="Convert seconds and milliseconds to human dates in Local, UTC, and ISO 8601 formats, or generate Unix timestamps from any calendar date."
+        description="Convert 10-digit seconds, 13-digit milliseconds, or hexadecimal Unix epoch timestamps to Local, UTC, EST, CST, PST, and ISO 8601 dates."
         badges={[
-          { icon: ShieldCheck, label: 'Instant conversion' },
+          { icon: ShieldCheck, label: 'Sec / ms / hex' },
           { icon: Lock, label: 'Zero tracking' },
         ]}
       />
@@ -152,7 +158,7 @@ export function UnixTimestampConverter() {
             <div className="space-y-4">
               <div>
                 <label htmlFor="epoch-val" className="text-[10px] font-medium uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
-                  Unix Timestamp (seconds or ms)
+                  Unix / Linux Timestamp (sec, ms, or 0x hex)
                 </label>
                 <div className="mt-1.5 flex gap-2">
                   <input
@@ -210,10 +216,25 @@ export function UnixTimestampConverter() {
                     </div>
                   </div>
                   <div className="flex items-center justify-between border-t border-slate-200/60 pt-2 dark:border-slate-800/60">
+                    <span className="text-[11px] font-medium text-slate-500">Hexadecimal</span>
+                    <div className="flex items-center gap-1.5 font-mono text-slate-800 dark:text-slate-200">
+                      <span>{parsedDate.hex}</span>
+                      <CopyButton value={parsedDate.hex} variant="ghost" />
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between border-t border-slate-200/60 pt-2 dark:border-slate-800/60">
                     <span className="text-[11px] font-medium text-slate-500">Offset</span>
                     <span className="rounded bg-indigo-50 px-1.5 py-0.5 font-bold text-indigo-700 dark:bg-indigo-950/60 dark:text-cyan-300">
                       {parsedDate.relative}
                     </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 border-t border-slate-200/60 pt-2.5 dark:border-slate-800/60">
+                    {parsedDate.timezones.map((tz) => (
+                      <div key={tz.label} className="rounded border border-slate-200/80 bg-white px-2 py-1.5 dark:border-slate-800 dark:bg-slate-900">
+                        <span className="block text-[10px] font-medium text-slate-400">{tz.label}</span>
+                        <span className="font-mono text-[11px] text-slate-800 dark:text-slate-200">{tz.value}</span>
+                      </div>
+                    ))}
                   </div>
                 </div>
               ) : (

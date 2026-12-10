@@ -57,9 +57,9 @@ export const PAGE_META = {
     path: '/tools/sql-to-json-csv',
   },
   base64FileConverter: {
-    title: 'Base64 File & Image Converter — Encode & Decode Data URIs Locally',
+    title: 'Base64 to File Decoder & Encoder — Convert Data URIs Locally',
     description:
-      'Convert images, SVG, PDFs and text files to Base64 data URIs, or decode any Base64 string back to a file with a live preview. 100% in-browser, no uploads.',
+      'Decode Base64 strings back to downloadable files (PNG, SVG, PDF, ZIP, text) or encode any file to Base64 data URIs. 100% in-browser, zero uploads.',
     path: '/tools/base64-file-converter',
   },
   markdownTableGenerator: {
@@ -75,9 +75,9 @@ export const PAGE_META = {
     path: '/tools/uuid-generator',
   },
   urlParser: {
-    title: 'URL Parser & Query Inspector — Decode Parameters & URLs Online',
+    title: 'Parse URL Online — Query Parameter Inspector & Decoder',
     description:
-      'Inspect any URL: protocol, host, port, path, fragment and every query parameter. Edit params inline and copy the reassembled encoded or decoded URL. 100% in-browser.',
+      'Parse any URL online: inspect protocol, host, port, path, fragment and query parameters. Edit params inline and copy the encoded or decoded link. 100% in-browser.',
     path: '/tools/url-parser',
   },
   cronParser: {
@@ -93,9 +93,9 @@ export const PAGE_META = {
     path: '/tools/json-to-typescript',
   },
   unixTimestampConverter: {
-    title: 'Unix Timestamp Converter — Epoch to Human Date (Local & UTC) Online',
+    title: 'Unix & Linux Timestamp Converter — Epoch to UTC, EST, CST & Local',
     description:
-      'Convert seconds and milliseconds to human dates in Local, UTC, and ISO 8601, or turn dates into Unix epoch. Real-time live clock, 100% in-browser.',
+      'Convert 10-digit, 13-digit, and hexadecimal Unix/Linux epoch timestamps to UTC, EST, CST, PST, and ISO 8601 dates. Live current epoch clock, 100% in-browser.',
     path: '/tools/unix-timestamp-converter',
   },
   curlToCode: {

@@ -4,17 +4,29 @@ export interface FormattedDate {
   iso: string
   relative: string
   isMilliseconds: boolean
+  isHex: boolean
+  seconds: number
+  hex: string
+  timezones: Array<{ label: string; value: string }>
 }
+
+const QUICK_ZONES = [
+  { label: 'EST / EDT (New York)', timeZone: 'America/New_York' },
+  { label: 'CST / CDT (Chicago)', timeZone: 'America/Chicago' },
+  { label: 'PST / PDT (Los Angeles)', timeZone: 'America/Los_Angeles' },
+  { label: 'IST (India)', timeZone: 'Asia/Kolkata' },
+]
 
 export function formatTimestamp(rawInput: string | number): FormattedDate | null {
   const str = String(rawInput).trim()
   if (!str) return null
 
-  const num = Number(str)
-  if (isNaN(num)) return null
+  const isHex = /^0x[0-9a-f]+$/i.test(str) || (/[a-f]/i.test(str) && /^[0-9a-f]+$/i.test(str))
+  const num = isHex ? parseInt(str.replace(/^0x/i, ''), 16) : Number(str)
+  if (!Number.isFinite(num)) return null
 
   // If number has 12 or more digits, it's likely milliseconds; otherwise seconds
-  const isMs = Math.abs(num) >= 1e11
+  const isMs = !isHex && Math.abs(num) >= 1e11
   const ms = isMs ? num : num * 1000
 
   const d = new Date(ms)
@@ -36,6 +48,20 @@ export function formatTimestamp(rawInput: string | number): FormattedDate | null
     relative = days >= 0 ? `in ${days}d` : `${Math.abs(days)}d ago`
   }
 
+  const seconds = Math.floor(ms / 1000)
+  const timezones = QUICK_ZONES.map((z) => ({
+    label: z.label,
+    value: d.toLocaleString('en-US', {
+      timeZone: z.timeZone,
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    }),
+  }))
+
   return {
     local: d.toLocaleString(undefined, {
       weekday: 'short',
@@ -51,6 +77,10 @@ export function formatTimestamp(rawInput: string | number): FormattedDate | null
     iso: d.toISOString(),
     relative,
     isMilliseconds: isMs,
+    isHex,
+    seconds,
+    hex: `0x${(seconds >>> 0).toString(16)}`,
+    timezones,
   }
 }
 
