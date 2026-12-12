@@ -35,7 +35,9 @@ export function Home() {
   const location = useLocation()
   const heroSearchRef = useRef<HTMLInputElement>(null)
   const [searchParams] = useSearchParams()
-  const urlQuery = searchParams.get('q') ?? ''
+  const rawUrlQuery = searchParams.get('q') ?? ''
+  // Ignore unreplaced schema template placeholders so crawlers don't see an empty Soft 404 state.
+  const urlQuery = /^\{.*\}$/.test(rawUrlQuery.trim()) ? '' : rawUrlQuery
   const [query, setQuery] = useState(urlQuery)
   const [category, setCategory] = useState<CategoryFilter>('All')
 
