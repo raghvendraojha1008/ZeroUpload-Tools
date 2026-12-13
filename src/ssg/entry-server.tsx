@@ -27,6 +27,11 @@ import { JsonlToCsv } from '../pages/JsonlToCsv'
 import { HarSanitizer } from '../pages/HarSanitizer'
 import { SqlToTypescript } from '../pages/SqlToTypescript'
 import { HmacVerifier } from '../pages/HmacVerifier'
+import { PdfToolkit } from '../pages/PdfToolkit'
+import { ImageOptimizer } from '../pages/ImageOptimizer'
+import { CsvDiffMerge } from '../pages/CsvDiffMerge'
+import { InvoiceGenerator } from '../pages/InvoiceGenerator'
+import { OpenApiToTs } from '../pages/OpenApiToTs'
 
 const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/', element: <Home /> },
@@ -50,6 +55,11 @@ const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/tools/har-sanitizer', element: <HarSanitizer /> },
   { path: '/tools/sql-to-typescript', element: <SqlToTypescript /> },
   { path: '/tools/hmac-verifier', element: <HmacVerifier /> },
+  { path: '/tools/pdf-toolkit', element: <PdfToolkit /> },
+  { path: '/tools/image-optimizer', element: <ImageOptimizer /> },
+  { path: '/tools/csv-diff-merge', element: <CsvDiffMerge /> },
+  { path: '/tools/invoice-generator', element: <InvoiceGenerator /> },
+  { path: '/tools/openapi-to-ts', element: <OpenApiToTs /> },
   { path: '/privacy', element: <PrivacyPolicy /> },
   { path: '/terms', element: <TermsOfService /> },
   { path: '/about', element: <About /> },

@@ -9,16 +9,21 @@ import {
   FileJson2,
   FileKey2,
   FileSpreadsheet,
+  FileStack,
   Fingerprint,
+  GitCompareArrows,
   History,
+  Image,
   KeyRound,
   KeySquare,
   Link2,
+  ReceiptText,
   ShieldAlert,
   ShieldCheck,
   Table2,
   TableProperties,
   Terminal,
+  Workflow,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -237,6 +242,56 @@ export const TOOLS: Tool[] = [
     category: 'Security',
     icon: KeySquare,
     tags: ['hmac', 'sha256', 'webhook', 'stripe', 'github', 'shopify', 'signature', 'verify'],
+  },
+  {
+    id: 'pdf-toolkit',
+    name: 'PDF Merge, Split & Cleaner',
+    description:
+      'Merge multiple PDFs, split or delete pages, rotate sheets, and strip metadata locally with zero daily limits.',
+    href: '/tools/pdf-toolkit',
+    category: 'Data',
+    icon: FileStack,
+    tags: ['pdf', 'merge', 'split', 'delete pages', 'rotate', 'metadata', 'unlimited', 'free'],
+  },
+  {
+    id: 'image-optimizer',
+    name: 'Image Optimizer & EXIF Stripper',
+    description:
+      'Batch-convert PNG/JPEG to WebP, resize dimensions, and strip EXIF/GPS location tags in your browser.',
+    href: '/tools/image-optimizer',
+    category: 'Data',
+    icon: Image,
+    tags: ['image', 'webp', 'compress', 'resize', 'exif', 'gps', 'strip metadata', 'optimizer'],
+  },
+  {
+    id: 'csv-diff-merge',
+    name: 'CSV Smart Diff & VLOOKUP',
+    description:
+      'Compare two CSVs by ID/email key even when rows are reordered, or run a VLOOKUP Left/Inner Join locally.',
+    href: '/tools/csv-diff-merge',
+    category: 'Data',
+    icon: GitCompareArrows,
+    tags: ['csv', 'diff', 'compare', 'vlookup', 'merge', 'join', 'spreadsheet', 'excel'],
+  },
+  {
+    id: 'invoice-generator',
+    name: 'Zero-Watermark Invoice Generator',
+    description:
+      'Create clean, print-ready PDF invoices with zero watermarks, no sign-ups, and optional Stripe/PayPal fee pass-through.',
+    href: '/tools/invoice-generator',
+    category: 'Finance',
+    icon: ReceiptText,
+    tags: ['invoice', 'pdf', 'freelance', 'billing', 'no watermark', 'stripe', 'paypal', 'receipt'],
+  },
+  {
+    id: 'openapi-to-ts',
+    name: 'OpenAPI to TypeScript SDK',
+    description:
+      'Convert OpenAPI 3.x JSON specs into typed TypeScript fetch() clients, interfaces, and Zod schemas locally.',
+    href: '/tools/openapi-to-ts',
+    category: 'Dev',
+    icon: Workflow,
+    tags: ['openapi', 'swagger', 'typescript', 'sdk', 'fetch', 'zod', 'api', 'client'],
   },
 ]
 

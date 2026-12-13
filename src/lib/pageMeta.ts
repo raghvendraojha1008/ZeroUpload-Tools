@@ -140,6 +140,36 @@ export const PAGE_META = {
       'Compute and verify HMAC-SHA256/512 signatures and Stripe, GitHub, or Shopify webhook headers locally using WebCrypto without exposing signing secrets.',
     path: '/tools/hmac-verifier',
   },
+  pdfToolkit: {
+    title: 'Free Private PDF Merge, Split & Page Remover — Unlimited & No Watermark',
+    description:
+      'Merge PDFs, split or delete pages, rotate sheets, and strip PDF metadata locally in your browser. Unlimited tasks, zero watermarks, 0 server uploads.',
+    path: '/tools/pdf-toolkit',
+  },
+  imageOptimizer: {
+    title: 'Batch Image Optimizer & EXIF GPS Stripper — Convert PNG/JPEG to WebP',
+    description:
+      'Compress and convert unlimited images to WebP, JPEG, or PNG while stripping hidden EXIF and GPS location metadata locally in your browser.',
+    path: '/tools/image-optimizer',
+  },
+  csvDiffMerge: {
+    title: 'CSV Key-Based Diff & VLOOKUP Merge Tool — Compare Spreadsheets Locally',
+    description:
+      'Compare two CSV spreadsheets by ID or email key even when rows are reordered, or run a VLOOKUP Left/Inner Join locally with zero uploads.',
+    path: '/tools/csv-diff-merge',
+  },
+  invoiceGenerator: {
+    title: 'Zero-Watermark Freelance Invoice Generator — Free Clean PDF Invoices',
+    description:
+      'Create clean, watermark-free PDF invoices in your browser with no sign-up, multi-currency totals, tax/discounts, and optional Stripe/PayPal fee pass-through.',
+    path: '/tools/invoice-generator',
+  },
+  openApiToTs: {
+    title: 'OpenAPI / Swagger to TypeScript SDK & Zod Generator — 100% In-Browser',
+    description:
+      'Convert OpenAPI 3.x JSON specifications into typed TypeScript fetch() clients, interfaces, and Zod validation schemas locally with zero login.',
+    path: '/tools/openapi-to-ts',
+  },
   privacyPolicy: {
     title: 'Privacy Policy',
     description:

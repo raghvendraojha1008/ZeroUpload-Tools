@@ -72,6 +72,21 @@ const SqlToTypescript = lazy(() =>
 const HmacVerifier = lazy(() =>
   import('./pages/HmacVerifier').then((module) => ({ default: module.HmacVerifier })),
 )
+const PdfToolkit = lazy(() =>
+  import('./pages/PdfToolkit').then((module) => ({ default: module.PdfToolkit })),
+)
+const ImageOptimizer = lazy(() =>
+  import('./pages/ImageOptimizer').then((module) => ({ default: module.ImageOptimizer })),
+)
+const CsvDiffMerge = lazy(() =>
+  import('./pages/CsvDiffMerge').then((module) => ({ default: module.CsvDiffMerge })),
+)
+const InvoiceGenerator = lazy(() =>
+  import('./pages/InvoiceGenerator').then((module) => ({ default: module.InvoiceGenerator })),
+)
+const OpenApiToTs = lazy(() =>
+  import('./pages/OpenApiToTs').then((module) => ({ default: module.OpenApiToTs })),
+)
 const PrivacyPolicy = lazy(() =>
   import('./pages/PrivacyPolicy').then((module) => ({ default: module.PrivacyPolicy })),
 )
@@ -265,6 +280,46 @@ export function App() {
             element={
               <Suspense fallback={<RouteFallback />}>
                 <HmacVerifier />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/pdf-toolkit"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <PdfToolkit />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/image-optimizer"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <ImageOptimizer />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/csv-diff-merge"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <CsvDiffMerge />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/invoice-generator"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <InvoiceGenerator />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/openapi-to-ts"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <OpenApiToTs />
               </Suspense>
             }
           />
