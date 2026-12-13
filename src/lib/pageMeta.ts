@@ -110,6 +110,36 @@ export const PAGE_META = {
       'Generate SHA-256, SHA-512, SHA-384, SHA-1, and MD5 hashes for text and files locally using the native WebCrypto API. Checksum verification with zero server uploads.',
     path: '/tools/hash-generator',
   },
+  envConverter: {
+    title: '.env File Converter & Secret Masker — .env.example, JSON, YAML & Zod',
+    description:
+      'Convert .env files into masked .env.example templates, JSON, Docker Compose YAML, TypeScript interfaces, or Zod schemas locally with zero credential leaks.',
+    path: '/tools/env-converter',
+  },
+  jsonlToCsv: {
+    title: 'JSONL / NDJSON to CSV & JSON Converter — Flatten Logs Locally',
+    description:
+      'Convert JSONL and NDJSON files into flattened, Excel-ready CSV or JSON arrays in your browser. Skips broken lines, handles nested objects, zero uploads.',
+    path: '/tools/jsonl-to-csv',
+  },
+  harSanitizer: {
+    title: 'HAR File Sanitizer & Secret Scrubber — Strip Tokens & Cookies Locally',
+    description:
+      'Scrub Authorization headers, session cookies, API keys, and query secrets from browser .har captures before sharing. 100% in-browser, zero uploads.',
+    path: '/tools/har-sanitizer',
+  },
+  sqlToTypescript: {
+    title: 'SQL CREATE TABLE to TypeScript, Zod & Prisma Converter Online',
+    description:
+      'Convert PostgreSQL, MySQL, and SQLite CREATE TABLE DDL statements into TypeScript interfaces, Zod schemas, or Prisma models in your browser.',
+    path: '/tools/sql-to-typescript',
+  },
+  hmacVerifier: {
+    title: 'HMAC & Webhook Signature Verifier — Stripe, GitHub & Shopify Online',
+    description:
+      'Compute and verify HMAC-SHA256/512 signatures and Stripe, GitHub, or Shopify webhook headers locally using WebCrypto without exposing signing secrets.',
+    path: '/tools/hmac-verifier',
+  },
   privacyPolicy: {
     title: 'Privacy Policy',
     description:

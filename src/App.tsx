@@ -57,6 +57,21 @@ const CurlToCode = lazy(() =>
 const HashGenerator = lazy(() =>
   import('./pages/HashGenerator').then((module) => ({ default: module.HashGenerator })),
 )
+const EnvConverter = lazy(() =>
+  import('./pages/EnvConverter').then((module) => ({ default: module.EnvConverter })),
+)
+const JsonlToCsv = lazy(() =>
+  import('./pages/JsonlToCsv').then((module) => ({ default: module.JsonlToCsv })),
+)
+const HarSanitizer = lazy(() =>
+  import('./pages/HarSanitizer').then((module) => ({ default: module.HarSanitizer })),
+)
+const SqlToTypescript = lazy(() =>
+  import('./pages/SqlToTypescript').then((module) => ({ default: module.SqlToTypescript })),
+)
+const HmacVerifier = lazy(() =>
+  import('./pages/HmacVerifier').then((module) => ({ default: module.HmacVerifier })),
+)
 const PrivacyPolicy = lazy(() =>
   import('./pages/PrivacyPolicy').then((module) => ({ default: module.PrivacyPolicy })),
 )
@@ -210,6 +225,46 @@ export function App() {
             element={
               <Suspense fallback={<RouteFallback />}>
                 <HashGenerator />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/env-converter"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <EnvConverter />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/jsonl-to-csv"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <JsonlToCsv />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/har-sanitizer"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <HarSanitizer />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/sql-to-typescript"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <SqlToTypescript />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/hmac-verifier"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <HmacVerifier />
               </Suspense>
             }
           />

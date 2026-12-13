@@ -22,6 +22,11 @@ import { JsonToTypescript } from '../pages/JsonToTypescript'
 import { UnixTimestampConverter } from '../pages/UnixTimestampConverter'
 import { CurlToCode } from '../pages/CurlToCode'
 import { HashGenerator } from '../pages/HashGenerator'
+import { EnvConverter } from '../pages/EnvConverter'
+import { JsonlToCsv } from '../pages/JsonlToCsv'
+import { HarSanitizer } from '../pages/HarSanitizer'
+import { SqlToTypescript } from '../pages/SqlToTypescript'
+import { HmacVerifier } from '../pages/HmacVerifier'
 
 const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/', element: <Home /> },
@@ -40,6 +45,11 @@ const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/tools/unix-timestamp-converter', element: <UnixTimestampConverter /> },
   { path: '/tools/curl-to-code', element: <CurlToCode /> },
   { path: '/tools/hash-generator', element: <HashGenerator /> },
+  { path: '/tools/env-converter', element: <EnvConverter /> },
+  { path: '/tools/jsonl-to-csv', element: <JsonlToCsv /> },
+  { path: '/tools/har-sanitizer', element: <HarSanitizer /> },
+  { path: '/tools/sql-to-typescript', element: <SqlToTypescript /> },
+  { path: '/tools/hmac-verifier', element: <HmacVerifier /> },
   { path: '/privacy', element: <PrivacyPolicy /> },
   { path: '/terms', element: <TermsOfService /> },
   { path: '/about', element: <About /> },
