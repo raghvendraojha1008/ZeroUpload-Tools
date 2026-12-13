@@ -48,6 +48,8 @@ const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/tools/cron-parser', element: <CronParser /> },
   { path: '/tools/json-to-typescript', element: <JsonToTypescript /> },
   { path: '/tools/unix-timestamp-converter', element: <UnixTimestampConverter /> },
+  { path: '/tools/linux-timestamp-converter', element: <UnixTimestampConverter variant="linux" /> },
+  { path: '/tools/epoch-to-utc', element: <UnixTimestampConverter variant="utc" /> },
   { path: '/tools/curl-to-code', element: <CurlToCode /> },
   { path: '/tools/hash-generator', element: <HashGenerator /> },
   { path: '/tools/env-converter', element: <EnvConverter /> },

@@ -228,6 +228,22 @@ export function App() {
             }
           />
           <Route
+            path="tools/linux-timestamp-converter"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <UnixTimestampConverter variant="linux" />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/epoch-to-utc"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <UnixTimestampConverter variant="utc" />
+              </Suspense>
+            }
+          />
+          <Route
             path="tools/curl-to-code"
             element={
               <Suspense fallback={<RouteFallback />}>

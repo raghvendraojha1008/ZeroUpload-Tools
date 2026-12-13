@@ -35,8 +35,41 @@ const APP_SCHEMA = buildAppSchema({
   ],
 })
 
-export function UnixTimestampConverter() {
-  usePageMeta(PAGE_META.unixTimestampConverter)
+export type TimestampVariant = 'default' | 'linux' | 'utc'
+
+const VARIANT_COPY: Record<
+  TimestampVariant,
+  { meta: (typeof PAGE_META)['unixTimestampConverter' | 'linuxTimestampConverter' | 'epochToUtc']; crumb: string; title: string; highlight: string; description: string }
+> = {
+  default: {
+    meta: PAGE_META.unixTimestampConverter,
+    crumb: 'Unix Timestamp Converter',
+    title: 'Unix & Linux Timestamp',
+    highlight: 'Converter',
+    description:
+      'Convert 10-digit seconds, 13-digit milliseconds, or hexadecimal Unix epoch timestamps to Local, UTC, EST, CST, PST, and ISO 8601 dates.',
+  },
+  linux: {
+    meta: PAGE_META.linuxTimestampConverter,
+    crumb: 'Linux Timestamp Converter',
+    title: 'Linux & POSIX Timestamp',
+    highlight: 'Converter',
+    description:
+      'Convert Linux kernel & POSIX epoch timestamps (10-digit seconds, 13-digit milliseconds, or 0x hex) to human-readable dates and back locally.',
+  },
+  utc: {
+    meta: PAGE_META.epochToUtc,
+    crumb: 'Unix Epoch to UTC',
+    title: 'Unix Epoch to UTC',
+    highlight: '& ISO 8601 Converter',
+    description:
+      'Convert Unix epoch timestamps directly to UTC / GMT and ISO 8601 time, inspect live current epoch seconds, and convert UTC calendar dates to epoch.',
+  },
+}
+
+export function UnixTimestampConverter({ variant = 'default' }: { variant?: TimestampVariant }) {
+  const copy = VARIANT_COPY[variant]
+  usePageMeta(copy.meta)
 
   const [currentMs, setCurrentMs] = useState(1795340000000)
   const [isLive, setIsLive] = useState(true)
@@ -49,7 +82,7 @@ export function UnixTimestampConverter() {
   const [hour, setHour] = useState(now.getHours())
   const [minute, setMinute] = useState(now.getMinutes())
   const [second, setSecond] = useState(now.getSeconds())
-  const [isUtcMode, setIsUtcMode] = useState(false)
+  const [isUtcMode, setIsUtcMode] = useState(variant === 'utc')
 
   useEffect(() => {
     if (typeof window === 'undefined') return
@@ -100,12 +133,12 @@ export function UnixTimestampConverter() {
       <JsonLd id="unix-timestamp-app-schema" data={APP_SCHEMA} />
       <JsonLd id="unix-timestamp-faq-schema" data={FAQ_SCHEMA} />
 
-      <Breadcrumbs items={[{ label: 'Tools', to: '/' }, { label: 'Unix Timestamp Converter' }]} />
+      <Breadcrumbs items={[{ label: 'Tools', to: '/' }, { label: copy.crumb }]} />
 
       <ToolHeader
-        title="Unix & Linux Timestamp"
-        highlight="Converter"
-        description="Convert 10-digit seconds, 13-digit milliseconds, or hexadecimal Unix epoch timestamps to Local, UTC, EST, CST, PST, and ISO 8601 dates."
+        title={copy.title}
+        highlight={copy.highlight}
+        description={copy.description}
         badges={[
           { icon: ShieldCheck, label: 'Sec / ms / hex' },
           { icon: Lock, label: 'Zero tracking' },

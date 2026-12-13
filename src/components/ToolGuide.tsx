@@ -2,6 +2,7 @@ import { Check, ShieldCheck } from 'lucide-react'
 import { FaqAccordion, type FaqItem } from './FaqAccordion'
 import { AdSlot } from './AdSlot'
 import { RelatedTools } from './RelatedTools'
+import { SupportBanner } from './SupportBanner'
 import type { ToolCategory } from '../lib/tools'
 
 export interface GuideStep {
@@ -144,6 +145,8 @@ export function ToolGuide({
           </div>
         </div>
       </div>
+
+      <SupportBanner category={category} />
 
       {toolId && <RelatedTools currentToolId={toolId} category={category} />}
     </section>

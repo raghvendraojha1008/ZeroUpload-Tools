@@ -98,6 +98,18 @@ export const PAGE_META = {
       'Convert 10-digit, 13-digit, and hexadecimal Unix/Linux epoch timestamps to UTC, EST, CST, PST, and ISO 8601 dates. Live current epoch clock, 100% in-browser.',
     path: '/tools/unix-timestamp-converter',
   },
+  linuxTimestampConverter: {
+    title: 'Linux Timestamp Converter — POSIX Epoch to Human Date & Time Online',
+    description:
+      'Convert Linux & POSIX timestamps (seconds, milliseconds, or hex) to human-readable local, UTC, and ISO 8601 dates — or convert any date back to Linux time.',
+    path: '/tools/linux-timestamp-converter',
+  },
+  epochToUtc: {
+    title: 'Unix Epoch to UTC Converter — Instant Current Epoch & GMT/ISO Time',
+    description:
+      'Convert any Unix epoch timestamp to exact UTC / GMT and ISO 8601 time, or convert UTC dates back into epoch seconds and milliseconds locally.',
+    path: '/tools/epoch-to-utc',
+  },
   curlToCode: {
     title: 'cURL to Code Converter — JavaScript Fetch, Axios, Python & Go Online',
     description:
