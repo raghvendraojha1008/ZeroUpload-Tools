@@ -22,6 +22,7 @@ import { FAQ_ITEMS, PRIVACY_INTRO, PRIVACY_POINTS, STEPS } from '../features/sca
 import {
   applyScanEnhancement,
   exportMultiPageScanPdf,
+  exportScanJpegUnderKb,
   type ScanPreset,
 } from '../features/scan-enhancer/enhance'
 import { PAGE_META } from '../lib/pageMeta'
@@ -137,6 +138,27 @@ export function ScanEnhancer() {
     link.href = canvasRef.current.toDataURL('image/png')
     link.click()
     toast('Downloaded clean PNG scan')
+  }
+
+  async function downloadActiveJpeg() {
+    if (!activePage) return
+    setExporting(true)
+    try {
+      const { blob, sizeKb } = await exportScanJpegUnderKb(
+        activePage.img,
+        { preset, brightness, contrast, sharpen, rotate90, straightenDeg },
+        targetKb,
+      )
+      const url = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.download = `scan-${activePage.name.replace(/\.[^.]+$/, '')}.jpg`
+      link.href = url
+      link.click()
+      setTimeout(() => URL.revokeObjectURL(url), 1000)
+      toast(`Downloaded JPEG (${sizeKb} KB)`)
+    } finally {
+      setExporting(false)
+    }
   }
 
   async function downloadCombinedPdf() {
@@ -338,6 +360,9 @@ export function ScanEnhancer() {
                   </button>
                   <button type="button" onClick={downloadActivePng} className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
                     <Download className="size-3.5" /> Download Current Page PNG
+                  </button>
+                  <button type="button" disabled={exporting} onClick={downloadActiveJpeg} className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+                    <Download className="size-3.5" /> {targetKb ? `Download JPEG (< ${targetKb} KB)` : 'Download Current Page JPEG'}
                   </button>
                 </div>
               )}

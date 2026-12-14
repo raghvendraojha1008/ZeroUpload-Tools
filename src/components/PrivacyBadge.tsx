@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Lock, ShieldCheck } from 'lucide-react'
+import { Lock, ShieldCheck, Trash2 } from 'lucide-react'
 import { cn } from '../lib/cn'
 
 interface NetworkState {
@@ -20,6 +20,22 @@ const EMPTY: NetworkState = { external: 0, uploads: 0 }
 export function PrivacyBadge() {
   const [state, setState] = useState<NetworkState>(EMPTY)
   const [open, setOpen] = useState(false)
+  const [cleared, setCleared] = useState(false)
+
+  function clearLocalDrafts() {
+    try {
+      const toDelete: string[] = []
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i)
+        if (k && k.startsWith('cdt-')) toDelete.push(k)
+      }
+      toDelete.forEach((k) => localStorage.removeItem(k))
+      setCleared(true)
+      setTimeout(() => setCleared(false), 2000)
+    } catch {
+      /* ignore storage errors */
+    }
+  }
 
   useEffect(() => {
     const origin = window.location.origin
@@ -134,6 +150,14 @@ export function PrivacyBadge() {
             Counted since this page loaded, with fetch, XHR and beacon patched locally. Same-origin
             asset loads are the site’s own files, not data leaving your device.
           </p>
+          <button
+            type="button"
+            onClick={clearLocalDrafts}
+            className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-medium text-slate-700 transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-rose-700 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
+          >
+            <Trash2 className="size-3" />
+            {cleared ? 'Local drafts & history cleared!' : 'Clear saved drafts & history'}
+          </button>
         </div>
       ) : null}
 

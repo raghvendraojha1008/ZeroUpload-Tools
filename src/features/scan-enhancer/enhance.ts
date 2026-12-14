@@ -142,3 +142,43 @@ export async function exportMultiPageScanPdf(
 
   return latest
 }
+
+/**
+ * Exports a single enhanced page as a JPEG blob compressed under `maxKb` if provided.
+ */
+export async function exportScanJpegUnderKb(
+  img: HTMLImageElement,
+  options: EnhanceOptions,
+  maxKb?: number,
+): Promise<{ blob: Blob; sizeKb: number }> {
+  const offscreen = document.createElement('canvas')
+  const attempts =
+    maxKb && maxKb > 0
+      ? [
+          { scale: 1, quality: 0.9 },
+          { scale: 1, quality: 0.7 },
+          { scale: 0.85, quality: 0.55 },
+          { scale: 0.65, quality: 0.45 },
+          { scale: 0.5, quality: 0.35 },
+          { scale: 0.35, quality: 0.3 },
+        ]
+      : [{ scale: 1, quality: 0.92 }]
+
+  const maxBytes = (maxKb ?? 0) * 1024
+  let latestBlob: Blob | null = null
+
+  for (const attempt of attempts) {
+    applyScanEnhancement(img, offscreen, options, attempt.scale)
+    latestBlob = await new Promise<Blob>((resolve, reject) => {
+      offscreen.toBlob(
+        (b) => (b ? resolve(b) : reject(new Error('JPEG encode failed'))),
+        'image/jpeg',
+        attempt.quality,
+      )
+    })
+    if (!maxBytes || latestBlob.size <= maxBytes) break
+  }
+
+  const finalBlob = latestBlob!
+  return { blob: finalBlob, sizeKb: Number((finalBlob.size / 1024).toFixed(1)) }
+}
