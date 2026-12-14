@@ -183,9 +183,9 @@ export const PAGE_META = {
     path: '/tools/openapi-to-ts',
   },
   scanEnhancer: {
-    title: 'Document & Receipt Scan Enhancer — Clean White-Background PDF Locally',
+    title: 'Multi-Page Document Scan Enhancer — Clean PDF Under 100KB / 200KB Locally',
     description:
-      'Turn smartphone photos of receipts, IDs, and documents into crisp black-and-white scans and clean PDFs locally with zero CamScanner watermarks.',
+      'Turn smartphone photos into crisp white-background multi-page PDFs with straighten controls and automatic under-100KB/200KB portal compression. Zero watermarks.',
     path: '/tools/scan-enhancer',
   },
   imageRedactor: {

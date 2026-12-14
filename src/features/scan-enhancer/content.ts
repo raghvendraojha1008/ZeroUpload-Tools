@@ -3,36 +3,41 @@ import type { GuideStep } from '../../components/ToolGuide'
 
 export const STEPS: GuideStep[] = [
   {
-    title: 'Drop a photo of a document, receipt, or whiteboard',
-    body: 'Load any smartphone photo or scan directly from your device — nothing is uploaded to any cloud server.',
+    title: 'Drop one or multiple document photos',
+    body: 'Load single or multi-page smartphone photos (IDs, receipts, tax forms, contracts) and reorder pages in your queue locally.',
   },
   {
-    title: 'Apply Document B&W or Magic Color preset',
-    body: 'Whiten shadows, boost ink contrast, and sharpen text using local pixel processing.',
+    title: 'Straighten, rotate, and enhance contrast',
+    body: 'Use 90° rotate, fine straighten (-15° to +15°), and Document B&W or Magic Color presets to whiten shadows and sharpen ink.',
   },
   {
-    title: 'Download clean PNG or PDF',
-    body: 'Export an unwatermarked PNG or clean PDF ready for tax filings, expense reports, or ID submissions.',
+    title: 'Export clean PDF under exact portal KB limits',
+    body: 'Pick an optional Target Max Size (100 KB, 200 KB, 500 KB, or 1 MB) to automatically compress your multi-page PDF for government, visa, or job portals.',
   },
 ]
 
 export const PRIVACY_INTRO =
-  'Receipts, passports, tax documents, and signed contracts should never be uploaded to mobile scanner clouds just to whiten a dark background.'
+  'Receipts, passports, tax documents, and signed contracts should never be uploaded to mobile scanner clouds just to whiten a dark background or shrink file size.'
 
 export const PRIVACY_POINTS = [
-  'Pixel contrast, shadow whitening, and PDF wrapping run 100% locally in your browser.',
+  'Multi-page PDF assembly, straightening, and KB compression run 100% locally in your browser.',
   'No CamScanner watermarks, no logins, and zero daily scan limits.',
   'EXIF and GPS location tags are stripped automatically on export.',
 ]
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: 'Does this add watermarks to scanned PDFs or images?',
-    answer: 'Never. Every PNG and PDF export is 100% clean with zero watermarks or branding.',
+    question: 'How does Target Max Size (e.g. Under 200 KB) work?',
+    answer:
+      'When you select a KB limit like 100 KB or 200 KB, the exporter iteratively tunes JPEG compression and resolution inside your browser until the resulting PDF fits under your portal limit.',
   },
   {
-    question: 'Are my receipts or ID photos uploaded anywhere?',
+    question: 'Can I combine multiple scanned photos into one PDF?',
     answer:
-      'No. All canvas pixel adjustments and PDF generation run inside your browser tab with zero network requests.',
+      'Yes. Drop multiple photos, arrange their order with the up/down arrows, and click Export PDF to combine every enhanced page into one clean document.',
+  },
+  {
+    question: 'Does this add watermarks to scanned PDFs or images?',
+    answer: 'Never. Every PNG and PDF export is 100% clean with zero watermarks or branding.',
   },
 ]

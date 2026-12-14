@@ -1,26 +1,44 @@
+import { PDFDocument } from 'pdf-lib'
+
 export type ScanPreset = 'original' | 'document-bw' | 'magic-color' | 'high-contrast'
 
 export interface EnhanceOptions {
   preset: ScanPreset
-  brightness: number // -100 to 100
-  contrast: number // -100 to 100
+  brightness: number // -60 to 60
+  contrast: number // -60 to 60
   sharpen: boolean
+  rotate90: 0 | 90 | 180 | 270
+  straightenDeg: number // -15 to 15
 }
 
 export function applyScanEnhancement(
   source: HTMLImageElement,
   canvas: HTMLCanvasElement,
   options: EnhanceOptions,
+  scale = 1,
 ) {
-  const w = source.naturalWidth
-  const h = source.naturalHeight
-  canvas.width = w
-  canvas.height = h
+  const rad90 = (options.rotate90 * Math.PI) / 180
+  const swap = options.rotate90 === 90 || options.rotate90 === 270
+  const baseW = Math.max(1, Math.round((swap ? source.naturalHeight : source.naturalWidth) * scale))
+  const baseH = Math.max(1, Math.round((swap ? source.naturalWidth : source.naturalHeight) * scale))
+
+  canvas.width = baseW
+  canvas.height = baseH
   const ctx = canvas.getContext('2d')
   if (!ctx) return
 
-  ctx.drawImage(source, 0, 0, w, h)
-  const imgData = ctx.getImageData(0, 0, w, h)
+  ctx.fillStyle = '#ffffff'
+  ctx.fillRect(0, 0, baseW, baseH)
+
+  ctx.save()
+  ctx.translate(baseW / 2, baseH / 2)
+  ctx.rotate(rad90 + (options.straightenDeg * Math.PI) / 180)
+  const drawW = Math.round(source.naturalWidth * scale)
+  const drawH = Math.round(source.naturalHeight * scale)
+  ctx.drawImage(source, -drawW / 2, -drawH / 2, drawW, drawH)
+  ctx.restore()
+
+  const imgData = ctx.getImageData(0, 0, baseW, baseH)
   const data = imgData.data
 
   const presetContrast =
@@ -49,7 +67,6 @@ export function applyScanEnhancement(
 
     if (options.preset === 'document-bw') {
       const lum = 0.299 * r + 0.587 * g + 0.114 * b
-      // Clean white paper background while keeping ink crisp
       const val = lum > 175 ? 255 : lum < 85 ? 12 : lum
       r = g = b = val
     }
@@ -68,4 +85,60 @@ export function applyScanEnhancement(
     ctx.globalCompositeOperation = 'source-over'
     ctx.globalAlpha = 1
   }
+}
+
+async function buildPdfAtQuality(
+  images: HTMLImageElement[],
+  options: EnhanceOptions,
+  quality: number,
+  scale: number,
+): Promise<Uint8Array> {
+  const pdfDoc = await PDFDocument.create()
+  const offscreen = document.createElement('canvas')
+
+  for (const img of images) {
+    applyScanEnhancement(img, offscreen, options, scale)
+    const dataUrl = offscreen.toDataURL('image/jpeg', quality)
+    const res = await fetch(dataUrl)
+    const jpgBytes = await res.arrayBuffer()
+    const embedded = await pdfDoc.embedJpg(jpgBytes)
+    const page = pdfDoc.addPage([embedded.width, embedded.height])
+    page.drawImage(embedded, { x: 0, y: 0, width: embedded.width, height: embedded.height })
+  }
+
+  return pdfDoc.save()
+}
+
+/**
+ * Exports all queued scan pages into a single clean PDF, optionally compressing
+ * quality and resolution until total file size fits under `maxKb`.
+ */
+export async function exportMultiPageScanPdf(
+  images: HTMLImageElement[],
+  options: EnhanceOptions,
+  maxKb?: number,
+): Promise<Uint8Array> {
+  if (!maxKb || maxKb <= 0) {
+    return buildPdfAtQuality(images, options, 0.9, 1)
+  }
+
+  const maxBytes = maxKb * 1024
+  const attempts: Array<{ scale: number; quality: number }> = [
+    { scale: 1, quality: 0.85 },
+    { scale: 1, quality: 0.65 },
+    { scale: 0.8, quality: 0.55 },
+    { scale: 0.65, quality: 0.45 },
+    { scale: 0.5, quality: 0.35 },
+    { scale: 0.35, quality: 0.3 },
+  ]
+
+  let latest = await buildPdfAtQuality(images, options, 0.85, 1)
+  if (latest.byteLength <= maxBytes) return latest
+
+  for (const attempt of attempts.slice(1)) {
+    latest = await buildPdfAtQuality(images, options, attempt.quality, attempt.scale)
+    if (latest.byteLength <= maxBytes) return latest
+  }
+
+  return latest
 }
