@@ -5,10 +5,13 @@ import { Header } from './Header'
 import { Footer } from './Footer'
 import { PrivacyBadge } from './PrivacyBadge'
 import { ToastProvider } from './Toast'
+import { CommandPalette } from './CommandPalette'
 import { useTheme } from '../lib/useTheme'
+import { useTrackRecentTool } from '../lib/useRecentTools'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
+  useTrackRecentTool()
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' })
@@ -30,6 +33,7 @@ export function Layout() {
         </main>
         <Footer />
         <PrivacyBadge />
+        <CommandPalette />
       </div>
     </ToastProvider>
   )

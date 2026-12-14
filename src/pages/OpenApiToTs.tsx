@@ -13,6 +13,7 @@ import { convertOpenApi, type OpenApiTarget } from '../features/openapi-to-ts/op
 import { triggerDownload } from '../lib/download'
 import { PAGE_META } from '../lib/pageMeta'
 import { usePageMeta } from '../lib/usePageMeta'
+import { usePersistedState } from '../lib/usePersistedState'
 import { cn } from '../lib/cn'
 
 const SAMPLE_SPEC = JSON.stringify(
@@ -86,7 +87,7 @@ export function OpenApiToTs() {
   const toast = useToast()
   usePageMeta(PAGE_META.openApiToTs)
 
-  const [specInput, setSpecInput] = useState(SAMPLE_SPEC)
+  const [specInput, setSpecInput] = usePersistedState('cdt-openapi-input', SAMPLE_SPEC)
   const [target, setTarget] = useState<OpenApiTarget>('typescript-client')
 
   const result = useMemo(() => convertOpenApi(specInput, target), [specInput, target])

@@ -15,6 +15,7 @@ import { jsonlToCsv, parseJsonl } from '../features/jsonl-to-csv/jsonl'
 import { triggerDownload } from '../lib/download'
 import { PAGE_META } from '../lib/pageMeta'
 import { usePageMeta } from '../lib/usePageMeta'
+import { usePersistedState } from '../lib/usePersistedState'
 import { cn } from '../lib/cn'
 
 const SAMPLE_JSONL = `{"id": "batch_1", "model": "gpt-4o", "usage": {"prompt_tokens": 120, "completion_tokens": 45}, "status": "ok"}
@@ -38,7 +39,7 @@ export function JsonlToCsv() {
   const toast = useToast()
   usePageMeta(PAGE_META.jsonlToCsv)
 
-  const [input, setInput] = useState(SAMPLE_JSONL)
+  const [input, setInput] = usePersistedState('cdt-jsonl-input', SAMPLE_JSONL)
   const [fileName, setFileName] = useState<string | null>(null)
   const [flattenNested, setFlattenNested] = useState(true)
   const [includeBom, setIncludeBom] = useState(true)

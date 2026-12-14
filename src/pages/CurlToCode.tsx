@@ -18,6 +18,7 @@ import { curlToCode, type CodeLanguage } from '../features/curl-to-code/parser'
 import { FAQ_ITEMS, PRIVACY_INTRO, PRIVACY_POINTS, STEPS } from '../features/curl-to-code/content'
 import { PAGE_META } from '../lib/pageMeta'
 import { usePageMeta } from '../lib/usePageMeta'
+import { usePersistedState } from '../lib/usePersistedState'
 import { triggerDownload } from '../lib/download'
 import { cn } from '../lib/cn'
 
@@ -51,7 +52,7 @@ export function CurlToCode() {
   const toast = useToast()
   usePageMeta(PAGE_META.curlToCode)
 
-  const [input, setInput] = useState(SAMPLE_CURL)
+  const [input, setInput] = usePersistedState('cdt-curl-input', SAMPLE_CURL)
   const [lang, setLang] = useState<CodeLanguage>('fetch')
 
   const codeOutput = useMemo(() => {

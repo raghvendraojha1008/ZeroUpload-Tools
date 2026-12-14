@@ -21,6 +21,7 @@ import { jsonToCode, type GeneratorTarget } from '../features/json-to-typescript
 import { FAQ_ITEMS, PRIVACY_INTRO, PRIVACY_POINTS, STEPS } from '../features/json-to-typescript/content'
 import { PAGE_META } from '../lib/pageMeta'
 import { usePageMeta } from '../lib/usePageMeta'
+import { usePersistedState } from '../lib/usePersistedState'
 import { triggerDownload } from '../lib/download'
 import { cn } from '../lib/cn'
 
@@ -61,8 +62,8 @@ export function JsonToTypescript() {
   const toast = useToast()
   usePageMeta(PAGE_META.jsonToTypescript)
 
-  const [input, setInput] = useState(SAMPLE_JSON)
-  const [rootName, setRootName] = useState('UserResponse')
+  const [input, setInput] = usePersistedState('cdt-json-to-ts-input', SAMPLE_JSON)
+  const [rootName, setRootName] = usePersistedState('cdt-json-to-ts-root', 'UserResponse')
   const [target, setTarget] = useState<GeneratorTarget>('interfaces')
   const [exportTypes, setExportTypes] = useState(true)
   const [readonlyFields, setReadonlyFields] = useState(false)

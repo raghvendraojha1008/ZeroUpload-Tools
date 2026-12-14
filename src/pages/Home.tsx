@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useLocation, useSearchParams } from 'react-router-dom'
-import { Gauge, Search, ShieldCheck, X, Zap } from 'lucide-react'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
+import { Clock, Gauge, Search, ShieldCheck, X, Zap } from 'lucide-react'
 import { CATEGORIES, TOOLS, matchesTool, type CategoryFilter } from '../lib/tools'
 import { JsonLd } from '../components/FaqAccordion'
 import { ToolCard } from '../components/ToolCard'
 import { PAGE_META } from '../lib/pageMeta'
 import { buildWebSiteSchema } from '../lib/schema'
 import { usePageMeta } from '../lib/usePageMeta'
+import { useRecentTools } from '../lib/useRecentTools'
 import { cn } from '../lib/cn'
 
 const WEBSITE_SCHEMA = buildWebSiteSchema()
@@ -34,6 +35,7 @@ export function Home() {
 
   const location = useLocation()
   const heroSearchRef = useRef<HTMLInputElement>(null)
+  const recentTools = useRecentTools()
   const [searchParams] = useSearchParams()
   const rawUrlQuery = searchParams.get('q') ?? ''
   // Ignore unreplaced schema template placeholders so crawlers don't see an empty Soft 404 state.
@@ -120,6 +122,30 @@ export function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+        {!isFiltered && recentTools.length > 0 && (
+          <div className="mb-8 rounded-xl border border-slate-200 bg-white/80 p-4 dark:border-slate-800 dark:bg-slate-900/50">
+            <div className="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
+              <Clock className="size-3.5 text-indigo-500 dark:text-cyan-400" />
+              <span>Recently used on this device</span>
+            </div>
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              {recentTools.map((tool) => {
+                const Icon = tool.icon
+                return (
+                  <Link
+                    key={tool.id}
+                    to={tool.href}
+                    className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-800 transition hover:border-indigo-400 hover:bg-indigo-50/50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-500/50"
+                  >
+                    <Icon className="size-3.5 text-indigo-600 dark:text-cyan-400" />
+                    {tool.name}
+                  </Link>
+                )
+              })}
+            </div>
+          </div>
+        )}
+
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="text-lg font-semibold tracking-tight">Tools directory</h2>

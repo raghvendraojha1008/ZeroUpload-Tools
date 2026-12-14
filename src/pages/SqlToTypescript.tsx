@@ -14,6 +14,7 @@ import { parseCreateTables, sqlToCode, type SqlOutputTarget } from '../features/
 import { triggerDownload } from '../lib/download'
 import { PAGE_META } from '../lib/pageMeta'
 import { usePageMeta } from '../lib/usePageMeta'
+import { usePersistedState } from '../lib/usePersistedState'
 import { cn } from '../lib/cn'
 
 const SAMPLE_SQL = `CREATE TABLE users (
@@ -49,7 +50,7 @@ export function SqlToTypescript() {
   const toast = useToast()
   usePageMeta(PAGE_META.sqlToTypescript)
 
-  const [sql, setSql] = useState(SAMPLE_SQL)
+  const [sql, setSql] = usePersistedState('cdt-sql-to-ts-input', SAMPLE_SQL)
   const [target, setTarget] = useState<SqlOutputTarget>('typescript')
   const [camelCase, setCamelCase] = useState(true)
   const [dateAsDateObject, setDateAsDateObject] = useState(false)

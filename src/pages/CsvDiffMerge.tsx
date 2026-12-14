@@ -13,6 +13,7 @@ import { diffCsvByKey, joinCsvByKey, parseCsvText, serializeCsv } from '../featu
 import { triggerDownload } from '../lib/download'
 import { PAGE_META } from '../lib/pageMeta'
 import { usePageMeta } from '../lib/usePageMeta'
+import { usePersistedState } from '../lib/usePersistedState'
 import { cn } from '../lib/cn'
 
 const SAMPLE_LEFT = `id,name,plan,mrr
@@ -44,8 +45,8 @@ export function CsvDiffMerge() {
 
   const [mode, setMode] = useState<'diff' | 'join'>('diff')
   const [joinType, setJoinType] = useState<'left' | 'inner'>('left')
-  const [leftRaw, setLeftRaw] = useState(SAMPLE_LEFT)
-  const [rightRaw, setRightRaw] = useState(SAMPLE_RIGHT)
+  const [leftRaw, setLeftRaw] = usePersistedState('cdt-csv-diff-left', SAMPLE_LEFT)
+  const [rightRaw, setRightRaw] = usePersistedState('cdt-csv-diff-right', SAMPLE_RIGHT)
   const [selectedKey, setSelectedKey] = useState('id')
 
   const left = useMemo(() => parseCsvText(leftRaw), [leftRaw])

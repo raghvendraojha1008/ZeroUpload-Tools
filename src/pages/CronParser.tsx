@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useMemo } from 'react'
 import {
   CalendarClock,
   Clock,
@@ -20,6 +20,7 @@ import { explainCron, getNextRuns } from '../features/cron-parser/cron'
 import { FAQ_ITEMS, PRIVACY_INTRO, PRIVACY_POINTS, STEPS } from '../features/cron-parser/content'
 import { PAGE_META } from '../lib/pageMeta'
 import { usePageMeta } from '../lib/usePageMeta'
+import { usePersistedState } from '../lib/usePersistedState'
 import { cn } from '../lib/cn'
 
 const PRESETS = [
@@ -49,7 +50,7 @@ const APP_SCHEMA = buildAppSchema({
 })
 
 export function CronParser() {
-  const [expression, setExpression] = useState('*/15 9-17 * * 1-5')
+  const [expression, setExpression] = usePersistedState('cdt-cron-expr', '*/15 9-17 * * 1-5')
   usePageMeta(PAGE_META.cronParser)
 
   const { description, fields } = useMemo(() => explainCron(expression), [expression])
