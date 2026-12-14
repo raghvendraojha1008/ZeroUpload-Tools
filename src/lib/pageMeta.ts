@@ -182,6 +182,24 @@ export const PAGE_META = {
       'Convert OpenAPI 3.x JSON specifications into typed TypeScript fetch() clients, interfaces, and Zod validation schemas locally with zero login.',
     path: '/tools/openapi-to-ts',
   },
+  scanEnhancer: {
+    title: 'Document & Receipt Scan Enhancer — Clean White-Background PDF Locally',
+    description:
+      'Turn smartphone photos of receipts, IDs, and documents into crisp black-and-white scans and clean PDFs locally with zero CamScanner watermarks.',
+    path: '/tools/scan-enhancer',
+  },
+  imageRedactor: {
+    title: 'Screenshot & PII Redactor — Blur, Pixelate & Blackout Images Locally',
+    description:
+      'Blur, pixelate, or black out sensitive emails, API keys, balances, and faces on screenshots in your browser with EXIF/GPS stripped.',
+    path: '/tools/image-redactor',
+  },
+  screenshotBeautifier: {
+    title: 'Screenshot Beautifier & Mockup Studio — Zero-Watermark Gradient Frames',
+    description:
+      'Wrap product screenshots in macOS window frames, gradients, rounded corners, and shadows locally — export crisp PNG/WebP with zero watermarks.',
+    path: '/tools/screenshot-beautifier',
+  },
   privacyPolicy: {
     title: 'Privacy Policy',
     description:

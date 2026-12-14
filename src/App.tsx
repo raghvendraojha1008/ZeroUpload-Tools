@@ -87,6 +87,17 @@ const InvoiceGenerator = lazy(() =>
 const OpenApiToTs = lazy(() =>
   import('./pages/OpenApiToTs').then((module) => ({ default: module.OpenApiToTs })),
 )
+const ScanEnhancer = lazy(() =>
+  import('./pages/ScanEnhancer').then((module) => ({ default: module.ScanEnhancer })),
+)
+const ImageRedactor = lazy(() =>
+  import('./pages/ImageRedactor').then((module) => ({ default: module.ImageRedactor })),
+)
+const ScreenshotBeautifier = lazy(() =>
+  import('./pages/ScreenshotBeautifier').then((module) => ({
+    default: module.ScreenshotBeautifier,
+  })),
+)
 const PrivacyPolicy = lazy(() =>
   import('./pages/PrivacyPolicy').then((module) => ({ default: module.PrivacyPolicy })),
 )
@@ -336,6 +347,30 @@ export function App() {
             element={
               <Suspense fallback={<RouteFallback />}>
                 <OpenApiToTs />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/scan-enhancer"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <ScanEnhancer />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/image-redactor"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <ImageRedactor />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/screenshot-beautifier"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <ScreenshotBeautifier />
               </Suspense>
             }
           />

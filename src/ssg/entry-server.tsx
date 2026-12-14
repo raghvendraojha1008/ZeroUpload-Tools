@@ -32,6 +32,9 @@ import { ImageOptimizer } from '../pages/ImageOptimizer'
 import { CsvDiffMerge } from '../pages/CsvDiffMerge'
 import { InvoiceGenerator } from '../pages/InvoiceGenerator'
 import { OpenApiToTs } from '../pages/OpenApiToTs'
+import { ScanEnhancer } from '../pages/ScanEnhancer'
+import { ImageRedactor } from '../pages/ImageRedactor'
+import { ScreenshotBeautifier } from '../pages/ScreenshotBeautifier'
 
 const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/', element: <Home /> },
@@ -62,6 +65,9 @@ const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/tools/csv-diff-merge', element: <CsvDiffMerge /> },
   { path: '/tools/invoice-generator', element: <InvoiceGenerator /> },
   { path: '/tools/openapi-to-ts', element: <OpenApiToTs /> },
+  { path: '/tools/scan-enhancer', element: <ScanEnhancer /> },
+  { path: '/tools/image-redactor', element: <ImageRedactor /> },
+  { path: '/tools/screenshot-beautifier', element: <ScreenshotBeautifier /> },
   { path: '/privacy', element: <PrivacyPolicy /> },
   { path: '/terms', element: <TermsOfService /> },
   { path: '/about', element: <About /> },
