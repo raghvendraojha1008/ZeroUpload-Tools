@@ -5,12 +5,13 @@ import { CATEGORIES, TOOLS, matchesTool, type CategoryFilter } from '../lib/tool
 import { JsonLd } from '../components/FaqAccordion'
 import { ToolCard } from '../components/ToolCard'
 import { PAGE_META } from '../lib/pageMeta'
-import { buildWebSiteSchema } from '../lib/schema'
+import { buildToolListSchema, buildWebSiteSchema } from '../lib/schema'
 import { usePageMeta } from '../lib/usePageMeta'
 import { useRecentTools } from '../lib/useRecentTools'
 import { cn } from '../lib/cn'
 
 const WEBSITE_SCHEMA = buildWebSiteSchema()
+const TOOL_LIST_SCHEMA = buildToolListSchema(TOOLS)
 
 const TRUST_POINTS = [
   {
@@ -67,6 +68,7 @@ export function Home() {
   return (
     <>
       <JsonLd id="home-website-schema" data={WEBSITE_SCHEMA} />
+      <JsonLd id="home-tool-list-schema" data={TOOL_LIST_SCHEMA} />
 
       <section className="relative overflow-hidden border-b border-slate-200 dark:border-slate-800">
         <div
