@@ -200,6 +200,12 @@ export const PAGE_META = {
       'Wrap product screenshots in macOS window frames, gradients, rounded corners, and shadows locally — export crisp PNG/WebP with zero watermarks.',
     path: '/tools/screenshot-beautifier',
   },
+  omniMarginCalculator: {
+    title: 'OmniMargin — Amazon FBA, TikTok Shop, Shopify, Etsy & Walmart Profit Calculator',
+    description:
+      'Compare net profit, dimensional weight fees, break-even ROAS, and reverse target pricing across 5 e-commerce channels locally in your browser.',
+    path: '/tools/omnimargin-calculator',
+  },
   privacyPolicy: {
     title: 'Privacy Policy',
     description:

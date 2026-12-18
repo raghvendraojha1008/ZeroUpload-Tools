@@ -26,6 +26,7 @@ import {
   Table2,
   TableProperties,
   Terminal,
+  TrendingUp,
   Workflow,
   type LucideIcon,
 } from 'lucide-react'
@@ -325,6 +326,16 @@ export const TOOLS: Tool[] = [
     category: 'Dev',
     icon: Frame,
     tags: ['screenshot', 'mockup', 'beautifier', 'shots', 'xnapper', 'gradient', 'frame', 'macos'],
+  },
+  {
+    id: 'omnimargin-calculator',
+    name: 'OmniMargin Profit & ROAS',
+    description:
+      'Compare net profit, marketplace fees, break-even ROAS, and target pricing across Amazon FBA, TikTok, Shopify, Etsy & Walmart.',
+    href: '/tools/omnimargin-calculator',
+    category: 'Finance',
+    icon: TrendingUp,
+    tags: ['margin', 'profit', 'roas', 'acos', 'amazon fba', 'tiktok shop', 'shopify', 'etsy', 'walmart', 'omnimargin'],
   },
 ]
 

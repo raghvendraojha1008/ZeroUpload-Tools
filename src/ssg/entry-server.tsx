@@ -35,6 +35,7 @@ import { OpenApiToTs } from '../pages/OpenApiToTs'
 import { ScanEnhancer } from '../pages/ScanEnhancer'
 import { ImageRedactor } from '../pages/ImageRedactor'
 import { ScreenshotBeautifier } from '../pages/ScreenshotBeautifier'
+import { OmniMarginCalculator } from '../pages/OmniMarginCalculator'
 
 const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/', element: <Home /> },
@@ -68,6 +69,7 @@ const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/tools/scan-enhancer', element: <ScanEnhancer /> },
   { path: '/tools/image-redactor', element: <ImageRedactor /> },
   { path: '/tools/screenshot-beautifier', element: <ScreenshotBeautifier /> },
+  { path: '/tools/omnimargin-calculator', element: <OmniMarginCalculator /> },
   { path: '/privacy', element: <PrivacyPolicy /> },
   { path: '/terms', element: <TermsOfService /> },
   { path: '/about', element: <About /> },

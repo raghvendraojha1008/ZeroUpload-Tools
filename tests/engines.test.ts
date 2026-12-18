@@ -6,6 +6,7 @@ import { parseJsonl, jsonlToCsv } from '../src/features/jsonl-to-csv/jsonl.ts'
 import { parseCsvText, diffCsvByKey, joinCsvByKey } from '../src/features/csv-diff-merge/csvOps.ts'
 import { sqlToCode } from '../src/features/sql-to-typescript/sqlTypes.ts'
 import { formatTimestamp } from '../src/features/unix-timestamp/converter.ts'
+import { CATEGORY_PRESETS, calculateOmnichannel, solveRequiredPrice } from '../src/features/omnimargin/calculator.ts'
 
 test('cron parser explains and computes upcoming runs', () => {
   const res = explainCron('*/15 * * * *')
@@ -69,4 +70,13 @@ test('unix timestamp supports seconds, milliseconds, and hex', () => {
   assert.ok(hex)
   assert.equal(hex.isHex, true)
   assert.equal(hex.seconds, 1700000000)
+})
+
+test('omnimargin compares 5 marketplaces and solves reverse target price', () => {
+  const comparison = calculateOmnichannel(CATEGORY_PRESETS.electronics.defaults)
+  assert.equal(Object.keys(comparison.results).length, 5)
+  assert.ok(comparison.results[comparison.winningChannel].isWinner)
+  const solved = solveRequiredPrice(CATEGORY_PRESETS.electronics.defaults, { mode: 'margin', targetValue: 25 })
+  assert.ok(solved.shopify.requiredPrice > 0)
+  assert.ok(solved.shopify.resultingMargin >= 24.5)
 })

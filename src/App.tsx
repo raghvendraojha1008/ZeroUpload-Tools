@@ -98,6 +98,11 @@ const ScreenshotBeautifier = lazy(() =>
     default: module.ScreenshotBeautifier,
   })),
 )
+const OmniMarginCalculator = lazy(() =>
+  import('./pages/OmniMarginCalculator').then((module) => ({
+    default: module.OmniMarginCalculator,
+  })),
+)
 const PrivacyPolicy = lazy(() =>
   import('./pages/PrivacyPolicy').then((module) => ({ default: module.PrivacyPolicy })),
 )
@@ -371,6 +376,14 @@ export function App() {
             element={
               <Suspense fallback={<RouteFallback />}>
                 <ScreenshotBeautifier />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/omnimargin-calculator"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <OmniMarginCalculator />
               </Suspense>
             }
           />
