@@ -1,8 +1,10 @@
 import {
   Binary,
+  Bot,
   Calculator,
   CalendarClock,
   Code2,
+  Cpu,
   Database,
   DatabaseZap,
   Eraser,
@@ -11,6 +13,7 @@ import {
   FileKey2,
   FileSpreadsheet,
   FileStack,
+  FileText,
   Fingerprint,
   Frame,
   GitCompareArrows,
@@ -19,6 +22,7 @@ import {
   KeyRound,
   KeySquare,
   Link2,
+  Plug,
   ReceiptText,
   ScanLine,
   ShieldAlert,
@@ -336,6 +340,46 @@ export const TOOLS: Tool[] = [
     category: 'Finance',
     icon: TrendingUp,
     tags: ['margin', 'profit', 'roas', 'acos', 'amazon fba', 'tiktok shop', 'shopify', 'etsy', 'walmart', 'omnimargin'],
+  },
+  {
+    id: 'mcp-config-generator',
+    name: 'MCP Config Generator',
+    description:
+      'Generate exact MCP server configs for Claude Desktop, Cursor, VS Code, Windsurf, Claude Code CLI, and Codex TOML locally.',
+    href: '/tools/mcp-config-generator',
+    category: 'Dev',
+    icon: Plug,
+    tags: ['mcp', 'model context protocol', 'claude', 'cursor', 'vscode', 'windsurf', 'codex', 'config'],
+  },
+  {
+    id: 'llms-txt-generator',
+    name: 'llms.txt & AGENTS.md Builder',
+    description:
+      'Create /llms.txt AI crawler maps from sitemap.xml or AGENTS.md coding rules for Cursor and Claude Code locally.',
+    href: '/tools/llms-txt-generator',
+    category: 'Dev',
+    icon: Bot,
+    tags: ['llms.txt', 'agents.md', 'ai', 'crawler', 'sitemap', 'cursor', 'claude code', 'markdown'],
+  },
+  {
+    id: 'saml-decoder',
+    name: 'SAML Response Decoder',
+    description:
+      'Decode Base64 and DEFLATE-compressed SAMLRequest/SAMLResponse XML and extract SSO claims without uploading tokens.',
+    href: '/tools/saml-decoder',
+    category: 'Security',
+    icon: FileText,
+    tags: ['saml', 'sso', 'xml', 'deflate', 'base64', 'okta', 'auth', 'decode'],
+  },
+  {
+    id: 'protobuf-decoder',
+    name: 'Protobuf Wire Decoder',
+    description:
+      'Decode raw Hex or Base64 Protocol Buffers payloads into readable JSON fields without needing a .proto schema.',
+    href: '/tools/protobuf-decoder',
+    category: 'Dev',
+    icon: Cpu,
+    tags: ['protobuf', 'grpc', 'wire', 'hex', 'base64', 'decode', 'binary', 'json'],
   },
 ]
 

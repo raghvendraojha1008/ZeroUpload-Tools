@@ -36,6 +36,10 @@ import { ScanEnhancer } from '../pages/ScanEnhancer'
 import { ImageRedactor } from '../pages/ImageRedactor'
 import { ScreenshotBeautifier } from '../pages/ScreenshotBeautifier'
 import { OmniMarginCalculator } from '../pages/OmniMarginCalculator'
+import { McpConfigGenerator } from '../pages/McpConfigGenerator'
+import { LlmsTxtGenerator } from '../pages/LlmsTxtGenerator'
+import { SamlDecoder } from '../pages/SamlDecoder'
+import { ProtobufDecoder } from '../pages/ProtobufDecoder'
 
 const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/', element: <Home /> },
@@ -70,6 +74,10 @@ const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/tools/image-redactor', element: <ImageRedactor /> },
   { path: '/tools/screenshot-beautifier', element: <ScreenshotBeautifier /> },
   { path: '/tools/omnimargin-calculator', element: <OmniMarginCalculator /> },
+  { path: '/tools/mcp-config-generator', element: <McpConfigGenerator /> },
+  { path: '/tools/llms-txt-generator', element: <LlmsTxtGenerator /> },
+  { path: '/tools/saml-decoder', element: <SamlDecoder /> },
+  { path: '/tools/protobuf-decoder', element: <ProtobufDecoder /> },
   { path: '/privacy', element: <PrivacyPolicy /> },
   { path: '/terms', element: <TermsOfService /> },
   { path: '/about', element: <About /> },

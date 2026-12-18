@@ -7,6 +7,10 @@ import { parseCsvText, diffCsvByKey, joinCsvByKey } from '../src/features/csv-di
 import { sqlToCode } from '../src/features/sql-to-typescript/sqlTypes.ts'
 import { formatTimestamp } from '../src/features/unix-timestamp/converter.ts'
 import { CATEGORY_PRESETS, calculateOmnichannel, solveRequiredPrice } from '../src/features/omnimargin/calculator.ts'
+import { generateMcpConfig } from '../src/features/mcp-config/mcp.ts'
+import { extractUrlsFromSitemapXml, buildLlmsTxt } from '../src/features/llms-txt/generator.ts'
+import { decodeSamlPayload } from '../src/features/saml-decoder/saml.ts'
+import { decodeProtobufWire, parseBytesInput } from '../src/features/protobuf-decoder/protobuf.ts'
 
 test('cron parser explains and computes upcoming runs', () => {
   const res = explainCron('*/15 * * * *')
@@ -79,4 +83,46 @@ test('omnimargin compares 5 marketplaces and solves reverse target price', () =>
   const solved = solveRequiredPrice(CATEGORY_PRESETS.electronics.defaults, { mode: 'margin', targetValue: 25 })
   assert.ok(solved.shopify.requiredPrice > 0)
   assert.ok(solved.shopify.resultingMargin >= 24.5)
+})
+
+test('mcp config generator emits VS Code servers and Claude mcpServers with masked secrets', () => {
+  const vscode = generateMcpConfig(
+    {
+      serverName: 'github',
+      transport: 'stdio',
+      command: 'npx',
+      args: '-y @modelcontextprotocol/server-github',
+      url: '',
+      envPairs: [{ key: 'TOKEN', value: 'secret123' }],
+      headerPairs: [],
+      maskSecretsAsEnvRef: true,
+    },
+    'vscode',
+  )
+  assert.match(vscode, /"servers"/)
+  assert.match(vscode, /\$\{TOKEN\}/)
+  assert.doesNotMatch(vscode, /secret123/)
+})
+
+test('llms.txt extracts sitemap URLs cleanly', () => {
+  const links = extractUrlsFromSitemapXml('<urlset><url><loc>https://cleandevtools.com/tools/pdf-toolkit</loc></url></urlset>')
+  assert.equal(links.length, 1)
+  const txt = buildLlmsTxt({ siteName: 'Test', tagline: 'Tag', summary: '', sections: [{ title: 'Tools', links }] })
+  assert.match(txt, /\[Pdf Toolkit\]\(https:\/\/cleandevtools\.com\/tools\/pdf-toolkit\)/)
+})
+
+test('saml decoder extracts Issuer and NameID from Base64 XML', async () => {
+  const xml = '<samlp:Response><saml:Issuer>https://idp.test</saml:Issuer><saml:Subject><saml:NameID>u@test.com</saml:NameID></saml:Subject></samlp:Response>'
+  const res = await decodeSamlPayload(btoa(xml))
+  assert.equal(res.issuer, 'https://idp.test')
+  assert.equal(res.nameId, 'u@test.com')
+})
+
+test('protobuf decoder parses varint and UTF-8 string fields without .proto', () => {
+  const bytes = parseBytesInput('08 96 01 12 03 61 62 63')
+  const fields = decodeProtobufWire(bytes)
+  assert.equal(fields.length, 2)
+  assert.equal(fields[0].fieldNumber, 1)
+  assert.equal(fields[0].value, 150)
+  assert.equal(fields[1].value, 'abc')
 })

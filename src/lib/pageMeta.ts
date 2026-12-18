@@ -206,6 +206,30 @@ export const PAGE_META = {
       'Compare net profit, dimensional weight fees, break-even ROAS, and reverse target pricing across 5 e-commerce channels locally in your browser.',
     path: '/tools/omnimargin-calculator',
   },
+  mcpConfigGenerator: {
+    title: 'Multi-Client MCP Config Generator — Claude, Cursor, VS Code & Windsurf',
+    description:
+      'Generate exact MCP server JSON, CLI, and TOML configurations for Claude Desktop, Cursor, VS Code, Windsurf, Claude Code, and Codex with ${VAR} secret masking.',
+    path: '/tools/mcp-config-generator',
+  },
+  llmsTxtGenerator: {
+    title: 'llms.txt & AGENTS.md Generator — AI Crawler Map & Coding Agent Rules',
+    description:
+      'Generate /llms.txt from your sitemap.xml or build AGENTS.md instructions for Cursor, Claude Code, and Windsurf 100% locally in your browser.',
+    path: '/tools/llms-txt-generator',
+  },
+  samlDecoder: {
+    title: 'SAML Decoder & Inspector — Decode Base64 & DEFLATE SAML XML Locally',
+    description:
+      'Decode SAMLResponse and DEFLATE-compressed SAMLRequest SSO payloads into pretty XML and extracted Issuer/NameID claims with zero server uploads.',
+    path: '/tools/saml-decoder',
+  },
+  protobufDecoder: {
+    title: 'Schema-Free Protobuf Wire Decoder — Hex & Base64 to JSON Online',
+    description:
+      'Decode raw Hex or Base64 Protocol Buffers payloads into readable JSON fields and wire types locally without needing a .proto file.',
+    path: '/tools/protobuf-decoder',
+  },
   privacyPolicy: {
     title: 'Privacy Policy',
     description:

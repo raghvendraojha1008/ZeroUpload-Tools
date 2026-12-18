@@ -103,6 +103,20 @@ const OmniMarginCalculator = lazy(() =>
     default: module.OmniMarginCalculator,
   })),
 )
+const McpConfigGenerator = lazy(() =>
+  import('./pages/McpConfigGenerator').then((module) => ({
+    default: module.McpConfigGenerator,
+  })),
+)
+const LlmsTxtGenerator = lazy(() =>
+  import('./pages/LlmsTxtGenerator').then((module) => ({ default: module.LlmsTxtGenerator })),
+)
+const SamlDecoder = lazy(() =>
+  import('./pages/SamlDecoder').then((module) => ({ default: module.SamlDecoder })),
+)
+const ProtobufDecoder = lazy(() =>
+  import('./pages/ProtobufDecoder').then((module) => ({ default: module.ProtobufDecoder })),
+)
 const PrivacyPolicy = lazy(() =>
   import('./pages/PrivacyPolicy').then((module) => ({ default: module.PrivacyPolicy })),
 )
@@ -384,6 +398,38 @@ export function App() {
             element={
               <Suspense fallback={<RouteFallback />}>
                 <OmniMarginCalculator />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/mcp-config-generator"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <McpConfigGenerator />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/llms-txt-generator"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <LlmsTxtGenerator />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/saml-decoder"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <SamlDecoder />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/protobuf-decoder"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <ProtobufDecoder />
               </Suspense>
             }
           />
