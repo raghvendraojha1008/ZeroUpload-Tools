@@ -117,6 +117,41 @@ const SamlDecoder = lazy(() =>
 const ProtobufDecoder = lazy(() =>
   import('./pages/ProtobufDecoder').then((module) => ({ default: module.ProtobufDecoder })),
 )
+const JsonToToon = lazy(() =>
+  import('./pages/JsonToToon').then((module) => ({ default: module.JsonToToon })),
+)
+const AiRobotsTxt = lazy(() =>
+  import('./pages/AiRobotsTxt').then((module) => ({ default: module.AiRobotsTxt })),
+)
+const SslCsrDecoder = lazy(() =>
+  import('./pages/SslCsrDecoder').then((module) => ({ default: module.SslCsrDecoder })),
+)
+const LlmTokenCounter = lazy(() =>
+  import('./pages/LlmTokenCounter').then((module) => ({ default: module.LlmTokenCounter })),
+)
+const SvgOptimizer = lazy(() =>
+  import('./pages/SvgOptimizer').then((module) => ({ default: module.SvgOptimizer })),
+)
+const PdfSigner = lazy(() =>
+  import('./pages/PdfSigner').then((module) => ({ default: module.PdfSigner })),
+)
+const SubtitleCleaner = lazy(() =>
+  import('./pages/SubtitleCleaner').then((module) => ({ default: module.SubtitleCleaner })),
+)
+const WebauthnCborDecoder = lazy(() =>
+  import('./pages/WebauthnCborDecoder').then((module) => ({
+    default: module.WebauthnCborDecoder,
+  })),
+)
+const ParquetToCsv = lazy(() =>
+  import('./pages/ParquetToCsv').then((module) => ({ default: module.ParquetToCsv })),
+)
+const PdfTableToCsv = lazy(() =>
+  import('./pages/PdfTableToCsv').then((module) => ({ default: module.PdfTableToCsv })),
+)
+const PromptPiiVault = lazy(() =>
+  import('./pages/PromptPiiVault').then((module) => ({ default: module.PromptPiiVault })),
+)
 const PrivacyPolicy = lazy(() =>
   import('./pages/PrivacyPolicy').then((module) => ({ default: module.PrivacyPolicy })),
 )
@@ -430,6 +465,94 @@ export function App() {
             element={
               <Suspense fallback={<RouteFallback />}>
                 <ProtobufDecoder />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/json-to-toon"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <JsonToToon />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/ai-robots-txt"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <AiRobotsTxt />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/ssl-csr-decoder"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <SslCsrDecoder />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/llm-token-counter"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <LlmTokenCounter />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/svg-optimizer"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <SvgOptimizer />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/pdf-signer"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <PdfSigner />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/subtitle-cleaner"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <SubtitleCleaner />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/webauthn-cbor-decoder"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <WebauthnCborDecoder />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/parquet-to-csv"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <ParquetToCsv />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/pdf-table-to-csv"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <PdfTableToCsv />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/prompt-pii-vault"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <PromptPiiVault />
               </Suspense>
             }
           />

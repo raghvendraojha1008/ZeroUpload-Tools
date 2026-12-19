@@ -381,6 +381,116 @@ export const TOOLS: Tool[] = [
     icon: Cpu,
     tags: ['protobuf', 'grpc', 'wire', 'hex', 'base64', 'decode', 'binary', 'json'],
   },
+  {
+    id: 'json-to-toon',
+    name: 'JSON ↔ TOON Converter',
+    description:
+      'Convert JSON to Token-Oriented Object Notation (TOON) and back in your browser to cut LLM prompt tokens by 30–60%.',
+    href: '/tools/json-to-toon',
+    category: 'Data',
+    icon: FileJson2,
+    tags: ['toon', 'json', 'llm', 'tokens', 'compress', 'prompt', 'tabular', 'ai'],
+  },
+  {
+    id: 'ai-robots-txt',
+    name: 'AI Crawler robots.txt',
+    description:
+      'Generate robots.txt rules to block AI training scrapers (GPTBot, ClaudeBot) while keeping AI search bots enabled.',
+    href: '/tools/ai-robots-txt',
+    category: 'Security',
+    icon: Bot,
+    tags: ['robots.txt', 'gptbot', 'claudebot', 'perplexitybot', 'google-extended', 'ai', 'crawler', 'seo'],
+  },
+  {
+    id: 'ssl-csr-decoder',
+    name: 'SSL & CSR Decoder',
+    description:
+      'Decode PEM-encoded X.509 SSL certificates and PKCS#10 CSRs locally to inspect CN, SANs, key bits, and expiry dates.',
+    href: '/tools/ssl-csr-decoder',
+    category: 'Security',
+    icon: KeyRound,
+    tags: ['ssl', 'tls', 'csr', 'x509', 'certificate', 'pem', 'asn1', 'san', 'decode'],
+  },
+  {
+    id: 'llm-token-counter',
+    name: 'LLM Token & Cost Counter',
+    description:
+      'Count prompt tokens and estimate API input costs for GPT-4o, Claude 3.7, Gemini 2.5, and DeepSeek 100% locally.',
+    href: '/tools/llm-token-counter',
+    category: 'Dev',
+    icon: Calculator,
+    tags: ['llm', 'token', 'counter', 'cost', 'gpt', 'claude', 'gemini', 'prompt', 'context'],
+  },
+  {
+    id: 'svg-optimizer',
+    name: 'SVG Optimizer & Favicon',
+    description:
+      'Minify SVGs by stripping metadata and rounding coordinates, and export PNG + multi-size favicon.ico packs locally.',
+    href: '/tools/svg-optimizer',
+    category: 'Dev',
+    icon: Image,
+    tags: ['svg', 'optimize', 'minify', 'favicon', 'ico', 'png', 'icon', 'vector'],
+  },
+  {
+    id: 'pdf-signer',
+    name: 'PDF Signer & Form Filler',
+    description:
+      'Sign PDFs, stamp dates or text fields, and add checkmarks locally with zero watermarks, zero sign-ups, and unlimited pages.',
+    href: '/tools/pdf-signer',
+    category: 'Data',
+    icon: FileStack,
+    tags: ['pdf', 'sign', 'signature', 'form', 'fill', 'contract', 'no watermark', 'unlimited'],
+  },
+  {
+    id: 'subtitle-cleaner',
+    name: 'Subtitle Cleaner & SRT/VTT',
+    description:
+      'Convert SRT, VTT, SBV, and plain-text transcripts locally. Strip [Music] SDH tags, filler words, and shift timings.',
+    href: '/tools/subtitle-cleaner',
+    category: 'Text',
+    icon: FileText,
+    tags: ['srt', 'vtt', 'sbv', 'subtitle', 'whisper', 'transcript', 'captions', 'clean'],
+  },
+  {
+    id: 'webauthn-cbor-decoder',
+    name: 'WebAuthn & CBOR Debugger',
+    description:
+      'Decode Hex/Base64 CBOR payloads, WebAuthn attestationObject, authenticatorData flags, AAGUID, and COSE JWK locally.',
+    href: '/tools/webauthn-cbor-decoder',
+    category: 'Security',
+    icon: Fingerprint,
+    tags: ['webauthn', 'passkey', 'fido2', 'cbor', 'cose', 'jwk', 'aaguid', 'auth'],
+  },
+  {
+    id: 'parquet-to-csv',
+    name: 'Parquet Viewer & CSV/JSON',
+    description:
+      'Inspect Apache Parquet schemas, preview rows, and export full CSV or JSON datasets locally with zero file-size caps.',
+    href: '/tools/parquet-to-csv',
+    category: 'Data',
+    icon: Database,
+    tags: ['parquet', 'csv', 'json', 'duckdb', 'polars', 'schema', 'huggingface', 'dataset'],
+  },
+  {
+    id: 'pdf-table-to-csv',
+    name: 'PDF Bank Statement to CSV',
+    description:
+      'Extract tables from unlimited multi-page digital PDFs and bank statements into Excel-ready CSV or JSON locally.',
+    href: '/tools/pdf-table-to-csv',
+    category: 'Finance',
+    icon: FileSpreadsheet,
+    tags: ['pdf', 'bank statement', 'table', 'csv', 'excel', 'bookkeeping', 'accounting', 'unlimited'],
+  },
+  {
+    id: 'prompt-pii-vault',
+    name: 'Reversible Prompt PII Vault',
+    description:
+      'Scrub emails, API keys, JWTs, IPs, and custom terms before ChatGPT/Claude, then restore real values locally.',
+    href: '/tools/prompt-pii-vault',
+    category: 'Security',
+    icon: ShieldCheck,
+    tags: ['pii', 'prompt', 'anonymize', 'chatgpt', 'claude', 'redact', 'restore', 'privacy'],
+  },
 ]
 
 export function matchesTool(tool: Tool, query: string): boolean {

@@ -1,5 +1,5 @@
 import { Check, ShieldCheck } from 'lucide-react'
-import { FaqAccordion, type FaqItem } from './FaqAccordion'
+import { FaqAccordion, JsonLd, type FaqItem } from './FaqAccordion'
 import { AdSlot } from './AdSlot'
 import { RelatedTools } from './RelatedTools'
 import { SupportBanner } from './SupportBanner'
@@ -82,6 +82,7 @@ export function ToolGuide({
 }: ToolGuideProps) {
   return (
     <section className="mt-16 border-t border-slate-200 pt-12 dark:border-slate-800">
+      <JsonLd id={`${toolId || 'tool'}-howto-schema`} data={buildHowToSchema(howToTitle, steps)} />
       <AdSlot variant="banner" className="mb-10" />
 
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_360px]">

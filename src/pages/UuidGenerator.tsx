@@ -46,10 +46,10 @@ const FAQ_SCHEMA = buildFaqSchema(FAQ_ITEMS)
 const APP_SCHEMA = buildAppSchema({
   name: 'Bulk UUID / GUID Generator',
   description:
-    'Generate up to 100 UUID v4 or time-ordered v7 values at once, with uppercase, hyphen and JSON array formatting.',
+    'Generate up to 1,000 UUID v4 or time-ordered v7 values at once, with uppercase, hyphen and JSON array formatting.',
   features: [
     'UUID v4 random and v7 timestamp versions',
-    'Batch of 1 to 100 identifiers',
+    'Batch of 1 to 1,000 identifiers',
     'Uppercase and hyphen toggles',
     'Plain list or JSON array output',
     'Copy all or download a file',
@@ -184,7 +184,7 @@ export function UuidGenerator() {
                     id="uuid-quantity"
                     type="range"
                     min={1}
-                    max={100}
+                    max={1000}
                     step={1}
                     value={quantity}
                     onChange={(event) => changeQuantity(Number(event.target.value))}
@@ -192,7 +192,7 @@ export function UuidGenerator() {
                   />
                   <div className="mt-1 flex justify-between text-[10px] text-slate-500 dark:text-slate-400">
                     <span>1</span>
-                    <span>100</span>
+                    <span>1,000</span>
                   </div>
                 </div>
 

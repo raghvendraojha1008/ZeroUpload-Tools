@@ -11,6 +11,18 @@ import { generateMcpConfig } from '../src/features/mcp-config/mcp.ts'
 import { extractUrlsFromSitemapXml, buildLlmsTxt } from '../src/features/llms-txt/generator.ts'
 import { decodeSamlPayload } from '../src/features/saml-decoder/saml.ts'
 import { decodeProtobufWire, parseBytesInput } from '../src/features/protobuf-decoder/protobuf.ts'
+import { jsonToToon, toonToJson, computeToonStats } from '../src/features/json-to-toon/toon.ts'
+import { generateRobotsTxt, getPresetPolicies } from '../src/features/ai-robots-txt/robots.ts'
+import { decodePemSsl } from '../src/features/ssl-csr-decoder/asn1.ts'
+import { analyzeTokens, estimateModelCostUsd } from '../src/features/llm-token-counter/tokens.ts'
+import { optimizeSvg, buildIcoFromPngs } from '../src/features/svg-optimizer/optimize.ts'
+import { PDFDocument } from 'pdf-lib'
+import { inspectPdfPages, applyPdfStamps } from '../src/features/pdf-signer/signer.ts'
+import { parseSubtitles, cleanCues, formatSubtitles } from '../src/features/subtitle-cleaner/subtitles.ts'
+import { decodeWebAuthnInput, decodeAuthenticatorData } from '../src/features/webauthn-cbor-decoder/cbor.ts'
+import { parquetRowsToCsv } from '../src/features/parquet-to-csv/parquet.ts'
+import { clusterRowsFromItems, extractTextItemsFromPdfBytes, tableRowsToCsv } from '../src/features/pdf-table-to-csv/tableExtractor.ts'
+import { scrubPromptPii, restorePromptPii } from '../src/features/prompt-pii-vault/vault.ts'
 
 test('cron parser explains and computes upcoming runs', () => {
   const res = explainCron('*/15 * * * *')
@@ -125,4 +137,159 @@ test('protobuf decoder parses varint and UTF-8 string fields without .proto', ()
   assert.equal(fields[0].fieldNumber, 1)
   assert.equal(fields[0].value, 150)
   assert.equal(fields[1].value, 'abc')
+})
+
+test('jsonToToon and toonToJson round-trip tabular arrays and reduce tokens', () => {
+  const data = {
+    team: 'core',
+    users: [
+      { id: 1, name: 'Alice', active: true },
+      { id: 2, name: 'Bob', active: false },
+    ],
+  }
+  const toon = jsonToToon(data)
+  assert.match(toon, /users\[2\]\{id,name,active\}:/)
+  const roundTrip = toonToJson(toon)
+  assert.deepEqual(roundTrip, data)
+  const stats = computeToonStats(JSON.stringify(data, null, 2), toon)
+  assert.ok(stats.tokenSavingsPct > 0)
+})
+
+test('ai-robots-txt blocks training bots while allowing search bots and merges cleanly', () => {
+  const policies = getPresetPolicies('block-training-allow-search')
+  const txt = generateRobotsTxt({
+    policies,
+    disallowPaths: ['/admin'],
+    sitemapUrl: 'https://cleandevtools.com/sitemap.xml',
+    existingRobotsTxt: 'User-agent: *\nDisallow: /private/\n\nUser-agent: GPTBot\nAllow: /',
+  })
+  assert.match(txt, /Disallow: \/private\//)
+  assert.match(txt, /User-agent: GPTBot\nDisallow: \//)
+  assert.match(txt, /User-agent: OAI-SearchBot\nAllow: \//)
+  assert.match(txt, /Sitemap: https:\/\/cleandevtools\.com\/sitemap\.xml/)
+})
+
+test('ssl-csr-decoder parses PKCS#10 CSR ASN.1 subject and EC public key', () => {
+  const csrPem = `-----BEGIN CERTIFICATE REQUEST-----
+MIHmMIGUAgEAMDIxGDAWBgNVBAMMD2FwaS5leGFtcGxlLmNvbTEWMBQGA1UECgwN
+Q2xlYW5EZXZUb29sczBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABKurq6urq6ur
+q6urq6urq6urq6urq6urq6urq6urq6urq6urq6urq6urq6urq6urq6urq6urq6ur
+q6urq6urq6ugADAKBggqhkjOPQQDAgNBAM3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N
+zc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc0=
+-----END CERTIFICATE REQUEST-----`
+  const info = decodePemSsl(csrPem)
+  assert.equal(info.kind, 'PKCS#10 CSR')
+  assert.equal(info.subject.CN, 'api.example.com')
+  assert.equal(info.subject.O, 'CleanDevTools')
+  assert.equal(info.keyBits, 256)
+})
+
+test('llm-token-counter estimates tokens and USD cost', () => {
+  const res = analyzeTokens('Hello world! Select * from users where id = 42;')
+  assert.ok(res.tokens >= 8)
+  assert.equal(res.words, 10)
+  assert.ok(estimateModelCostUsd(1_000_000, 2.5) === 2.5)
+})
+
+test('svg-optimizer strips bloat, rounds decimals, and builds ICO header', () => {
+  const raw = '<?xml version="1.0"?><!-- note --><svg viewBox="0 0 24 24"><metadata>x</metadata><path d="M1.2345 2.6789"/><g></g></svg>'
+  const res = optimizeSvg(raw)
+  assert.doesNotMatch(res.optimized, /metadata/)
+  assert.doesNotMatch(res.optimized, /note/)
+  assert.match(res.optimized, /M1\.23 2\.68/)
+  assert.ok(res.savingsPct > 30)
+
+  const ico = buildIcoFromPngs([{ size: 16, pngBytes: new Uint8Array([1, 2, 3, 4]) }])
+  assert.equal(ico.length, 6 + 16 + 4)
+  assert.equal(ico[2], 1) // ICO type
+  assert.equal(ico[4], 1) // 1 image
+})
+
+test('pdf-signer inspects pages and stamps text/checkmarks cleanly', async () => {
+  const doc = await PDFDocument.create()
+  doc.addPage([600, 800])
+  const bytes = await doc.save()
+  const pages = await inspectPdfPages(bytes)
+  assert.equal(pages.length, 1)
+  assert.equal(pages[0].width, 600)
+  const signed = await applyPdfStamps(bytes, [
+    { id: '1', kind: 'text', pageIndex: 0, xPct: 0.1, yPct: 0.2, widthPct: 0.2, text: 'Signed' },
+    { id: '2', kind: 'checkmark', pageIndex: 0, xPct: 0.5, yPct: 0.5, widthPct: 0.1 },
+  ])
+  assert.ok(signed.length > bytes.length)
+})
+
+test('subtitle-cleaner strips SDH/HTML/fillers, shifts timestamps, and converts VTT to SRT', () => {
+  const cues = parseSubtitles('WEBVTT\n\n00:00:01.000 --> 00:00:03.000\n<i>[Music]</i> Um, hello world!')
+  const cleaned = cleanCues(cues, {
+    stripHtmlTags: true,
+    stripSdhBrackets: true,
+    stripFillerWords: true,
+    dedupeAdjacent: true,
+    shiftMs: 500,
+  })
+  const srt = formatSubtitles(cleaned, 'srt')
+  assert.match(srt, /00:00:01,500 --> 00:00:03,500/)
+  assert.match(srt, /hello world!/)
+  assert.doesNotMatch(srt, /Music|Um|<i>/)
+})
+
+test('webauthn-cbor-decoder parses CBOR maps and authenticatorData flags', () => {
+  const res = decodeWebAuthnInput('a263666d74646e6f6e656761747453746d74a0')
+  assert.equal(res.kind, 'CBOR Payload')
+  assert.equal((res.decoded as Record<string, unknown>).fmt, 'none')
+
+  const authBuf = new Uint8Array(37)
+  authBuf[32] = 0x05 // UP + UV
+  authBuf[36] = 7 // signCount = 7
+  const auth = decodeAuthenticatorData(authBuf)
+  assert.equal(auth.flags.userPresent, true)
+  assert.equal(auth.flags.userVerified, true)
+  assert.equal(auth.signCount, 7)
+})
+
+test('parquetRowsToCsv escapes commas and quotes cleanly', () => {
+  const csv = parquetRowsToCsv([{ name: 'Ada, Lovelace', role: 'eng' }], ['name', 'role'])
+  assert.equal(csv, 'name,role\n"Ada, Lovelace",eng')
+})
+
+test('pdf-table-to-csv clusters row/column coordinates into Excel-ready CSV', async () => {
+  const table = clusterRowsFromItems([
+    { str: 'Date', x: 50, y: 700, page: 1 },
+    { str: 'Amount', x: 300, y: 700, page: 1 },
+    { str: '2026-12-01', x: 50, y: 676, page: 1 },
+    { str: '+250.00', x: 300, y: 676, page: 1 },
+  ])
+  assert.equal(table.rows.length, 2)
+  assert.equal(table.columnCount, 2)
+  const csv = tableRowsToCsv(table.rows, false)
+  assert.equal(csv, 'Date,Amount\n2026-12-01,+250.00')
+
+  const pdfDoc = await PDFDocument.create()
+  const p = pdfDoc.addPage([600, 800])
+  p.drawText('Date', { x: 50, y: 700, size: 10 })
+  p.drawText('Total', { x: 250, y: 700, size: 10 })
+  p.drawText('2026-12-19', { x: 50, y: 680, size: 10 })
+  p.drawText('99.00', { x: 250, y: 680, size: 10 })
+  const pdfBytes = await pdfDoc.save()
+  const items = await extractTextItemsFromPdfBytes(pdfBytes)
+  const extracted = clusterRowsFromItems(items)
+  assert.equal(extracted.rows.length, 2)
+  assert.equal(extracted.rows[1][1], '99.00')
+})
+
+test('prompt-pii-vault scrubs and restores emails, keys, IPs, and custom terms', () => {
+  const raw = 'Contact alice@acme.io at 10.0.0.1 with sk-test_1234567890abcdef for Acme Corp.'
+  const { sanitized, entries } = scrubPromptPii(raw, {
+    emails: true,
+    secretsAndJwts: true,
+    ips: true,
+    phones: true,
+    cards: true,
+    customTerms: ['Acme Corp'],
+  })
+  assert.doesNotMatch(sanitized, /alice@acme\.io|10\.0\.0\.1|sk-test_1234567890abcdef|Acme Corp/)
+  assert.equal(entries.length, 4)
+  const restored = restorePromptPii(sanitized, entries)
+  assert.equal(restored, raw)
 })

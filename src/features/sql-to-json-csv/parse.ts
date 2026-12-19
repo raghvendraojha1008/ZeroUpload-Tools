@@ -14,7 +14,7 @@ export interface SqlParseResult {
 }
 
 /** Rows beyond this are ignored so a giant dump cannot lock up the tab. */
-export const MAX_SQL_ROWS = 5000
+export const MAX_SQL_ROWS = 100_000
 
 const IDENTIFIER = '[`"\\[\\]\\w.$]+'
 const CONSTRAINT_WORDS =

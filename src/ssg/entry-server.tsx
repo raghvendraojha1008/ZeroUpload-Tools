@@ -40,6 +40,17 @@ import { McpConfigGenerator } from '../pages/McpConfigGenerator'
 import { LlmsTxtGenerator } from '../pages/LlmsTxtGenerator'
 import { SamlDecoder } from '../pages/SamlDecoder'
 import { ProtobufDecoder } from '../pages/ProtobufDecoder'
+import { JsonToToon } from '../pages/JsonToToon'
+import { AiRobotsTxt } from '../pages/AiRobotsTxt'
+import { SslCsrDecoder } from '../pages/SslCsrDecoder'
+import { LlmTokenCounter } from '../pages/LlmTokenCounter'
+import { SvgOptimizer } from '../pages/SvgOptimizer'
+import { PdfSigner } from '../pages/PdfSigner'
+import { SubtitleCleaner } from '../pages/SubtitleCleaner'
+import { WebauthnCborDecoder } from '../pages/WebauthnCborDecoder'
+import { ParquetToCsv } from '../pages/ParquetToCsv'
+import { PdfTableToCsv } from '../pages/PdfTableToCsv'
+import { PromptPiiVault } from '../pages/PromptPiiVault'
 
 const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/', element: <Home /> },
@@ -78,6 +89,17 @@ const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/tools/llms-txt-generator', element: <LlmsTxtGenerator /> },
   { path: '/tools/saml-decoder', element: <SamlDecoder /> },
   { path: '/tools/protobuf-decoder', element: <ProtobufDecoder /> },
+  { path: '/tools/json-to-toon', element: <JsonToToon /> },
+  { path: '/tools/ai-robots-txt', element: <AiRobotsTxt /> },
+  { path: '/tools/ssl-csr-decoder', element: <SslCsrDecoder /> },
+  { path: '/tools/llm-token-counter', element: <LlmTokenCounter /> },
+  { path: '/tools/svg-optimizer', element: <SvgOptimizer /> },
+  { path: '/tools/pdf-signer', element: <PdfSigner /> },
+  { path: '/tools/subtitle-cleaner', element: <SubtitleCleaner /> },
+  { path: '/tools/webauthn-cbor-decoder', element: <WebauthnCborDecoder /> },
+  { path: '/tools/parquet-to-csv', element: <ParquetToCsv /> },
+  { path: '/tools/pdf-table-to-csv', element: <PdfTableToCsv /> },
+  { path: '/tools/prompt-pii-vault', element: <PromptPiiVault /> },
   { path: '/privacy', element: <PrivacyPolicy /> },
   { path: '/terms', element: <TermsOfService /> },
   { path: '/about', element: <About /> },
