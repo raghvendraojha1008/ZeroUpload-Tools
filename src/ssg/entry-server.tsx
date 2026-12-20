@@ -51,6 +51,8 @@ import { WebauthnCborDecoder } from '../pages/WebauthnCborDecoder'
 import { ParquetToCsv } from '../pages/ParquetToCsv'
 import { PdfTableToCsv } from '../pages/PdfTableToCsv'
 import { PromptPiiVault } from '../pages/PromptPiiVault'
+import { AudioSilenceTrimmer } from '../pages/AudioSilenceTrimmer'
+import { CategoryHub } from '../pages/CategoryHub'
 
 const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/', element: <Home /> },
@@ -100,6 +102,12 @@ const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/tools/parquet-to-csv', element: <ParquetToCsv /> },
   { path: '/tools/pdf-table-to-csv', element: <PdfTableToCsv /> },
   { path: '/tools/prompt-pii-vault', element: <PromptPiiVault /> },
+  { path: '/tools/audio-silence-trimmer', element: <AudioSilenceTrimmer /> },
+  { path: '/tools/data', element: <CategoryHub category="Data" /> },
+  { path: '/tools/security', element: <CategoryHub category="Security" /> },
+  { path: '/tools/finance', element: <CategoryHub category="Finance" /> },
+  { path: '/tools/dev', element: <CategoryHub category="Dev" /> },
+  { path: '/tools/text', element: <CategoryHub category="Text" /> },
   { path: '/privacy', element: <PrivacyPolicy /> },
   { path: '/terms', element: <TermsOfService /> },
   { path: '/about', element: <About /> },

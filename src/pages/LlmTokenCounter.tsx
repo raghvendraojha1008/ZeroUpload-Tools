@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Coins, Cpu, FileText, Lock, Sparkles } from 'lucide-react'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { CopyButton } from '../components/CopyButton'
 import { JsonLd } from '../components/FaqAccordion'
 import { Panel } from '../components/Panel'
+import { PipelineBar } from '../components/PipelineBar'
 import { StatStrip } from '../components/StatStrip'
 import { ToolGuide, buildAppSchema, buildFaqSchema } from '../components/ToolGuide'
 import { ToolHeader } from '../components/ToolHeader'
@@ -38,7 +39,9 @@ const APP_SCHEMA = buildAppSchema({
 export function LlmTokenCounter() {
   usePageMeta(PAGE_META.llmTokenCounter)
 
-  const [text, setText] = useState(SAMPLE_PROMPT)
+  const location = useLocation()
+  const handoff = (location.state as { handoff?: string } | null)?.handoff
+  const [text, setText] = useState(() => handoff ?? SAMPLE_PROMPT)
 
   const analysis = useMemo(() => analyzeTokens(text), [text])
 
@@ -143,6 +146,13 @@ export function LlmTokenCounter() {
             </div>
           </Panel>
         </div>
+
+        <PipelineBar
+          targets={[
+            { label: 'JSON ↔ TOON Saver', to: '/tools/json-to-toon', payload: text },
+            { label: 'Prompt PII Vault', to: '/tools/prompt-pii-vault', payload: text },
+          ]}
+        />
       </div>
 
       <ToolGuide

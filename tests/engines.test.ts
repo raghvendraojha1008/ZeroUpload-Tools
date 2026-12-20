@@ -23,6 +23,7 @@ import { decodeWebAuthnInput, decodeAuthenticatorData } from '../src/features/we
 import { parquetRowsToCsv } from '../src/features/parquet-to-csv/parquet.ts'
 import { clusterRowsFromItems, extractTextItemsFromPdfBytes, tableRowsToCsv } from '../src/features/pdf-table-to-csv/tableExtractor.ts'
 import { scrubPromptPii, restorePromptPii } from '../src/features/prompt-pii-vault/vault.ts'
+import { trimSilenceMono, encodeWavPcm16 } from '../src/features/audio-silence-trimmer/audio.ts'
 
 test('cron parser explains and computes upcoming runs', () => {
   const res = explainCron('*/15 * * * *')
@@ -292,4 +293,22 @@ test('prompt-pii-vault scrubs and restores emails, keys, IPs, and custom terms',
   assert.equal(entries.length, 4)
   const restored = restorePromptPii(sanitized, entries)
   assert.equal(restored, raw)
+})
+
+test('audio-silence-trimmer removes dead air and encodes valid RIFF WAV', () => {
+  const sr = 1000
+  const samples = new Float32Array(sr * 2) // 2 seconds total
+  // 0.2s tone at 0.2s..0.4s, silence everywhere else
+  for (let i = 200; i < 400; i++) samples[i] = 0.5
+  const res = trimSilenceMono(samples, sr, {
+    thresholdDb: -30,
+    minSilenceMs: 300,
+    paddingMs: 50,
+    normalizePeak: true,
+  })
+  assert.ok(res.removedSec > 1.2)
+  assert.equal(res.keptSegments, 1)
+  const wav = encodeWavPcm16(res.samples, sr)
+  assert.equal(String.fromCharCode(...wav.slice(0, 4)), 'RIFF')
+  assert.equal(String.fromCharCode(...wav.slice(8, 12)), 'WAVE')
 })

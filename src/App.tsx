@@ -152,6 +152,14 @@ const PdfTableToCsv = lazy(() =>
 const PromptPiiVault = lazy(() =>
   import('./pages/PromptPiiVault').then((module) => ({ default: module.PromptPiiVault })),
 )
+const AudioSilenceTrimmer = lazy(() =>
+  import('./pages/AudioSilenceTrimmer').then((module) => ({
+    default: module.AudioSilenceTrimmer,
+  })),
+)
+const CategoryHub = lazy(() =>
+  import('./pages/CategoryHub').then((module) => ({ default: module.CategoryHub })),
+)
 const PrivacyPolicy = lazy(() =>
   import('./pages/PrivacyPolicy').then((module) => ({ default: module.PrivacyPolicy })),
 )
@@ -553,6 +561,54 @@ export function App() {
             element={
               <Suspense fallback={<RouteFallback />}>
                 <PromptPiiVault />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/audio-silence-trimmer"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <AudioSilenceTrimmer />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/data"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <CategoryHub category="Data" />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/security"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <CategoryHub category="Security" />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/finance"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <CategoryHub category="Finance" />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/dev"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <CategoryHub category="Dev" />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/text"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <CategoryHub category="Text" />
               </Suspense>
             }
           />

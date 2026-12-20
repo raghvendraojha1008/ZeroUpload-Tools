@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { ArrowRight, KeyRound, Lock, ShieldCheck, Sparkles } from 'lucide-react'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { CopyButton } from '../components/CopyButton'
@@ -42,7 +43,10 @@ const APP_SCHEMA = buildAppSchema({
 export function PromptPiiVault() {
   usePageMeta(PAGE_META.promptPiiVault)
 
-  const [rawPrompt, setRawPrompt] = useState(SAMPLE_RAW)
+  const location = useLocation()
+  const handoff = (location.state as { handoff?: string } | null)?.handoff
+
+  const [rawPrompt, setRawPrompt] = useState(() => handoff ?? SAMPLE_RAW)
   const [customTermsText, setCustomTermsText] = useState('Acme Corp')
   const [aiReply, setAiReply] = useState(SAMPLE_REPLY)
   const [options, setOptions] = useState<Omit<ScrubOptions, 'customTerms'>>({

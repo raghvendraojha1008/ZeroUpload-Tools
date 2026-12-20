@@ -296,6 +296,42 @@ export const PAGE_META = {
       'Scrub emails, API keys, JWTs, IPs, and custom terms into safe placeholders before ChatGPT or Claude, then restore real values locally.',
     path: '/tools/prompt-pii-vault',
   },
+  audioSilenceTrimmer: {
+    title: 'Audio Silence Trimmer & WAV Normalizer',
+    description:
+      'Remove dead-air pauses and normalize audio loudness 100% locally in your browser via Web Audio API with zero minute limits or uploads.',
+    path: '/tools/audio-silence-trimmer',
+  },
+  categoryData: {
+    title: 'Client-Side Data, PDF & CSV Tools',
+    description:
+      'Free browser-local tools for JSON, Parquet, CSV cleaning, SQL dumps, PDF signing, and PDF bank statement extraction with zero file limits.',
+    path: '/tools/data',
+  },
+  categorySecurity: {
+    title: 'Zero-Upload Security & Auth Tools',
+    description:
+      'Decode JWTs, SAML, WebAuthn Passkeys, SSL/CSR certificates, scrub HAR logs, and anonymize AI prompts locally in your browser.',
+    path: '/tools/security',
+  },
+  categoryFinance: {
+    title: 'Freelance, Invoice & Margin Tools',
+    description:
+      'Compare Stripe, PayPal, and Wise fees, calculate OmniMargin profit, generate watermark-free PDF invoices, and extract bank statements.',
+    path: '/tools/finance',
+  },
+  categoryDev: {
+    title: 'In-Browser Developer Utilities',
+    description:
+      'Generate TypeScript/Zod schemas, test regex, parse URLs and cron schedules, minify SVGs, count LLM tokens, and configure MCP locally.',
+    path: '/tools/dev',
+  },
+  categoryText: {
+    title: 'Markdown, Subtitle & Audio Tools',
+    description:
+      'Build padded Markdown tables, clean Whisper/SRT/VTT captions, and trim audio dead air locally with zero sign-ups or watermarks.',
+    path: '/tools/text',
+  },
   privacyPolicy: {
     title: 'Privacy Policy',
     description:

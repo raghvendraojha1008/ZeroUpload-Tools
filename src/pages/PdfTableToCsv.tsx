@@ -5,6 +5,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs'
 import { CopyButton } from '../components/CopyButton'
 import { JsonLd } from '../components/FaqAccordion'
 import { Panel } from '../components/Panel'
+import { PipelineBar } from '../components/PipelineBar'
 import { StatStrip } from '../components/StatStrip'
 import { Switch } from '../components/Switch'
 import { ToolGuide, buildAppSchema, buildFaqSchema } from '../components/ToolGuide'
@@ -203,7 +204,13 @@ export function PdfTableToCsv() {
         )}
 
         {extracted.rows.length > 0 && (
-          <Panel
+          <div className="space-y-3">
+            <PipelineBar
+              targets={[
+                { label: 'Clean & Filter CSV', to: '/tools/csv-column-cleaner', payload: csvOutput },
+              ]}
+            />
+            <Panel
             title="Extracted Table Preview"
             subtitle={`Showing ${Math.min(200, extracted.rows.length)} of ${extracted.rows.length} rows`}
             action={
@@ -251,6 +258,7 @@ export function PdfTableToCsv() {
               </table>
             </div>
           </Panel>
+          </div>
         )}
       </div>
 

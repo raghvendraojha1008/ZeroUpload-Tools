@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import {
   Columns3,
   Download,
@@ -70,7 +71,9 @@ export function CsvColumnCleaner() {
   usePageMeta(PAGE_META.csvColumnCleaner)
 
   const toast = useToast()
-  const [source, setSource] = useState('')
+  const location = useLocation()
+  const handoff = (location.state as { handoff?: string } | null)?.handoff
+  const [source, setSource] = useState(() => handoff ?? '')
   const [fileName, setFileName] = useState<string | null>(null)
   const [readError, setReadError] = useState<string | null>(null)
   const [errorDismissed, setErrorDismissed] = useState(false)

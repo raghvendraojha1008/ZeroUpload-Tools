@@ -4,6 +4,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs'
 import { CopyButton } from '../components/CopyButton'
 import { JsonLd } from '../components/FaqAccordion'
 import { Panel } from '../components/Panel'
+import { PipelineBar } from '../components/PipelineBar'
 import { StatStrip } from '../components/StatStrip'
 import { Switch } from '../components/Switch'
 import { ToolGuide, buildAppSchema, buildFaqSchema } from '../components/ToolGuide'
@@ -211,6 +212,10 @@ export function SubtitleCleaner() {
             />
           </Panel>
         </div>
+
+        <PipelineBar
+          targets={[{ label: 'Count Tokens in LLM Counter', to: '/tools/llm-token-counter', payload: output }]}
+        />
       </div>
 
       <ToolGuide

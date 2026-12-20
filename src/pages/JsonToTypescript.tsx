@@ -1,4 +1,5 @@
-import { useState, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import {
   FileCode2,
   Code2,
@@ -60,9 +61,15 @@ const APP_SCHEMA = buildAppSchema({
 
 export function JsonToTypescript() {
   const toast = useToast()
+  const location = useLocation()
   usePageMeta(PAGE_META.jsonToTypescript)
 
   const [input, setInput] = usePersistedState('cdt-json-to-ts-input', SAMPLE_JSON)
+
+  useEffect(() => {
+    const handoff = (location.state as { handoff?: string } | null)?.handoff
+    if (handoff) setInput(handoff)
+  }, [location.state, setInput])
   const [rootName, setRootName] = usePersistedState('cdt-json-to-ts-root', 'UserResponse')
   const [target, setTarget] = useState<GeneratorTarget>('interfaces')
   const [exportTypes, setExportTypes] = useState(true)

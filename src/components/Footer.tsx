@@ -45,6 +45,24 @@ export function Footer() {
 
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+              Categories
+            </p>
+            <ul className="mt-3 space-y-2">
+              {(['Data', 'Security', 'Finance', 'Dev', 'Text'] as const).map((cat) => (
+                <li key={cat}>
+                  <Link
+                    to={`/tools/${cat.toLowerCase()}`}
+                    className="text-slate-600 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
+                  >
+                    {cat} Tools
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
               Guarantees
             </p>
             <ul className="mt-3 space-y-2 text-slate-600 dark:text-slate-400">

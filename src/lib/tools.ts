@@ -491,6 +491,16 @@ export const TOOLS: Tool[] = [
     icon: ShieldCheck,
     tags: ['pii', 'prompt', 'anonymize', 'chatgpt', 'claude', 'redact', 'restore', 'privacy'],
   },
+  {
+    id: 'audio-silence-trimmer',
+    name: 'Audio Silence Trimmer',
+    description:
+      'Remove dead-air pauses from podcasts and voice memos and normalize loudness locally with zero minute limits.',
+    href: '/tools/audio-silence-trimmer',
+    category: 'Text',
+    icon: History,
+    tags: ['audio', 'silence', 'trim', 'podcast', 'wav', 'normalize', 'voice', 'unlimited'],
+  },
 ]
 
 export function matchesTool(tool: Tool, query: string): boolean {

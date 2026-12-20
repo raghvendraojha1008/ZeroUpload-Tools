@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { AlertCircle, ArrowLeftRight, Braces, Lock, ShieldCheck, Sparkles } from 'lucide-react'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { CopyButton } from '../components/CopyButton'
 import { JsonLd } from '../components/FaqAccordion'
 import { Panel } from '../components/Panel'
+import { PipelineBar } from '../components/PipelineBar'
 import { StatStrip } from '../components/StatStrip'
 import { ToolGuide, buildAppSchema, buildFaqSchema } from '../components/ToolGuide'
 import { ToolHeader } from '../components/ToolHeader'
@@ -41,8 +43,11 @@ const APP_SCHEMA = buildAppSchema({
 export function JsonToToon() {
   usePageMeta(PAGE_META.jsonToToon)
 
+  const location = useLocation()
+  const handoff = (location.state as { handoff?: string } | null)?.handoff
+
   const [mode, setMode] = useState<'json-to-toon' | 'toon-to-json'>('json-to-toon')
-  const [input, setInput] = useState(SAMPLE_JSON)
+  const [input, setInput] = useState(() => handoff ?? SAMPLE_JSON)
 
   const { output, error, stats } = useMemo(() => {
     if (!input.trim()) {
@@ -164,6 +169,15 @@ export function JsonToToon() {
             />
           </Panel>
         </div>
+
+        <PipelineBar
+          targets={[
+            { label: 'LLM Token Counter', to: '/tools/llm-token-counter', payload: output },
+            ...(mode === 'toon-to-json'
+              ? [{ label: 'JSON to TypeScript', to: '/tools/json-to-typescript', payload: output }]
+              : []),
+          ]}
+        />
       </div>
 
       <ToolGuide
