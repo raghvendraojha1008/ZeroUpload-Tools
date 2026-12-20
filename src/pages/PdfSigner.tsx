@@ -16,6 +16,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs'
 import { JsonLd } from '../components/FaqAccordion'
 import { Panel } from '../components/Panel'
 import { StatStrip } from '../components/StatStrip'
+import { StepRoadmap } from '../components/StepRoadmap'
 import { ToolGuide, buildAppSchema, buildFaqSchema } from '../components/ToolGuide'
 import { ToolHeader } from '../components/ToolHeader'
 import { FAQ_ITEMS, PRIVACY_INTRO, PRIVACY_POINTS, STEPS } from '../features/pdf-signer/content'
@@ -226,28 +227,37 @@ export function PdfSigner() {
       />
 
       <div className="mt-6 space-y-4">
-        <StatStrip
-          items={[
-            { label: 'Pages Loaded', value: String(pages.length), icon: FileSignature, tone: pages.length > 0 ? 'ok' : 'default' },
-            { label: 'Placed Stamps', value: String(stamps.length), icon: PenTool },
-            { label: 'Daily Limit', value: 'Unlimited · Free', icon: Check, tone: 'ok' },
+        <StepRoadmap
+          steps={[
+            { label: 'Load PDF', done: Boolean(pdfBytes), active: !pdfBytes },
+            { label: 'Create Signature & Stamp', active: Boolean(pdfBytes) && stamps.length === 0, done: stamps.length > 0 },
+            { label: 'Download Signed PDF', active: stamps.length > 0 },
           ]}
         />
 
-        {error && (
-          <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-300">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>{error}</span>
-          </div>
+        {pdfBytes && (
+          <StatStrip
+            items={[
+              { label: 'Pages Loaded', value: String(pages.length), icon: FileSignature, tone: 'ok' },
+              { label: 'Placed Stamps', value: String(stamps.length), icon: PenTool },
+              { label: 'Daily Limit', value: 'Unlimited · Free', icon: Check, tone: 'ok' },
+            ]}
+          />
         )}
 
-        <div className="grid gap-4 lg:grid-cols-[360px_minmax(0,1fr)]">
+        <div className={`grid gap-4 ${pdfBytes ? 'lg:grid-cols-[360px_minmax(0,1fr)]' : ''}`}>
+          {error && (
+            <div className="col-span-full flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-300">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
           <div className="space-y-4">
             <Panel title="1. Load PDF" subtitle="Unlimited pages, zero uploads">
               <div className="flex flex-wrap gap-2">
                 <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700">
                   <Upload className="h-3.5 w-3.5" />
-                  Choose PDF
+                  {pdfBytes ? 'Replace PDF' : 'Choose PDF'}
                   <input
                     type="file"
                     accept="application/pdf,.pdf"
@@ -265,6 +275,8 @@ export function PdfSigner() {
               </div>
             </Panel>
 
+            {pdfBytes && (
+              <>
             <Panel title="2. Create Signature" subtitle="Draw, type cursive, or upload PNG">
               <div className="space-y-3">
                 <div className="flex gap-1.5">
@@ -383,8 +395,11 @@ export function PdfSigner() {
                 />
               )}
             </Panel>
+              </>
+            )}
           </div>
 
+          {pdfBytes && pageInfo && (
           <Panel
             title="Page Placement Canvas"
             subtitle={pageInfo ? `Page ${activePage + 1} of ${pages.length} (${Math.round(pageInfo.width)}×${Math.round(pageInfo.height)} pt)` : 'Load a PDF or sample contract to begin'}
@@ -455,12 +470,9 @@ export function PdfSigner() {
                   ))}
                 </div>
               </div>
-            ) : (
-              <div className="flex h-72 items-center justify-center rounded-lg border border-dashed border-slate-300 text-xs text-slate-500 dark:border-slate-700">
-                Choose a PDF file or click "Load Sample Contract" on the left.
-              </div>
-            )}
+            ) : null}
           </Panel>
+          )}
         </div>
       </div>
 

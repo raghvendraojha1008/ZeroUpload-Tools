@@ -6,6 +6,7 @@ import { JsonLd } from '../components/FaqAccordion'
 import { Panel } from '../components/Panel'
 import { PipelineBar } from '../components/PipelineBar'
 import { StatStrip } from '../components/StatStrip'
+import { StepRoadmap } from '../components/StepRoadmap'
 import { ToolGuide, buildAppSchema, buildFaqSchema } from '../components/ToolGuide'
 import { ToolHeader } from '../components/ToolHeader'
 import { FAQ_ITEMS, PRIVACY_INTRO, PRIVACY_POINTS, STEPS } from '../features/sbom-viewer/content'
@@ -127,30 +128,38 @@ export function SbomViewer() {
       />
 
       <div className="mt-6 space-y-4">
-        <StatStrip
-          items={[
-            {
-              label: 'Components',
-              value: summary ? `${summary.components.length} (${summary.format})` : '—',
-              icon: Package,
-              tone: summary ? 'ok' : 'default',
-            },
-            {
-              label: 'Copyleft / Unknown',
-              value: summary
-                ? `${summary.riskCounts.copyleft} copyleft · ${summary.riskCounts.unknown} unknown`
-                : '—',
-              icon: ShieldAlert,
-              tone: summary && summary.riskCounts.copyleft > 0 ? 'warn' : 'ok',
-            },
-            {
-              label: 'NTIA / CRA Score',
-              value: summary ? `${summary.ntiaScorePct}%` : '—',
-              icon: CheckCircle2,
-              tone: summary && summary.ntiaScorePct === 100 ? 'ok' : 'warn',
-            },
+        <StepRoadmap
+          steps={[
+            { label: 'Load CycloneDX or SPDX JSON', done: Boolean(summary), active: !summary },
+            { label: 'Audit Licenses & CRA Score', active: Boolean(summary) },
+            { label: 'Export CSV', active: Boolean(summary) },
           ]}
         />
+
+        {summary && (
+          <StatStrip
+            items={[
+              {
+                label: 'Components',
+                value: `${summary.components.length} (${summary.format})`,
+                icon: Package,
+                tone: 'ok',
+              },
+              {
+                label: 'Copyleft / Unknown',
+                value: `${summary.riskCounts.copyleft} copyleft · ${summary.riskCounts.unknown} unknown`,
+                icon: ShieldAlert,
+                tone: summary.riskCounts.copyleft > 0 ? 'warn' : 'ok',
+              },
+              {
+                label: 'NTIA / CRA Score',
+                value: `${summary.ntiaScorePct}%`,
+                icon: CheckCircle2,
+                tone: summary.ntiaScorePct === 100 ? 'ok' : 'warn',
+              },
+            ]}
+          />
+        )}
 
         <Panel
           title="Load SBOM JSON (CycloneDX or SPDX)"

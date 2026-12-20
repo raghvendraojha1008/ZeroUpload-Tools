@@ -7,6 +7,7 @@ import { JsonLd } from '../components/FaqAccordion'
 import { Panel } from '../components/Panel'
 import { PipelineBar } from '../components/PipelineBar'
 import { StatStrip } from '../components/StatStrip'
+import { StepRoadmap } from '../components/StepRoadmap'
 import { ToolGuide, buildAppSchema, buildFaqSchema } from '../components/ToolGuide'
 import { ToolHeader } from '../components/ToolHeader'
 import { FAQ_ITEMS, PRIVACY_INTRO, PRIVACY_POINTS, STEPS } from '../features/llm-token-counter/content'
@@ -69,19 +70,29 @@ export function LlmTokenCounter() {
       />
 
       <div className="mt-6 space-y-4">
-        <StatStrip
-          items={[
-            { label: 'Estimated Tokens', value: analysis.tokens.toLocaleString(), icon: Sparkles, tone: 'ok' },
-            { label: 'Words / Lines', value: `${analysis.words} / ${analysis.lines}`, icon: FileText },
-            {
-              label: 'Chars per Token',
-              value: analysis.charsPerToken ? `${analysis.charsPerToken}x` : '—',
-              icon: Coins,
-            },
+        <StepRoadmap
+          steps={[
+            { label: 'Paste Prompt or Context', done: Boolean(text.trim()), active: !text.trim() },
+            { label: 'Check Context Fill & Cost', active: Boolean(text.trim()) },
+            { label: 'Shrink or Mask PII', active: Boolean(text.trim()) },
           ]}
         />
 
-        <div className="grid gap-4 lg:grid-cols-2">
+        {text.trim() && (
+          <StatStrip
+            items={[
+              { label: 'Estimated Tokens', value: analysis.tokens.toLocaleString(), icon: Sparkles, tone: 'ok' },
+              { label: 'Words / Lines', value: `${analysis.words} / ${analysis.lines}`, icon: FileText },
+              {
+                label: 'Chars per Token',
+                value: analysis.charsPerToken ? `${analysis.charsPerToken}x` : '—',
+                icon: Coins,
+              },
+            ]}
+          />
+        )}
+
+        <div className={`grid gap-4 ${text.trim() ? 'lg:grid-cols-2' : ''}`}>
           <Panel
             title="Prompt / Context Input"
             subtitle="Runs locally — safe for proprietary prompts & JSON"
@@ -121,6 +132,7 @@ export function LlmTokenCounter() {
             />
           </Panel>
 
+          {text.trim() && (
           <Panel
             title="Model Context & Cost Estimate"
             subtitle="Input cost per request and per 1,000 requests"
@@ -161,6 +173,7 @@ export function LlmTokenCounter() {
               })}
             </div>
           </Panel>
+          )}
         </div>
 
         <PipelineBar

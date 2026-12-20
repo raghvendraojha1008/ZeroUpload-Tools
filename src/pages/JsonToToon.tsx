@@ -7,6 +7,7 @@ import { JsonLd } from '../components/FaqAccordion'
 import { Panel } from '../components/Panel'
 import { PipelineBar } from '../components/PipelineBar'
 import { StatStrip } from '../components/StatStrip'
+import { StepRoadmap } from '../components/StepRoadmap'
 import { ToolGuide, buildAppSchema, buildFaqSchema } from '../components/ToolGuide'
 import { ToolHeader } from '../components/ToolHeader'
 import { FAQ_ITEMS, PRIVACY_INTRO, PRIVACY_POINTS, STEPS } from '../features/json-to-toon/content'
@@ -99,46 +100,59 @@ export function JsonToToon() {
       />
 
       <div className="mt-6 space-y-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={handleFlip}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
-          >
-            <ArrowLeftRight className="h-3.5 w-3.5 text-emerald-500" />
-            {mode === 'json-to-toon' ? 'Mode: JSON → TOON (Switch)' : 'Mode: TOON → JSON (Switch)'}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setMode('json-to-toon')
-              setInput(SAMPLE_JSON)
-            }}
-            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
-          >
-            Load Sample
-          </button>
-          <button
-            type="button"
-            onClick={() => setInput('')}
-            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
-          >
-            Clear
-          </button>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <StepRoadmap
+            steps={[
+              { label: 'Paste JSON or TOON', done: Boolean(input.trim()), active: !input.trim() },
+              { label: 'Inspect Token Savings', active: Boolean(output) },
+              { label: 'Copy or Switch Mode', active: Boolean(output) },
+            ]}
+          />
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleFlip}
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+              <ArrowLeftRight className="h-3.5 w-3.5 text-emerald-500" />
+              {mode === 'json-to-toon' ? 'Mode: JSON → TOON (Switch)' : 'Mode: TOON → JSON (Switch)'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMode('json-to-toon')
+                setInput(SAMPLE_JSON)
+              }}
+              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+            >
+              Load Sample
+            </button>
+            {input && (
+              <button
+                type="button"
+                onClick={() => setInput('')}
+                className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+              >
+                Clear
+              </button>
+            )}
+          </div>
         </div>
 
-        <StatStrip
-          items={[
-            { label: 'JSON Tokens (est.)', value: String(stats.jsonTokens), icon: Braces },
-            { label: 'TOON Tokens (est.)', value: String(stats.toonTokens), icon: Sparkles, tone: 'ok' },
-            {
-              label: 'Token Reduction',
-              value: `${stats.tokenSavingsPct}% (${stats.byteSavingsPct}% bytes)`,
-              icon: ShieldCheck,
-              tone: stats.tokenSavingsPct > 0 ? 'ok' : 'default',
-            },
-          ]}
-        />
+        {input.trim() && (
+          <StatStrip
+            items={[
+              { label: 'JSON Tokens (est.)', value: String(stats.jsonTokens), icon: Braces },
+              { label: 'TOON Tokens (est.)', value: String(stats.toonTokens), icon: Sparkles, tone: 'ok' },
+              {
+                label: 'Token Reduction',
+                value: `${stats.tokenSavingsPct}% (${stats.byteSavingsPct}% bytes)`,
+                icon: ShieldCheck,
+                tone: stats.tokenSavingsPct > 0 ? 'ok' : 'default',
+              },
+            ]}
+          />
+        )}
 
         {error && (
           <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-300">
@@ -147,7 +161,7 @@ export function JsonToToon() {
           </div>
         )}
 
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className={`grid gap-4 ${output ? 'lg:grid-cols-2' : ''}`}>
           <Panel
             title={mode === 'json-to-toon' ? 'Input JSON' : 'Input TOON'}
             subtitle="Paste data locally — never uploaded"
@@ -162,6 +176,7 @@ export function JsonToToon() {
             />
           </Panel>
 
+          {output && (
           <Panel
             title={mode === 'json-to-toon' ? 'TOON Output' : 'JSON Output'}
             subtitle="Ready to paste into your LLM prompt or code"
@@ -175,6 +190,7 @@ export function JsonToToon() {
               className="w-full rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs text-slate-900 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
             />
           </Panel>
+          )}
         </div>
 
         <PipelineBar

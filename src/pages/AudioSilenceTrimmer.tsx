@@ -4,6 +4,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs'
 import { JsonLd } from '../components/FaqAccordion'
 import { Panel } from '../components/Panel'
 import { StatStrip } from '../components/StatStrip'
+import { StepRoadmap } from '../components/StepRoadmap'
 import { Switch } from '../components/Switch'
 import { ToolGuide, buildAppSchema, buildFaqSchema } from '../components/ToolGuide'
 import { ToolHeader } from '../components/ToolHeader'
@@ -109,33 +110,43 @@ export function AudioSilenceTrimmer() {
       />
 
       <div className="mt-6 space-y-4">
-        <StatStrip
-          items={[
-            {
-              label: 'Original Length',
-              value: result ? `${result.originalDurationSec.toFixed(1)}s` : '—',
-              icon: Clock,
-            },
-            {
-              label: 'Trimmed Length',
-              value: result ? `${result.trimmedDurationSec.toFixed(1)}s` : '—',
-              icon: Scissors,
-              tone: result ? 'ok' : 'default',
-            },
-            {
-              label: 'Dead Air Removed',
-              value: result ? `${result.removedSec.toFixed(1)}s (${result.keptSegments} clips)` : '—',
-              icon: AudioLines,
-              tone: result && result.removedSec > 0 ? 'ok' : 'default',
-            },
+        <StepRoadmap
+          steps={[
+            { label: 'Load Audio File', done: Boolean(monoSamples), active: !monoSamples },
+            { label: 'Tune Silence & Loudness', active: Boolean(monoSamples), done: Boolean(result) },
+            { label: 'Preview & Export WAV', active: Boolean(previewUrl) },
           ]}
         />
+
+        {result && (
+          <StatStrip
+            items={[
+              {
+                label: 'Original Length',
+                value: `${result.originalDurationSec.toFixed(1)}s`,
+                icon: Clock,
+              },
+              {
+                label: 'Trimmed Length',
+                value: `${result.trimmedDurationSec.toFixed(1)}s`,
+                icon: Scissors,
+                tone: 'ok',
+              },
+              {
+                label: 'Dead Air Removed',
+                value: `${result.removedSec.toFixed(1)}s (${result.keptSegments} clips)`,
+                icon: AudioLines,
+                tone: result.removedSec > 0 ? 'ok' : 'default',
+              },
+            ]}
+          />
+        )}
 
         <Panel title="1. Load Audio File" subtitle="MP3, WAV, M4A, OGG, or WebM — processed strictly on your device">
           <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/70 px-6 py-8 text-center transition hover:border-emerald-400 dark:border-slate-700 dark:bg-slate-950/60">
             <Upload className="mb-2 h-6 w-6 text-emerald-500" />
             <span className="text-sm font-medium text-slate-800 dark:text-slate-200">
-              {busy ? 'Decoding audio waveform…' : 'Click or drop any audio file here'}
+              {busy ? 'Decoding audio waveform…' : monoSamples ? `Loaded: ${fileName} (click to replace)` : 'Click or drop any audio file here'}
             </span>
             <span className="mt-1 text-xs text-slate-500">Zero minute caps — runs via native Web Audio API</span>
             <input
@@ -147,7 +158,8 @@ export function AudioSilenceTrimmer() {
           </label>
         </Panel>
 
-        <Panel title="2. Silence & Loudness Controls" subtitle="Adjust sensitivity without re-uploading">
+        {monoSamples && (
+          <Panel title="2. Silence & Loudness Controls" subtitle="Adjust sensitivity without re-uploading">
           <div className="flex flex-wrap items-center gap-6">
             <label className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
               Threshold ({options.thresholdDb} dB):
@@ -192,6 +204,7 @@ export function AudioSilenceTrimmer() {
             />
           </div>
         </Panel>
+        )}
 
         {error && (
           <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-300">

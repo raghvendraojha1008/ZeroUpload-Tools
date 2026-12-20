@@ -5,6 +5,7 @@ import { CopyButton } from '../components/CopyButton'
 import { JsonLd } from '../components/FaqAccordion'
 import { Panel } from '../components/Panel'
 import { StatStrip } from '../components/StatStrip'
+import { StepRoadmap } from '../components/StepRoadmap'
 import { Switch } from '../components/Switch'
 import { ToolGuide, buildAppSchema, buildFaqSchema } from '../components/ToolGuide'
 import { ToolHeader } from '../components/ToolHeader'
@@ -52,9 +53,13 @@ export function PdfDiff() {
   const [changesOnly, setChangesOnly] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  const hasInput = leftText.trim().length > 0 || rightText.trim().length > 0
   const diff = useMemo(
-    () => diffLineArrays(leftText.split(/\r?\n/), rightText.split(/\r?\n/), options),
-    [leftText, rightText, options],
+    () =>
+      hasInput
+        ? diffLineArrays(leftText.split(/\r?\n/), rightText.split(/\r?\n/), options)
+        : { lines: [], added: 0, removed: 0, unchanged: 0 },
+    [hasInput, leftText, rightText, options],
   )
 
   const visibleLines = useMemo(
@@ -106,59 +111,41 @@ export function PdfDiff() {
       />
 
       <div className="mt-6 space-y-4">
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              setLeftText(SAMPLE_LEFT)
-              setRightText(SAMPLE_RIGHT)
-              setError(null)
-            }}
-            className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
-          >
-            Load Sample
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setLeftText('')
-              setRightText('')
-              setError(null)
-            }}
-            className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
-          >
-            Clear All
-          </button>
-        </div>
-
-        <StatStrip
-          items={[
-            { label: 'Added Lines', value: `+${diff.added}`, icon: Plus, tone: diff.added > 0 ? 'ok' : 'default' },
-            { label: 'Removed Lines', value: `-${diff.removed}`, icon: Minus, tone: diff.removed > 0 ? 'warn' : 'default' },
-            { label: 'Unchanged Lines', value: String(diff.unchanged), icon: FileDiff },
-          ]}
-        />
-
-        <Panel title="Comparison Controls" subtitle="Filter out formatting noise so only real edits remain">
-          <div className="flex flex-wrap items-center gap-5">
-            <Switch
-              checked={options.ignoreWhitespace}
-              onChange={(v) => setOptions((o) => ({ ...o, ignoreWhitespace: v }))}
-              label="Ignore extra whitespace"
-            />
-            <Switch
-              checked={options.ignoreCase}
-              onChange={(v) => setOptions((o) => ({ ...o, ignoreCase: v }))}
-              label="Ignore case"
-            />
-            <Switch
-              checked={options.ignorePageNumbers}
-              onChange={(v) => setOptions((o) => ({ ...o, ignorePageNumbers: v }))}
-              label="Ignore page numbers"
-            />
-            <Switch checked={changesOnly} onChange={setChangesOnly} label="Show changes only" />
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <StepRoadmap
+            steps={[
+              { label: 'Load v1 & v2 PDFs or Text', done: hasInput, active: !hasInput },
+              { label: 'Filter Noise & Compare', active: hasInput },
+              { label: 'Copy Redline', active: diff.lines.length > 0 },
+            ]}
+          />
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setLeftText(SAMPLE_LEFT)
+                setRightText(SAMPLE_RIGHT)
+                setError(null)
+              }}
+              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+            >
+              Load Sample
+            </button>
+            {hasInput && (
+              <button
+                type="button"
+                onClick={() => {
+                  setLeftText('')
+                  setRightText('')
+                  setError(null)
+                }}
+                className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+              >
+                Clear All
+              </button>
+            )}
           </div>
-        </Panel>
+        </div>
 
         {error && (
           <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-300">
@@ -209,31 +196,64 @@ export function PdfDiff() {
           </Panel>
         </div>
 
-        <Panel
-          title="Redline Diff Output"
-          subtitle={`${visibleLines.length} lines shown`}
-          action={<CopyButton value={redlineText} label="Copy Redline" />}
-        >
-          <div className="max-h-96 overflow-y-auto rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs dark:border-slate-800 dark:bg-slate-950">
-            {visibleLines.map((line, idx) => (
-              <div
-                key={idx}
-                className={`rounded px-2 py-0.5 ${
-                  line.type === 'added'
-                    ? 'bg-emerald-100/80 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200'
-                    : line.type === 'removed'
-                      ? 'bg-rose-100/80 text-rose-900 line-through dark:bg-rose-950/60 dark:text-rose-200'
-                      : 'text-slate-600 dark:text-slate-400'
-                }`}
-              >
-                <span className="mr-2 select-none font-bold">
-                  {line.type === 'added' ? '+' : line.type === 'removed' ? '-' : ' '}
-                </span>
-                {line.text}
+        {hasInput && (
+          <>
+            <StatStrip
+              items={[
+                { label: 'Added Lines', value: `+${diff.added}`, icon: Plus, tone: diff.added > 0 ? 'ok' : 'default' },
+                { label: 'Removed Lines', value: `-${diff.removed}`, icon: Minus, tone: diff.removed > 0 ? 'warn' : 'default' },
+                { label: 'Unchanged Lines', value: String(diff.unchanged), icon: FileDiff },
+              ]}
+            />
+
+            <Panel title="Comparison Controls" subtitle="Filter out formatting noise so only real edits remain">
+              <div className="flex flex-wrap items-center gap-5">
+                <Switch
+                  checked={options.ignoreWhitespace}
+                  onChange={(v) => setOptions((o) => ({ ...o, ignoreWhitespace: v }))}
+                  label="Ignore extra whitespace"
+                />
+                <Switch
+                  checked={options.ignoreCase}
+                  onChange={(v) => setOptions((o) => ({ ...o, ignoreCase: v }))}
+                  label="Ignore case"
+                />
+                <Switch
+                  checked={options.ignorePageNumbers}
+                  onChange={(v) => setOptions((o) => ({ ...o, ignorePageNumbers: v }))}
+                  label="Ignore page numbers"
+                />
+                <Switch checked={changesOnly} onChange={setChangesOnly} label="Show changes only" />
               </div>
-            ))}
-          </div>
-        </Panel>
+            </Panel>
+
+            <Panel
+              title="Redline Diff Output"
+              subtitle={`${visibleLines.length} lines shown`}
+              action={<CopyButton value={redlineText} label="Copy Redline" />}
+            >
+              <div className="max-h-96 overflow-y-auto rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs dark:border-slate-800 dark:bg-slate-950">
+                {visibleLines.map((line, idx) => (
+                  <div
+                    key={idx}
+                    className={`rounded px-2 py-0.5 ${
+                      line.type === 'added'
+                        ? 'bg-emerald-100/80 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200'
+                        : line.type === 'removed'
+                          ? 'bg-rose-100/80 text-rose-900 line-through dark:bg-rose-950/60 dark:text-rose-200'
+                          : 'text-slate-600 dark:text-slate-400'
+                    }`}
+                  >
+                    <span className="mr-2 select-none font-bold">
+                      {line.type === 'added' ? '+' : line.type === 'removed' ? '-' : ' '}
+                    </span>
+                    {line.text}
+                  </div>
+                ))}
+              </div>
+            </Panel>
+          </>
+        )}
       </div>
 
       <ToolGuide

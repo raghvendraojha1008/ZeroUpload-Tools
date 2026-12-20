@@ -6,6 +6,7 @@ import { JsonLd } from '../components/FaqAccordion'
 import { Panel } from '../components/Panel'
 import { PipelineBar } from '../components/PipelineBar'
 import { StatStrip } from '../components/StatStrip'
+import { StepRoadmap } from '../components/StepRoadmap'
 import { Switch } from '../components/Switch'
 import { ToolGuide, buildAppSchema, buildFaqSchema } from '../components/ToolGuide'
 import { ToolHeader } from '../components/ToolHeader'
@@ -95,19 +96,30 @@ export function SubtitleCleaner() {
       />
 
       <div className="mt-6 space-y-4">
-        <StatStrip
-          items={[
-            { label: 'Parsed Cues', value: String(rawCount), icon: Captions },
-            { label: 'Cleaned Cues', value: String(cleanedCount), icon: Sparkles, tone: 'ok' },
-            {
-              label: 'Time Shift',
-              value: `${options.shiftMs >= 0 ? '+' : ''}${options.shiftMs} ms`,
-              icon: Clock,
-            },
+        <StepRoadmap
+          steps={[
+            { label: 'Paste or Load Subtitles', done: Boolean(input.trim()), active: !input.trim() },
+            { label: 'Clean & Shift Timings', active: Boolean(input.trim()) },
+            { label: 'Copy or Download', active: Boolean(output) },
           ]}
         />
 
-        <Panel title="Cleanup, Sync & Output Format" subtitle="Unlimited cues — works on multi-hour transcripts">
+        {input.trim() && (
+          <StatStrip
+            items={[
+              { label: 'Parsed Cues', value: String(rawCount), icon: Captions },
+              { label: 'Cleaned Cues', value: String(cleanedCount), icon: Sparkles, tone: 'ok' },
+              {
+                label: 'Time Shift',
+                value: `${options.shiftMs >= 0 ? '+' : ''}${options.shiftMs} ms`,
+                icon: Clock,
+              },
+            ]}
+          />
+        )}
+
+        {input.trim() && (
+          <Panel title="Cleanup, Sync & Output Format" subtitle="Unlimited cues — works on multi-hour transcripts">
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-5">
               <Switch
@@ -173,13 +185,24 @@ export function SubtitleCleaner() {
             </div>
           </div>
         </Panel>
+        )}
 
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className={`grid gap-4 ${output ? 'lg:grid-cols-2' : ''}`}>
           <Panel
             title="Input Subtitles"
             subtitle="Paste SRT, VTT, or SBV"
             action={
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
+                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700">
+                  <Upload className="h-3.5 w-3.5" />
+                  Upload File
+                  <input
+                    type="file"
+                    accept=".srt,.vtt,.sbv,.txt"
+                    className="hidden"
+                    onChange={(e) => handleFileUpload(e.target.files?.[0])}
+                  />
+                </label>
                 <button
                   type="button"
                   onClick={() => setInput(SAMPLE_VTT)}
@@ -187,13 +210,15 @@ export function SubtitleCleaner() {
                 >
                   Load Sample
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setInput('')}
-                  className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
-                >
-                  Clear
-                </button>
+                {input && (
+                  <button
+                    type="button"
+                    onClick={() => setInput('')}
+                    className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                  >
+                    Clear
+                  </button>
+                )}
               </div>
             }
           >
@@ -207,6 +232,7 @@ export function SubtitleCleaner() {
             />
           </Panel>
 
+          {output && (
           <Panel
             title="Cleaned Output"
             subtitle={`Formatted as ${format.toUpperCase()}`}
@@ -233,6 +259,7 @@ export function SubtitleCleaner() {
               className="w-full rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs text-slate-900 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
             />
           </Panel>
+          )}
         </div>
 
         <PipelineBar

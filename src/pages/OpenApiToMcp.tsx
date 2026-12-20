@@ -6,6 +6,7 @@ import { JsonLd } from '../components/FaqAccordion'
 import { Panel } from '../components/Panel'
 import { PipelineBar } from '../components/PipelineBar'
 import { StatStrip } from '../components/StatStrip'
+import { StepRoadmap } from '../components/StepRoadmap'
 import { ToolGuide, buildAppSchema, buildFaqSchema } from '../components/ToolGuide'
 import { ToolHeader } from '../components/ToolHeader'
 import { FAQ_ITEMS, PRIVACY_INTRO, PRIVACY_POINTS, STEPS } from '../features/openapi-to-mcp/content'
@@ -120,18 +121,28 @@ export function OpenApiToMcp() {
       />
 
       <div className="mt-6 space-y-4">
-        <StatStrip
-          items={[
-            {
-              label: 'MCP Tools Generated',
-              value: result ? String(result.tools.length) : '0',
-              icon: Workflow,
-              tone: result && result.tools.length > 0 ? 'ok' : 'default',
-            },
-            { label: '$ref Resolution', value: 'Local JSON Pointer', icon: Code2 },
-            { label: 'Network Calls', value: '0 · Browser Only', icon: Lock, tone: 'ok' },
+        <StepRoadmap
+          steps={[
+            { label: 'Paste OpenAPI 3.x JSON', done: Boolean(result), active: !specInput.trim() },
+            { label: 'Switch JSON / TS Stubs', active: Boolean(result) },
+            { label: 'Copy or Check Tokens', active: Boolean(result) },
           ]}
         />
+
+        {result && (
+          <StatStrip
+            items={[
+              {
+                label: 'MCP Tools Generated',
+                value: String(result.tools.length),
+                icon: Workflow,
+                tone: result.tools.length > 0 ? 'ok' : 'default',
+              },
+              { label: '$ref Resolution', value: 'Local JSON Pointer', icon: Code2 },
+              { label: 'Network Calls', value: '0 · Browser Only', icon: Lock, tone: 'ok' },
+            ]}
+          />
+        )}
 
         {error && (
           <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-300">
@@ -140,7 +151,7 @@ export function OpenApiToMcp() {
           </div>
         )}
 
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className={`grid gap-4 ${result ? 'lg:grid-cols-2' : ''}`}>
           <Panel
             title="OpenAPI 3.x JSON Input"
             subtitle="Paste Swagger / OpenAPI JSON"
@@ -173,6 +184,7 @@ export function OpenApiToMcp() {
             />
           </Panel>
 
+          {result && (
           <Panel
             title="MCP Output"
             subtitle="Ready for Claude, Cursor, or your MCP SDK server"
@@ -221,6 +233,7 @@ export function OpenApiToMcp() {
               className="w-full rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs text-slate-900 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
             />
           </Panel>
+          )}
         </div>
 
         {result && (

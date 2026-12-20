@@ -6,6 +6,7 @@ import { CopyButton } from '../components/CopyButton'
 import { JsonLd } from '../components/FaqAccordion'
 import { Panel } from '../components/Panel'
 import { StatStrip } from '../components/StatStrip'
+import { StepRoadmap } from '../components/StepRoadmap'
 import { Switch } from '../components/Switch'
 import { ToolGuide, buildAppSchema, buildFaqSchema } from '../components/ToolGuide'
 import { ToolHeader } from '../components/ToolHeader'
@@ -86,38 +87,51 @@ export function PromptPiiVault() {
       />
 
       <div className="mt-6 space-y-4">
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              setRawPrompt(SAMPLE_RAW)
-              setCustomTermsText('Acme Corp')
-              setAiReply(SAMPLE_REPLY)
-            }}
-            className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
-          >
-            Load Sample
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setRawPrompt('')
-              setCustomTermsText('')
-              setAiReply('')
-            }}
-            className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
-          >
-            Clear All
-          </button>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <StepRoadmap
+            steps={[
+              { label: 'Paste Sensitive Prompt', done: rawPrompt.trim().length > 0, active: !rawPrompt.trim() },
+              { label: 'Copy Safe Prompt to AI', active: rawPrompt.trim().length > 0 && !aiReply.trim(), done: aiReply.trim().length > 0 },
+              { label: 'Paste AI Reply & Restore', active: aiReply.trim().length > 0 },
+            ]}
+          />
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setRawPrompt(SAMPLE_RAW)
+                setCustomTermsText('Acme Corp')
+                setAiReply(SAMPLE_REPLY)
+              }}
+              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+            >
+              Load Sample
+            </button>
+            {(rawPrompt || aiReply) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setRawPrompt('')
+                  setCustomTermsText('')
+                  setAiReply('')
+                }}
+                className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+              >
+                Clear All
+              </button>
+            )}
+          </div>
         </div>
 
-        <StatStrip
-          items={[
-            { label: 'Secrets / PII Masked', value: String(entries.length), icon: KeyRound, tone: entries.length > 0 ? 'ok' : 'default' },
-            { label: 'Round-Trip Mode', value: 'Scrub → AI → Restore', icon: ArrowRight },
-            { label: 'Network Calls', value: '0 · Browser Only', icon: Lock, tone: 'ok' },
-          ]}
-        />
+        {rawPrompt.trim().length > 0 && (
+          <StatStrip
+            items={[
+              { label: 'Secrets / PII Masked', value: String(entries.length), icon: KeyRound, tone: entries.length > 0 ? 'ok' : 'default' },
+              { label: 'Round-Trip Mode', value: 'Scrub → AI → Restore', icon: ArrowRight },
+              { label: 'Network Calls', value: '0 · Browser Only', icon: Lock, tone: 'ok' },
+            ]}
+          />
+        )}
 
         <Panel title="Detection Rules & Custom Terms" subtitle="Toggle automatic detectors or add custom company/client names">
           <div className="space-y-3">
@@ -144,57 +158,65 @@ export function PromptPiiVault() {
           </div>
         </Panel>
 
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className={`grid gap-4 ${rawPrompt.trim() ? 'lg:grid-cols-2' : ''}`}>
           <Panel title="1. Raw Prompt / Log (Stays Local)" subtitle="Paste text containing real PII or secrets">
             <textarea
               value={rawPrompt}
               onChange={(e) => setRawPrompt(e.target.value)}
               rows={10}
               spellCheck={false}
+              placeholder="Paste your prompt, error log, or customer message here..."
               className="w-full rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
             />
           </Panel>
 
-          <Panel
-            title="2. Safe Sanitized Prompt"
-            subtitle="Copy this into ChatGPT, Claude, or Gemini"
-            action={<CopyButton value={sanitized} label="Copy Safe Prompt" />}
-          >
-            <textarea
-              readOnly
-              value={sanitized}
-              rows={10}
-              spellCheck={false}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs text-slate-900 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
-            />
-          </Panel>
+          {rawPrompt.trim() && (
+            <Panel
+              title="2. Safe Sanitized Prompt"
+              subtitle="Copy this into ChatGPT, Claude, or Gemini"
+              action={<CopyButton value={sanitized} label="Copy Safe Prompt" />}
+            >
+              <textarea
+                readOnly
+                value={sanitized}
+                rows={10}
+                spellCheck={false}
+                className="w-full rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs text-slate-900 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
+              />
+            </Panel>
+          )}
         </div>
 
-        <div className="grid gap-4 lg:grid-cols-2">
-          <Panel title="3. Paste AI Response (with Placeholders)" subtitle="Paste the answer containing [EMAIL_1], [KEY_1], etc.">
-            <textarea
-              value={aiReply}
-              onChange={(e) => setAiReply(e.target.value)}
-              rows={8}
-              spellCheck={false}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
-            />
-          </Panel>
+        {rawPrompt.trim() && (
+          <div className={`grid gap-4 ${aiReply.trim() ? 'lg:grid-cols-2' : ''}`}>
+            <Panel title="3. Paste AI Response (with Placeholders)" subtitle="Paste the answer containing [EMAIL_1], [KEY_1], etc.">
+              <textarea
+                value={aiReply}
+                onChange={(e) => setAiReply(e.target.value)}
+                rows={8}
+                spellCheck={false}
+                placeholder="Paste the AI response here to swap placeholders back to real values..."
+                className="w-full rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
+              />
+            </Panel>
 
-          <Panel
-            title="4. Restored Final Output"
-            subtitle="Placeholders swapped back to original values locally"
-            action={<CopyButton value={restored} label="Copy Restored" />}
-          >
-            <textarea
-              readOnly
-              value={restored}
-              rows={8}
-              spellCheck={false}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs text-slate-900 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
-            />
-          </Panel>
-        </div>
+            {aiReply.trim() && (
+              <Panel
+                title="4. Restored Final Output"
+                subtitle="Placeholders swapped back to original values locally"
+                action={<CopyButton value={restored} label="Copy Restored" />}
+              >
+                <textarea
+                  readOnly
+                  value={restored}
+                  rows={8}
+                  spellCheck={false}
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs text-slate-900 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
+                />
+              </Panel>
+            )}
+          </div>
+        )}
 
         {entries.length > 0 && (
           <Panel title="Active Local Vault Mapping" subtitle="Stored in tab memory only — cleared on refresh">
