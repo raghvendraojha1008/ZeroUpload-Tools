@@ -99,6 +99,7 @@ export function CategoryHub({ category }: { category: ToolCategory }) {
           { icon: ShieldCheck, label: 'No file limits' },
           { icon: Lock, label: '100% in-browser' },
         ]}
+        hideReset
       />
 
       <div className="mt-6 flex flex-wrap gap-2">
