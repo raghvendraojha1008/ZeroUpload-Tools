@@ -46,8 +46,8 @@ const APP_SCHEMA = buildAppSchema({
 export function PdfDiff() {
   usePageMeta(PAGE_META.pdfDiff)
 
-  const [leftText, setLeftText] = useState(SAMPLE_LEFT)
-  const [rightText, setRightText] = useState(SAMPLE_RIGHT)
+  const [leftText, setLeftText] = useState('')
+  const [rightText, setRightText] = useState('')
   const [options, setOptions] = useState<PdfDiffOptions>(DEFAULT_PDF_DIFF_OPTIONS)
   const [changesOnly, setChangesOnly] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -106,6 +106,31 @@ export function PdfDiff() {
       />
 
       <div className="mt-6 space-y-4">
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setLeftText(SAMPLE_LEFT)
+              setRightText(SAMPLE_RIGHT)
+              setError(null)
+            }}
+            className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+          >
+            Load Sample
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setLeftText('')
+              setRightText('')
+              setError(null)
+            }}
+            className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+          >
+            Clear All
+          </button>
+        </div>
+
         <StatStrip
           items={[
             { label: 'Added Lines', value: `+${diff.added}`, icon: Plus, tone: diff.added > 0 ? 'ok' : 'default' },

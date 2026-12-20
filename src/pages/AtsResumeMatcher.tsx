@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { CheckCircle2, FileSearch, Lock, Sparkles, XCircle } from 'lucide-react'
+import { CheckCircle2, FileSearch, Lock, Sparkles, Upload, XCircle } from 'lucide-react'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { CopyButton } from '../components/CopyButton'
 import { JsonLd } from '../components/FaqAccordion'
@@ -9,6 +9,7 @@ import { ToolGuide, buildAppSchema, buildFaqSchema } from '../components/ToolGui
 import { ToolHeader } from '../components/ToolHeader'
 import { analyzeAtsMatch } from '../features/ats-resume-matcher/ats'
 import { FAQ_ITEMS, PRIVACY_INTRO, PRIVACY_POINTS, STEPS } from '../features/ats-resume-matcher/content'
+import { clusterRowsFromItems, extractTextItemsFromPdfBytes } from '../features/pdf-table-to-csv/tableExtractor'
 import { PAGE_META } from '../lib/pageMeta'
 import { usePageMeta } from '../lib/usePageMeta'
 
@@ -38,9 +39,31 @@ const APP_SCHEMA = buildAppSchema({
 export function AtsResumeMatcher() {
   usePageMeta(PAGE_META.atsResumeMatcher)
 
-  const [resume, setResume] = useState(SAMPLE_RESUME)
-  const [jd, setJd] = useState(SAMPLE_JD)
-  const [ignoreInput, setIgnoreInput] = useState('hiring, applications')
+  const [resume, setResume] = useState('')
+  const [jd, setJd] = useState('')
+  const [ignoreInput, setIgnoreInput] = useState('')
+  const [uploadError, setUploadError] = useState<string | null>(null)
+
+  const handleResumeUpload = async (file: File | undefined) => {
+    if (!file) return
+    setUploadError(null)
+    try {
+      if (file.name.toLowerCase().endsWith('.pdf') || file.type === 'application/pdf') {
+        const items = await extractTextItemsFromPdfBytes(new Uint8Array(await file.arrayBuffer()))
+        const table = clusterRowsFromItems(items, 4, 8)
+        const text = table.rows.map((r) => r.filter(Boolean).join(' ').trim()).filter(Boolean).join('\n')
+        if (!text) {
+          setUploadError('No embedded text found in this PDF (image-only scans cannot be read without OCR).')
+          return
+        }
+        setResume(text)
+      } else {
+        setResume(await file.text())
+      }
+    } catch (err: unknown) {
+      setUploadError(err instanceof Error ? err.message : 'Could not read resume file')
+    }
+  }
 
   const analysis = useMemo(
     () => analyzeAtsMatch(resume, jd, ignoreInput.split(','), 30),
@@ -65,6 +88,34 @@ export function AtsResumeMatcher() {
       />
 
       <div className="mt-6 space-y-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setResume(SAMPLE_RESUME)
+              setJd(SAMPLE_JD)
+              setIgnoreInput('hiring, applications')
+              setUploadError(null)
+            }}
+            className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+          >
+            Load Sample
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setResume('')
+              setJd('')
+              setIgnoreInput('')
+              setUploadError(null)
+            }}
+            className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+          >
+            Clear All
+          </button>
+          {uploadError && <span className="text-xs text-rose-600 dark:text-rose-400">{uploadError}</span>}
+        </div>
+
         <StatStrip
           items={[
             {
@@ -84,11 +135,27 @@ export function AtsResumeMatcher() {
         />
 
         <div className="grid gap-4 lg:grid-cols-2">
-          <Panel title="1. Your Resume Text (Edit Live)" subtitle="Updates match score as you type">
+          <Panel
+            title="1. Your Resume Text (Edit Live)"
+            subtitle="Paste text or upload a .pdf / .txt / .md resume"
+            action={
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+                <Upload className="h-3.5 w-3.5" />
+                Upload PDF/TXT
+                <input
+                  type="file"
+                  accept=".pdf,.txt,.md,application/pdf,text/plain"
+                  className="hidden"
+                  onChange={(e) => handleResumeUpload(e.target.files?.[0])}
+                />
+              </label>
+            }
+          >
             <textarea
               value={resume}
               onChange={(e) => setResume(e.target.value)}
               rows={12}
+              placeholder="Paste your resume text here or upload your PDF resume above..."
               className="w-full rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs dark:border-slate-800 dark:bg-slate-950"
             />
           </Panel>
@@ -98,6 +165,7 @@ export function AtsResumeMatcher() {
               value={jd}
               onChange={(e) => setJd(e.target.value)}
               rows={12}
+              placeholder="Paste the job description you are applying for..."
               className="w-full rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs dark:border-slate-800 dark:bg-slate-950"
             />
           </Panel>

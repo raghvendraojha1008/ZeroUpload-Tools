@@ -47,7 +47,7 @@ const APP_SCHEMA = buildAppSchema({
 export function SubtitleCleaner() {
   usePageMeta(PAGE_META.subtitleCleaner)
 
-  const [input, setInput] = useState(SAMPLE_VTT)
+  const [input, setInput] = useState('')
   const [format, setFormat] = useState<SubtitleFormat>('srt')
   const [options, setOptions] = useState<SubtitleCleanOptions>(DEFAULT_SUBTITLE_OPTIONS)
 
@@ -175,12 +175,34 @@ export function SubtitleCleaner() {
         </Panel>
 
         <div className="grid gap-4 lg:grid-cols-2">
-          <Panel title="Input Subtitles" subtitle="Paste SRT, VTT, or SBV">
+          <Panel
+            title="Input Subtitles"
+            subtitle="Paste SRT, VTT, or SBV"
+            action={
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setInput(SAMPLE_VTT)}
+                  className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                >
+                  Load Sample
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setInput('')}
+                  className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                >
+                  Clear
+                </button>
+              </div>
+            }
+          >
             <textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}
               rows={15}
               spellCheck={false}
+              placeholder="Paste .srt, .vtt, or .sbv subtitle text here or upload a file above..."
               className="w-full rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
             />
           </Panel>

@@ -46,9 +46,9 @@ export function PromptPiiVault() {
   const location = useLocation()
   const handoff = (location.state as { handoff?: string } | null)?.handoff
 
-  const [rawPrompt, setRawPrompt] = useState(() => handoff ?? SAMPLE_RAW)
-  const [customTermsText, setCustomTermsText] = useState('Acme Corp')
-  const [aiReply, setAiReply] = useState(SAMPLE_REPLY)
+  const [rawPrompt, setRawPrompt] = useState(() => handoff ?? '')
+  const [customTermsText, setCustomTermsText] = useState('')
+  const [aiReply, setAiReply] = useState('')
   const [options, setOptions] = useState<Omit<ScrubOptions, 'customTerms'>>({
     emails: DEFAULT_SCRUB_OPTIONS.emails,
     secretsAndJwts: DEFAULT_SCRUB_OPTIONS.secretsAndJwts,
@@ -86,6 +86,31 @@ export function PromptPiiVault() {
       />
 
       <div className="mt-6 space-y-4">
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setRawPrompt(SAMPLE_RAW)
+              setCustomTermsText('Acme Corp')
+              setAiReply(SAMPLE_REPLY)
+            }}
+            className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+          >
+            Load Sample
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setRawPrompt('')
+              setCustomTermsText('')
+              setAiReply('')
+            }}
+            className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+          >
+            Clear All
+          </button>
+        </div>
+
         <StatStrip
           items={[
             { label: 'Secrets / PII Masked', value: String(entries.length), icon: KeyRound, tone: entries.length > 0 ? 'ok' : 'default' },

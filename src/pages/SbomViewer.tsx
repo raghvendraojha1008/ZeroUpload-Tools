@@ -64,11 +64,12 @@ const APP_SCHEMA = buildAppSchema({
 export function SbomViewer() {
   usePageMeta(PAGE_META.sbomViewer)
 
-  const [rawJson, setRawJson] = useState(SAMPLE_CYCLONEDX)
+  const [rawJson, setRawJson] = useState('')
   const [riskFilter, setRiskFilter] = useState<'all' | LicenseRisk>('all')
   const [search, setSearch] = useState('')
 
   const { summary, error } = useMemo(() => {
+    if (!rawJson.trim()) return { summary: null, error: null }
     try {
       return { summary: parseSbomJson(rawJson), error: null }
     } catch (err: unknown) {
@@ -155,19 +156,35 @@ export function SbomViewer() {
           title="Load SBOM JSON (CycloneDX or SPDX)"
           subtitle="Files never leave your device"
           action={
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700">
-              <Upload className="h-3.5 w-3.5" />
-              Upload .json
-              <input
-                type="file"
-                accept=".json,application/json"
-                className="hidden"
-                onChange={async (e) => {
-                  const f = e.target.files?.[0]
-                  if (f) setRawJson(await f.text())
-                }}
-              />
-            </label>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setRawJson(SAMPLE_CYCLONEDX)}
+                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+              >
+                Load Sample
+              </button>
+              <button
+                type="button"
+                onClick={() => setRawJson('')}
+                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+              >
+                Clear
+              </button>
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700">
+                <Upload className="h-3.5 w-3.5" />
+                Upload .json
+                <input
+                  type="file"
+                  accept=".json,application/json"
+                  className="hidden"
+                  onChange={async (e) => {
+                    const f = e.target.files?.[0]
+                    if (f) setRawJson(await f.text())
+                  }}
+                />
+              </label>
+            </div>
           }
         >
           <textarea
@@ -175,6 +192,7 @@ export function SbomViewer() {
             onChange={(e) => setRawJson(e.target.value)}
             rows={7}
             spellCheck={false}
+            placeholder="Paste CycloneDX or SPDX JSON here or upload an sbom.json file..."
             className="w-full rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
           />
         </Panel>

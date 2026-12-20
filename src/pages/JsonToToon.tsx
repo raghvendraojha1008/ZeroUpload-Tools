@@ -47,7 +47,7 @@ export function JsonToToon() {
   const handoff = (location.state as { handoff?: string } | null)?.handoff
 
   const [mode, setMode] = useState<'json-to-toon' | 'toon-to-json'>('json-to-toon')
-  const [input, setInput] = useState(() => handoff ?? SAMPLE_JSON)
+  const [input, setInput] = useState(() => handoff ?? '')
 
   const { output, error, stats } = useMemo(() => {
     if (!input.trim()) {
@@ -117,6 +117,13 @@ export function JsonToToon() {
             className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
           >
             Load Sample
+          </button>
+          <button
+            type="button"
+            onClick={() => setInput('')}
+            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+          >
+            Clear
           </button>
         </div>
 

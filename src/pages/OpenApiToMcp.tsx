@@ -73,10 +73,11 @@ const APP_SCHEMA = buildAppSchema({
 export function OpenApiToMcp() {
   usePageMeta(PAGE_META.openApiToMcp)
 
-  const [specInput, setSpecInput] = useState(SAMPLE_OPENAPI)
+  const [specInput, setSpecInput] = useState('')
   const [outputTab, setOutputTab] = useState<'json' | 'ts'>('json')
 
   const { result, error } = useMemo(() => {
+    if (!specInput.trim()) return { result: null, error: null }
     try {
       return { result: convertOpenApiToMcp(specInput), error: null }
     } catch (err: unknown) {
@@ -140,12 +141,34 @@ export function OpenApiToMcp() {
         )}
 
         <div className="grid gap-4 lg:grid-cols-2">
-          <Panel title="OpenAPI 3.x JSON Input" subtitle="Paste Swagger / OpenAPI JSON">
+          <Panel
+            title="OpenAPI 3.x JSON Input"
+            subtitle="Paste Swagger / OpenAPI JSON"
+            action={
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSpecInput(SAMPLE_OPENAPI)}
+                  className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                >
+                  Load Sample
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSpecInput('')}
+                  className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                >
+                  Clear
+                </button>
+              </div>
+            }
+          >
             <textarea
               value={specInput}
               onChange={(e) => setSpecInput(e.target.value)}
               rows={17}
               spellCheck={false}
+              placeholder="Paste your OpenAPI 3.x JSON specification here..."
               className="w-full rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
             />
           </Panel>

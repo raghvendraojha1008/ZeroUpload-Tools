@@ -41,7 +41,7 @@ export function LlmTokenCounter() {
 
   const location = useLocation()
   const handoff = (location.state as { handoff?: string } | null)?.handoff
-  const [text, setText] = useState(() => handoff ?? SAMPLE_PROMPT)
+  const [text, setText] = useState(() => handoff ?? '')
 
   const analysis = useMemo(() => analyzeTokens(text), [text])
 
@@ -86,13 +86,29 @@ export function LlmTokenCounter() {
             title="Prompt / Context Input"
             subtitle="Runs locally — safe for proprietary prompts & JSON"
             action={
-              <Link
-                to="/tools/json-to-toon"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-100 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300"
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                Shrink JSON with TOON
-              </Link>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setText(SAMPLE_PROMPT)}
+                  className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+                >
+                  Load Sample
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setText('')}
+                  className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+                >
+                  Clear
+                </button>
+                <Link
+                  to="/tools/json-to-toon"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-100 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  Shrink JSON with TOON
+                </Link>
+              </div>
             }
           >
             <textarea
