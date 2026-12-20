@@ -160,6 +160,15 @@ const AudioSilenceTrimmer = lazy(() =>
 const CategoryHub = lazy(() =>
   import('./pages/CategoryHub').then((module) => ({ default: module.CategoryHub })),
 )
+const A2aAgentCard = lazy(() =>
+  import('./pages/A2aAgentCard').then((module) => ({ default: module.A2aAgentCard })),
+)
+const SbomViewer = lazy(() =>
+  import('./pages/SbomViewer').then((module) => ({ default: module.SbomViewer })),
+)
+const OpenApiToMcp = lazy(() =>
+  import('./pages/OpenApiToMcp').then((module) => ({ default: module.OpenApiToMcp })),
+)
 const PrivacyPolicy = lazy(() =>
   import('./pages/PrivacyPolicy').then((module) => ({ default: module.PrivacyPolicy })),
 )
@@ -569,6 +578,30 @@ export function App() {
             element={
               <Suspense fallback={<RouteFallback />}>
                 <AudioSilenceTrimmer />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/a2a-agent-card"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <A2aAgentCard />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/sbom-viewer"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <SbomViewer />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/openapi-to-mcp"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <OpenApiToMcp />
               </Suspense>
             }
           />

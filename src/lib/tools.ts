@@ -501,6 +501,36 @@ export const TOOLS: Tool[] = [
     icon: History,
     tags: ['audio', 'silence', 'trim', 'podcast', 'wav', 'normalize', 'voice', 'unlimited'],
   },
+  {
+    id: 'a2a-agent-card',
+    name: 'A2A Agent Card Builder',
+    description:
+      'Generate and validate A2A v1.0 /.well-known/agent-card.json discovery manifests locally in your browser.',
+    href: '/tools/a2a-agent-card',
+    category: 'Dev',
+    icon: Bot,
+    tags: ['a2a', 'agent card', 'agent-card.json', 'ai', 'agent', 'jsonrpc', 'validator'],
+  },
+  {
+    id: 'sbom-viewer',
+    name: 'SBOM Viewer & CRA Checker',
+    description:
+      'Inspect CycloneDX and SPDX SBOM JSONs locally, flag copyleft licenses, and score NTIA / EU CRA readiness.',
+    href: '/tools/sbom-viewer',
+    category: 'Security',
+    icon: ShieldAlert,
+    tags: ['sbom', 'cyclonedx', 'spdx', 'cra', 'ntia', 'license', 'gpl', 'security'],
+  },
+  {
+    id: 'openapi-to-mcp',
+    name: 'OpenAPI to MCP Generator',
+    description:
+      'Convert OpenAPI 3.x REST specs into MCP tools/list JSON schemas and TypeScript server.tool() stubs locally.',
+    href: '/tools/openapi-to-mcp',
+    category: 'Dev',
+    icon: Plug,
+    tags: ['openapi', 'mcp', 'model context protocol', 'swagger', 'claude', 'cursor', 'schema'],
+  },
 ]
 
 export function matchesTool(tool: Tool, query: string): boolean {

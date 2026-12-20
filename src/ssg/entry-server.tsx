@@ -53,6 +53,9 @@ import { PdfTableToCsv } from '../pages/PdfTableToCsv'
 import { PromptPiiVault } from '../pages/PromptPiiVault'
 import { AudioSilenceTrimmer } from '../pages/AudioSilenceTrimmer'
 import { CategoryHub } from '../pages/CategoryHub'
+import { A2aAgentCard } from '../pages/A2aAgentCard'
+import { SbomViewer } from '../pages/SbomViewer'
+import { OpenApiToMcp } from '../pages/OpenApiToMcp'
 
 const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/', element: <Home /> },
@@ -103,6 +106,9 @@ const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/tools/pdf-table-to-csv', element: <PdfTableToCsv /> },
   { path: '/tools/prompt-pii-vault', element: <PromptPiiVault /> },
   { path: '/tools/audio-silence-trimmer', element: <AudioSilenceTrimmer /> },
+  { path: '/tools/a2a-agent-card', element: <A2aAgentCard /> },
+  { path: '/tools/sbom-viewer', element: <SbomViewer /> },
+  { path: '/tools/openapi-to-mcp', element: <OpenApiToMcp /> },
   { path: '/tools/data', element: <CategoryHub category="Data" /> },
   { path: '/tools/security', element: <CategoryHub category="Security" /> },
   { path: '/tools/finance', element: <CategoryHub category="Finance" /> },

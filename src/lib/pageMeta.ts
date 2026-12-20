@@ -302,6 +302,24 @@ export const PAGE_META = {
       'Remove dead-air pauses and normalize audio loudness 100% locally in your browser via Web Audio API with zero minute limits or uploads.',
     path: '/tools/audio-silence-trimmer',
   },
+  a2aAgentCard: {
+    title: 'A2A Agent Card Generator & Validator',
+    description:
+      'Build and validate A2A v1.0 /.well-known/agent-card.json manifests locally in your browser with protocol bindings, skills, and zero uploads.',
+    path: '/tools/a2a-agent-card',
+  },
+  sbomViewer: {
+    title: 'SBOM Viewer & EU CRA License Checker',
+    description:
+      'Inspect CycloneDX and SPDX SBOM JSON files locally in your browser. Flag copyleft licenses, check NTIA/CRA completeness, and export CSV.',
+    path: '/tools/sbom-viewer',
+  },
+  openApiToMcp: {
+    title: 'OpenAPI to MCP Tool Schema Generator',
+    description:
+      'Convert OpenAPI 3.x JSON specifications into Model Context Protocol (MCP) tools/list schemas and TypeScript server.tool() stubs locally.',
+    path: '/tools/openapi-to-mcp',
+  },
   categoryData: {
     title: 'Client-Side Data, PDF & CSV Tools',
     description:

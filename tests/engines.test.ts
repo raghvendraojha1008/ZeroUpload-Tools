@@ -24,6 +24,9 @@ import { parquetRowsToCsv } from '../src/features/parquet-to-csv/parquet.ts'
 import { clusterRowsFromItems, extractTextItemsFromPdfBytes, tableRowsToCsv } from '../src/features/pdf-table-to-csv/tableExtractor.ts'
 import { scrubPromptPii, restorePromptPii } from '../src/features/prompt-pii-vault/vault.ts'
 import { trimSilenceMono, encodeWavPcm16 } from '../src/features/audio-silence-trimmer/audio.ts'
+import { buildA2aAgentCard, validateA2aAgentCard } from '../src/features/a2a-agent-card/a2a.ts'
+import { parseSbomJson, sbomToCsv } from '../src/features/sbom-viewer/sbom.ts'
+import { convertOpenApiToMcp } from '../src/features/openapi-to-mcp/mcpGen.ts'
 
 test('cron parser explains and computes upcoming runs', () => {
   const res = explainCron('*/15 * * * *')
@@ -311,4 +314,65 @@ test('audio-silence-trimmer removes dead air and encodes valid RIFF WAV', () => 
   const wav = encodeWavPcm16(res.samples, sr)
   assert.equal(String.fromCharCode(...wav.slice(0, 4)), 'RIFF')
   assert.equal(String.fromCharCode(...wav.slice(8, 12)), 'WAVE')
+})
+
+test('a2a-agent-card builds and validates A2A v1.0 manifest', () => {
+  const card = buildA2aAgentCard({
+    name: 'Test Agent',
+    description: 'Handles audits',
+    version: '1.0.0',
+    endpointUrl: 'https://api.example.com/a2a',
+    protocolBinding: 'JSONRPC',
+    streaming: true,
+    pushNotifications: false,
+    defaultInputModes: ['text/plain'],
+    defaultOutputModes: ['application/json'],
+    skills: [{ id: 's1', name: 'Audit', description: 'Audits data', tags: ['sec'] }],
+  })
+  const res = validateA2aAgentCard(JSON.stringify(card))
+  assert.equal(res.valid, true)
+  assert.equal(res.issues.length, 0)
+})
+
+test('sbom-viewer parses CycloneDX, flags GPL copyleft, and exports CSV', () => {
+  const sbom = JSON.stringify({
+    bomFormat: 'CycloneDX',
+    specVersion: '1.5',
+    metadata: { timestamp: '2026-12-20T00:00:00Z', tools: [{ name: 'syft' }] },
+    components: [
+      { name: 'mit-pkg', version: '1.0.0', purl: 'pkg:npm/mit-pkg@1.0.0', supplier: { name: 'Co' }, licenses: [{ license: { id: 'MIT' } }] },
+      { name: 'gpl-pkg', version: '2.0.0', purl: 'pkg:npm/gpl-pkg@2.0.0', supplier: { name: 'Co' }, licenses: [{ license: { id: 'GPL-3.0-only' } }] },
+    ],
+    dependencies: [{ ref: 'pkg:npm/mit-pkg@1.0.0' }],
+  })
+  const summary = parseSbomJson(sbom)
+  assert.equal(summary.riskCounts.permissive, 1)
+  assert.equal(summary.riskCounts.copyleft, 1)
+  assert.equal(summary.ntiaScorePct, 100)
+  assert.match(sbomToCsv(summary.components), /gpl-pkg,2\.0\.0,GPL-3\.0-only,copyleft/)
+})
+
+test('openapi-to-mcp resolves $ref and emits MCP tools and TS stubs', () => {
+  const spec = JSON.stringify({
+    openapi: '3.0.3',
+    paths: {
+      '/items': {
+        post: {
+          operationId: 'createItem',
+          summary: 'Create item',
+          requestBody: { content: { 'application/json': { schema: { $ref: '#/components/schemas/ItemIn' } } } },
+        },
+      },
+    },
+    components: {
+      schemas: {
+        ItemIn: { type: 'object', required: ['title'], properties: { title: { type: 'string' } } },
+      },
+    },
+  })
+  const res = convertOpenApiToMcp(spec)
+  assert.equal(res.tools.length, 1)
+  assert.equal(res.tools[0].name, 'createItem')
+  assert.deepEqual(res.tools[0].inputSchema.required, ['title'])
+  assert.match(res.tsStubs, /server\.tool/)
 })
