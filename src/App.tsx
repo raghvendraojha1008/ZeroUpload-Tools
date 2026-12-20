@@ -178,6 +178,9 @@ const AtsResumeMatcher = lazy(() =>
 const PrintSheetMaker = lazy(() =>
   import('./pages/PrintSheetMaker').then((module) => ({ default: module.PrintSheetMaker })),
 )
+const DpdpReady = lazy(() =>
+  import('./pages/DpdpReady').then((module) => ({ default: module.DpdpReady })),
+)
 const PrivacyPolicy = lazy(() =>
   import('./pages/PrivacyPolicy').then((module) => ({ default: module.PrivacyPolicy })),
 )
@@ -635,6 +638,14 @@ export function App() {
             element={
               <Suspense fallback={<RouteFallback />}>
                 <PrintSheetMaker />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/dpdp-ready"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <DpdpReady />
               </Suspense>
             }
           />

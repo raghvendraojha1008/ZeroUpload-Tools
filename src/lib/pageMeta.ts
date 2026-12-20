@@ -338,6 +338,12 @@ export const PAGE_META = {
       'Create 300 DPI 4x6, A4, or Letter passport and ID photo print sheets locally with exact mm presets, zoom/pan crop framing, and zero watermarks.',
     path: '/tools/print-sheet-maker',
   },
+  dpdpReady: {
+    title: 'India DPDP Act Compliance Kit & Banner Generator',
+    description:
+      'Free, zero-signup India DPDP Act (2023) readiness toolkit: 10-point self-audit, multilingual consent banner script (English, Hindi, Marathi, Bengali, Tamil), privacy notice, and DSR form generator.',
+    path: '/tools/dpdp-ready',
+  },
   categoryData: {
     title: 'Client-Side Data, PDF & CSV Tools',
     description:

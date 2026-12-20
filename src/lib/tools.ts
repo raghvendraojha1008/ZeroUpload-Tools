@@ -561,6 +561,16 @@ export const TOOLS: Tool[] = [
     icon: Image,
     tags: ['passport', 'id photo', '4x6', 'a4', 'print sheet', 'grid', '300 dpi', 'no watermark'],
   },
+  {
+    id: 'dpdp-ready',
+    name: 'DPDP Ready Compliance Kit',
+    description:
+      'Run a 10-point India DPDP Act audit, generate a multilingual consent banner script, privacy notice, and DSR form locally.',
+    href: '/tools/dpdp-ready',
+    category: 'Security',
+    icon: ShieldCheck,
+    tags: ['dpdp', 'india', 'compliance', 'consent banner', 'privacy notice', 'dsr', 'hindi', '2027'],
+  },
 ]
 
 export function matchesTool(tool: Tool, query: string): boolean {
