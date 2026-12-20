@@ -1,0 +1,165 @@
+import { useMemo, useState } from 'react'
+import { CheckCircle2, FileSearch, Lock, Sparkles, XCircle } from 'lucide-react'
+import { Breadcrumbs } from '../components/Breadcrumbs'
+import { CopyButton } from '../components/CopyButton'
+import { JsonLd } from '../components/FaqAccordion'
+import { Panel } from '../components/Panel'
+import { StatStrip } from '../components/StatStrip'
+import { ToolGuide, buildAppSchema, buildFaqSchema } from '../components/ToolGuide'
+import { ToolHeader } from '../components/ToolHeader'
+import { analyzeAtsMatch } from '../features/ats-resume-matcher/ats'
+import { FAQ_ITEMS, PRIVACY_INTRO, PRIVACY_POINTS, STEPS } from '../features/ats-resume-matcher/content'
+import { PAGE_META } from '../lib/pageMeta'
+import { usePageMeta } from '../lib/usePageMeta'
+
+const SAMPLE_RESUME = `Alex Rivera — Senior Frontend Engineer
+- Built React 19 and TypeScript web applications serving 2M+ monthly users.
+- Optimized Core Web Vitals, Vite bundling, and Cloudflare edge caching.
+- Collaborated with product and backend teams on REST APIs and accessibility.`
+
+const SAMPLE_JD = `We are hiring a Senior Frontend Engineer to build fast React and TypeScript applications.
+Requirements:
+- Strong expertise in React, TypeScript, Tailwind CSS, and Vite.
+- Experience with Core Web Vitals, GraphQL or REST APIs, and automated testing (Playwright or Jest).
+- Familiarity with Cloudflare Workers, CI/CD pipelines, and accessibility (WCAG).`
+
+const FAQ_SCHEMA = buildFaqSchema(FAQ_ITEMS)
+const APP_SCHEMA = buildAppSchema({
+  name: 'ATS Resume Keyword & Job-Match Analyzer',
+  description:
+    'Compare your resume against any job description locally in your browser. See exact keyword frequency gaps and missing terms with zero sign-up.',
+  features: [
+    'Extracts top domain keywords and exact frequencies from job postings',
+    'Shows missing skills and live ATS match score as you edit',
+    'Custom ignore-word list for full user control',
+  ],
+})
+
+export function AtsResumeMatcher() {
+  usePageMeta(PAGE_META.atsResumeMatcher)
+
+  const [resume, setResume] = useState(SAMPLE_RESUME)
+  const [jd, setJd] = useState(SAMPLE_JD)
+  const [ignoreInput, setIgnoreInput] = useState('hiring, applications')
+
+  const analysis = useMemo(
+    () => analyzeAtsMatch(resume, jd, ignoreInput.split(','), 30),
+    [resume, jd, ignoreInput],
+  )
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+      <JsonLd id="ats-matcher-app-schema" data={APP_SCHEMA} />
+      <JsonLd id="ats-matcher-faq-schema" data={FAQ_SCHEMA} />
+
+      <Breadcrumbs items={[{ label: 'Tools', to: '/' }, { label: 'ATS Resume Keyword Matcher' }]} />
+
+      <ToolHeader
+        title="ATS Resume"
+        highlight="Keyword & Gap Analyzer"
+        description="Compare your resume against any job description with full control—see exact missing skills, keyword frequency counts, and live match updates without generic AI rewrites."
+        badges={[
+          { icon: FileSearch, label: 'Exact keyword gaps' },
+          { icon: Lock, label: 'Zero account wall' },
+        ]}
+      />
+
+      <div className="mt-6 space-y-4">
+        <StatStrip
+          items={[
+            {
+              label: 'ATS Keyword Match',
+              value: `${analysis.matchPct}% (${analysis.matchedCount}/${analysis.totalTargetTerms})`,
+              icon: Sparkles,
+              tone: analysis.matchPct >= 70 ? 'ok' : 'warn',
+            },
+            {
+              label: 'Missing Terms',
+              value: String(analysis.missingTerms.length),
+              icon: XCircle,
+              tone: analysis.missingTerms.length === 0 ? 'ok' : 'warn',
+            },
+            { label: 'Resume Words / Bullets', value: `${analysis.wordCount} / ${analysis.bulletCount}`, icon: FileSearch },
+          ]}
+        />
+
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Panel title="1. Your Resume Text (Edit Live)" subtitle="Updates match score as you type">
+            <textarea
+              value={resume}
+              onChange={(e) => setResume(e.target.value)}
+              rows={12}
+              className="w-full rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs dark:border-slate-800 dark:bg-slate-950"
+            />
+          </Panel>
+
+          <Panel title="2. Target Job Description" subtitle="Paste the full job posting">
+            <textarea
+              value={jd}
+              onChange={(e) => setJd(e.target.value)}
+              rows={12}
+              className="w-full rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs dark:border-slate-800 dark:bg-slate-950"
+            />
+          </Panel>
+        </div>
+
+        <Panel
+          title="3. Keyword Breakdown & Custom Ignore List"
+          subtitle="Green = present in resume · Red = missing from resume"
+          action={<CopyButton value={analysis.missingTerms.join(', ')} label="Copy Missing Keywords" />}
+        >
+          <div className="space-y-4">
+            <label className="block text-xs">
+              <span className="mb-1 block font-medium text-slate-600 dark:text-slate-300">
+                Ignore Noise Words (comma-separated)
+              </span>
+              <input
+                type="text"
+                value={ignoreInput}
+                onChange={(e) => setIgnoreInput(e.target.value)}
+                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-mono text-xs dark:border-slate-800 dark:bg-slate-950"
+              />
+            </label>
+
+            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {analysis.keywords.map((kw) => (
+                <div
+                  key={kw.term}
+                  className={`flex items-center justify-between rounded-lg border px-3 py-2 text-xs ${
+                    kw.matched
+                      ? 'border-emerald-200 bg-emerald-50/70 text-emerald-900 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-200'
+                      : 'border-rose-200 bg-rose-50/70 text-rose-900 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-200'
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-1.5 font-mono font-semibold">
+                    {kw.matched ? (
+                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                    ) : (
+                      <XCircle className="h-3.5 w-3.5 text-rose-600" />
+                    )}
+                    {kw.term}
+                  </span>
+                  <span className="font-mono text-[11px] opacity-80">
+                    JD:{kw.jdCount} · You:{kw.resumeCount}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Panel>
+      </div>
+
+      <ToolGuide
+        toolId="ats-resume-matcher"
+        category="Text"
+        howToTitle="How to tailor your resume with exact ATS keywords"
+        howToIntro="Spot missing job requirements and refine your bullets with zero generic AI fluff."
+        steps={STEPS}
+        privacyIntro={PRIVACY_INTRO}
+        privacyPoints={PRIVACY_POINTS}
+        faqIntro="Common questions about ATS keyword matching and frequency scoring."
+        faqs={FAQ_ITEMS}
+      />
+    </div>
+  )
+}

@@ -27,6 +27,9 @@ import { trimSilenceMono, encodeWavPcm16 } from '../src/features/audio-silence-t
 import { buildA2aAgentCard, validateA2aAgentCard } from '../src/features/a2a-agent-card/a2a.ts'
 import { parseSbomJson, sbomToCsv } from '../src/features/sbom-viewer/sbom.ts'
 import { convertOpenApiToMcp } from '../src/features/openapi-to-mcp/mcpGen.ts'
+import { diffLineArrays } from '../src/features/pdf-diff/diff.ts'
+import { analyzeAtsMatch } from '../src/features/ats-resume-matcher/ats.ts'
+import { computePrintGrid } from '../src/features/print-sheet-maker/grid.ts'
 
 test('cron parser explains and computes upcoming runs', () => {
   const res = explainCron('*/15 * * * *')
@@ -375,4 +378,32 @@ test('openapi-to-mcp resolves $ref and emits MCP tools and TS stubs', () => {
   assert.equal(res.tools[0].name, 'createItem')
   assert.deepEqual(res.tools[0].inputSchema.required, ['title'])
   assert.match(res.tsStubs, /server\.tool/)
+})
+
+test('pdf-diff ignores page numbers and detects added/removed lines', () => {
+  const diff = diffLineArrays(['Header', 'Page 1 of 2', 'Net 30'], ['Header', 'Page 1 of 3', 'Net 15', 'Arbitration'])
+  assert.equal(diff.unchanged, 1)
+  assert.equal(diff.removed, 1)
+  assert.equal(diff.added, 2)
+})
+
+test('ats-resume-matcher scores keyword coverage and respects ignore list', () => {
+  const res = analyzeAtsMatch('React TypeScript Vite', 'Need React TypeScript Tailwind hiring', ['hiring'])
+  assert.equal(res.matchedCount, 2)
+  assert.deepEqual(res.missingTerms, ['tailwind'])
+})
+
+test('print-sheet-maker computes 300 DPI grid counts for 2x2 on 4x6', () => {
+  const grid = computePrintGrid({
+    paperWidthMm: 101.6,
+    paperHeightMm: 152.4,
+    photoWidthMm: 50.8,
+    photoHeightMm: 50.8,
+    gapMm: 0,
+    marginMm: 0,
+    dpi: 300,
+  })
+  assert.equal(grid.cols, 2)
+  assert.equal(grid.rows, 3)
+  assert.equal(grid.totalTiles, 6)
 })

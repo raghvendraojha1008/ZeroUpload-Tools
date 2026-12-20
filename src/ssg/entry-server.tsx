@@ -56,6 +56,9 @@ import { CategoryHub } from '../pages/CategoryHub'
 import { A2aAgentCard } from '../pages/A2aAgentCard'
 import { SbomViewer } from '../pages/SbomViewer'
 import { OpenApiToMcp } from '../pages/OpenApiToMcp'
+import { PdfDiff } from '../pages/PdfDiff'
+import { AtsResumeMatcher } from '../pages/AtsResumeMatcher'
+import { PrintSheetMaker } from '../pages/PrintSheetMaker'
 
 const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/', element: <Home /> },
@@ -109,6 +112,9 @@ const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/tools/a2a-agent-card', element: <A2aAgentCard /> },
   { path: '/tools/sbom-viewer', element: <SbomViewer /> },
   { path: '/tools/openapi-to-mcp', element: <OpenApiToMcp /> },
+  { path: '/tools/pdf-diff', element: <PdfDiff /> },
+  { path: '/tools/ats-resume-matcher', element: <AtsResumeMatcher /> },
+  { path: '/tools/print-sheet-maker', element: <PrintSheetMaker /> },
   { path: '/tools/data', element: <CategoryHub category="Data" /> },
   { path: '/tools/security', element: <CategoryHub category="Security" /> },
   { path: '/tools/finance', element: <CategoryHub category="Finance" /> },

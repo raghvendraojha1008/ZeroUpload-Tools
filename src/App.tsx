@@ -169,6 +169,15 @@ const SbomViewer = lazy(() =>
 const OpenApiToMcp = lazy(() =>
   import('./pages/OpenApiToMcp').then((module) => ({ default: module.OpenApiToMcp })),
 )
+const PdfDiff = lazy(() =>
+  import('./pages/PdfDiff').then((module) => ({ default: module.PdfDiff })),
+)
+const AtsResumeMatcher = lazy(() =>
+  import('./pages/AtsResumeMatcher').then((module) => ({ default: module.AtsResumeMatcher })),
+)
+const PrintSheetMaker = lazy(() =>
+  import('./pages/PrintSheetMaker').then((module) => ({ default: module.PrintSheetMaker })),
+)
 const PrivacyPolicy = lazy(() =>
   import('./pages/PrivacyPolicy').then((module) => ({ default: module.PrivacyPolicy })),
 )
@@ -602,6 +611,30 @@ export function App() {
             element={
               <Suspense fallback={<RouteFallback />}>
                 <OpenApiToMcp />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/pdf-diff"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <PdfDiff />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/ats-resume-matcher"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <AtsResumeMatcher />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/print-sheet-maker"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <PrintSheetMaker />
               </Suspense>
             }
           />

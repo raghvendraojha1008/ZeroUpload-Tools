@@ -531,6 +531,36 @@ export const TOOLS: Tool[] = [
     icon: Plug,
     tags: ['openapi', 'mcp', 'model context protocol', 'swagger', 'claude', 'cursor', 'schema'],
   },
+  {
+    id: 'pdf-diff',
+    name: 'PDF Diff & Redline Checker',
+    description:
+      'Compare two PDF revisions line by line with controls to ignore whitespace, case, and shifting page numbers.',
+    href: '/tools/pdf-diff',
+    category: 'Data',
+    icon: GitCompareArrows,
+    tags: ['pdf', 'diff', 'compare', 'redline', 'contract', 'changes', 'no upload'],
+  },
+  {
+    id: 'ats-resume-matcher',
+    name: 'ATS Resume Keyword Matcher',
+    description:
+      'Compare your resume against any job description with exact keyword frequencies, missing terms, and custom ignore rules.',
+    href: '/tools/ats-resume-matcher',
+    category: 'Text',
+    icon: FileText,
+    tags: ['ats', 'resume', 'job description', 'keywords', 'cv', 'matcher', 'career'],
+  },
+  {
+    id: 'print-sheet-maker',
+    name: 'Passport & Print-Sheet Maker',
+    description:
+      'Tile ID photos onto 4x6, A4, or Letter sheets at 300 DPI with exact mm presets, zoom framing, and cut guides.',
+    href: '/tools/print-sheet-maker',
+    category: 'Data',
+    icon: Image,
+    tags: ['passport', 'id photo', '4x6', 'a4', 'print sheet', 'grid', '300 dpi', 'no watermark'],
+  },
 ]
 
 export function matchesTool(tool: Tool, query: string): boolean {

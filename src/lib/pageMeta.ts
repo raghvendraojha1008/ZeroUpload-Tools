@@ -320,6 +320,24 @@ export const PAGE_META = {
       'Convert OpenAPI 3.x JSON specifications into Model Context Protocol (MCP) tools/list schemas and TypeScript server.tool() stubs locally.',
     path: '/tools/openapi-to-mcp',
   },
+  pdfDiff: {
+    title: 'Local PDF Diff & Redline Checker',
+    description:
+      'Compare two PDF files or contract drafts line by line in your browser. Filter whitespace, case, and shifting page numbers with zero uploads.',
+    path: '/tools/pdf-diff',
+  },
+  atsResumeMatcher: {
+    title: 'ATS Resume Keyword & Gap Analyzer',
+    description:
+      'Compare your resume against any job description locally. See exact keyword frequencies, missing terms, and live match scores with zero sign-up.',
+    path: '/tools/ats-resume-matcher',
+  },
+  printSheetMaker: {
+    title: 'Passport & ID Print-Sheet Grid Maker',
+    description:
+      'Create 300 DPI 4x6, A4, or Letter passport and ID photo print sheets locally with exact mm presets, zoom/pan crop framing, and zero watermarks.',
+    path: '/tools/print-sheet-maker',
+  },
   categoryData: {
     title: 'Client-Side Data, PDF & CSV Tools',
     description:
