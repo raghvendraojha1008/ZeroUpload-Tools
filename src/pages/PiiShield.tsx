@@ -27,7 +27,6 @@ import {
   DEFAULT_ENABLED_DETECTORS,
   DEMO_SAMPLE,
   DETECTORS,
-  RAZORPAY_PAYMENT_URL,
   scrubComplianceText,
   sha256Hex,
   type RedactionStyle,
@@ -71,8 +70,7 @@ export function PiiShield() {
   const [enabled, setEnabled] = useState<Record<string, boolean>>(() => ({
     ...DEFAULT_ENABLED_DETECTORS,
   }))
-  const [bulkFiles, setBulkFiles] = useState<Array<{ name: string; size: number }>>([])
-  const [paymentNote, setPaymentNote] = useState('')
+  const [bulkFiles, setBulkFiles] = useState<Array<{ name: string; size: number; scrubbed: string; count: number }>>([])
   const [report, setReport] = useState<ScrubReport>({
     sanitized: '',
     total: 0,
@@ -175,21 +173,10 @@ export function PiiShield() {
     }
   }
 
-  function handleRazorpayClick() {
-    if (RAZORPAY_PAYMENT_URL) {
-      window.open(RAZORPAY_PAYMENT_URL, '_blank', 'noopener,noreferrer')
-      setPaymentNote('Opening Razorpay checkout in a new tab…')
-    } else {
-      setPaymentNote(
-        'Owner setup: paste your live Razorpay Payment Page URL into RAZORPAY_PAYMENT_URL in src/features/pii-shield/shield.ts.',
-      )
-    }
-  }
-
   const tabs: Array<{ id: ShieldTabId; label: string; icon: typeof ShieldCheck }> = [
     { id: 'scrubber', label: 'Document Scrubber', icon: ShieldCheck },
     { id: 'certificate', label: 'Proof Certificate', icon: FileCheck2 },
-    { id: 'pro', label: 'Bulk & Pro Early Access', icon: Sparkles },
+    { id: 'pro', label: 'Bulk Batch Scrubber', icon: Sparkles },
   ]
 
   const countEntries = Object.entries(scrubResult.counts)
@@ -597,87 +584,83 @@ export function PiiShield() {
         </Panel>
       )}
 
-      {/* TAB 3: BULK & PRO EARLY ACCESS */}
+      {/* TAB 3: FREE BULK BATCH SCRUBBER */}
       {tab === 'pro' && (
         <div className="space-y-4">
-          <div className="grid gap-4 lg:grid-cols-5">
-            <Panel title="Why Upgrade to PII Shield Pro?" icon={Sparkles} className="lg:col-span-3">
-              <p className="mb-3 text-xs text-slate-600 dark:text-slate-400">
-                Single-file scrubbing and proof certificates stay <strong>free forever</strong>. Upgrade once for heavy CA firm, clinic, HR, and agency workflows:
-              </p>
-              <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
-                {[
-                  'Bulk Folder & ZIP Mode — scrub 500+ CSV, TXT, and JSON files in one click',
-                  'Saved Custom Rule Packs — reusable templates per client or department',
-                  'White-Label Proof Certificates — add your firm or agency logo on PDF exports',
-                  'Paired with DPDP Ready Agency Pack updates at founding pricing',
-                ].map((line) => (
-                  <li key={line} className="flex items-start gap-2">
-                    <Check className="mt-0.5 size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                    <span>{line}</span>
-                  </li>
-                ))}
-              </ul>
-            </Panel>
-
-            <Panel title="Founding Early Access" icon={Lock} className="lg:col-span-2">
-              <div className="space-y-3">
-                <div className="inline-block rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                  Limited Founding Batch
-                </div>
-                <div className="flex items-baseline gap-1">
-                  <span className="text-3xl font-extrabold text-slate-900 dark:text-white">₹1,499</span>
-                  <span className="text-xs text-slate-500">one-time early access</span>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleRazorpayClick}
-                  className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-indigo-500"
-                >
-                  Unlock Pro via Razorpay
-                </button>
-                {paymentNote && (
-                  <p className="text-[11px] text-slate-600 dark:text-slate-400">{paymentNote}</p>
-                )}
-                <p className="text-[11px] text-slate-500">
-                  UPI / Cards / NetBanking via Razorpay · Zero data ever uploaded.
-                </p>
-              </div>
-            </Panel>
-          </div>
-
           <Panel
-            title="Bulk Multi-File Preview (Free Local Count)"
+            title="Free Bulk Multi-File Scrubber (100% Local)"
+            icon={Sparkles}
             action={
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-500">
                 <Upload className="size-3.5" /> Select Multiple Files
                 <input
                   type="file"
                   multiple
                   accept=".txt,.csv,.json,.md,.log"
                   className="hidden"
-                  onChange={(e) => {
-                    const list = Array.from(e.target.files ?? []).map((f) => ({
-                      name: f.name,
-                      size: f.size,
-                    }))
-                    setBulkFiles(list)
+                  onChange={async (e) => {
+                    const files = Array.from(e.target.files ?? [])
+                    if (!files.length) return
+                    const processed = await Promise.all(
+                      files.map(
+                        (file) =>
+                          new Promise<{ name: string; size: number; scrubbed: string; count: number }>((resolve) => {
+                            const reader = new FileReader()
+                            reader.onload = () => {
+                              const res = scrubComplianceText(String(reader.result ?? ''), {
+                                enabled,
+                                style,
+                                customTerms,
+                              })
+                              resolve({
+                                name: file.name,
+                                size: file.size,
+                                scrubbed: res.sanitized,
+                                count: res.total,
+                              })
+                            }
+                            reader.readAsText(file)
+                          }),
+                      ),
+                    )
+                    setBulkFiles(processed)
+                    toast(`Scrubbed ${processed.length} file${processed.length === 1 ? '' : 's'} locally`)
                   }}
                 />
               </label>
             }
           >
+            <p className="mb-3 text-xs text-slate-600 dark:text-slate-400">
+              Currently <strong>100% free with no login required</strong>. Uses your active detector toggles, redaction style, and custom terms from the Document Scrubber tab. Nothing is uploaded.
+            </p>
             {bulkFiles.length === 0 ? (
-              <p className="text-xs text-slate-500">Drop or select multiple files to preview batch size locally.</p>
+              <p className="text-xs text-slate-500">
+                Select multiple .txt, .csv, .json, .md, or .log files to scrub and download them locally in one batch.
+              </p>
             ) : (
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 {bulkFiles.map((f) => (
                   <div
                     key={`${f.name}-${f.size}`}
-                    className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-slate-900/60"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-slate-900/60"
                   >
-                    <span className="font-mono text-slate-800 dark:text-slate-200">{f.name}</span>
-                    <span className="text-slate-500">{(f.size / 1024).toFixed(1)} KB</span>
+                    <div>
+                      <span className="font-mono font-medium text-slate-800 dark:text-slate-200">{f.name}</span>
+                      <span className="ml-2 text-slate-500">
+                        {(f.size / 1024).toFixed(1)} KB · {f.count} item{f.count === 1 ? '' : 's'} redacted
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const base = f.name.replace(/\.[^.]+$/, '') || 'document'
+                        triggerDownload(f.scrubbed, `${base}_REDACTED.txt`, 'text/plain;charset=utf-8')
+                        toast(`Downloaded ${base}_REDACTED.txt`)
+                      }}
+                      className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                    >
+                      <Download className="size-3" /> Download Clean
+                    </button>
                   </div>
                 ))}
               </div>
