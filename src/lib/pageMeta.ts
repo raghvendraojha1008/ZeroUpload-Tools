@@ -368,6 +368,18 @@ export const PAGE_META = {
       'Free zero-upload PII redactor for India & global compliance. Auto-detect and mask Aadhaar, PAN, GSTIN, IFSC, UPI, cards, phones, and emails locally with SHA-256 proof certificates.',
     path: '/tools/pii-shield',
   },
+  dbAnonymizer: {
+    title: 'Local DB Dump Anonymizer (SQL, JSON & CSV)',
+    description:
+      'Anonymize SQL INSERT dumps, JSON arrays, and CSV exports in your browser while preserving foreign keys with deterministic fake emails, phones, PAN, Aadhaar, and IPs.',
+    path: '/tools/db-anonymizer',
+  },
+  contractScanner: {
+    title: 'Zero-Upload NDA & Contract Risk Scanner',
+    description:
+      'Scan NDAs, freelance contracts, and vendor agreements 100% locally. Flag unlimited liability, non-competes, broad IP assignment, auto-renewals, and Net 90 traps with redline fixes.',
+    path: '/tools/contract-scanner',
+  },
   categoryData: {
     title: 'Client-Side Data, PDF & CSV Tools',
     description:

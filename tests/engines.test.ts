@@ -33,7 +33,9 @@ import { computePrintGrid } from '../src/features/print-sheet-maker/grid.ts'
 import { stampPdfNumbers, DEFAULT_BATES_OPTIONS } from '../src/features/pdf-bates-stamp/bates.ts'
 import { analyzeResumeBullets } from '../src/features/resume-bullet-analyzer/bullets.ts'
 import { auditCspHeader, buildCspHeader, getCspPreset } from '../src/features/csp-generator/csp.ts'
-import { DEFAULT_ENABLED_DETECTORS, DEMO_SAMPLE, scrubComplianceText } from '../src/features/pii-shield/shield.ts'
+import { DEFAULT_ENABLED_DETECTORS, DEMO_SAMPLE, scrubComplianceText, verhoeffCheck } from '../src/features/pii-shield/shield.ts'
+import { DEFAULT_ANON_OPTIONS, SAMPLE_SQL, anonymizeDump } from '../src/features/db-anonymizer/anonymize.ts'
+import { SAMPLE_CONTRACT, scanContractRisks } from '../src/features/contract-scanner/scanner.ts'
 
 test('cron parser explains and computes upcoming runs', () => {
   const res = explainCron('*/15 * * * *')
@@ -460,4 +462,25 @@ test('pii-shield detects India & global PII without card/aadhaar or gstin/pan co
   assert.equal(res.counts['Phone'], 1)
   assert.equal(res.counts['Custom Term'], 1)
   assert.doesNotMatch(res.sanitized, /4532 0151 1283 0366|4582 9103 7742|ABCDE1234F|okhdfcbank/)
+})
+
+test('pii-shield Verhoeff checksum validates Aadhaar digits accurately', () => {
+  assert.equal(verhoeffCheck('234123412346'), true)
+  assert.equal(verhoeffCheck('234123412345'), false)
+})
+
+test('db-anonymizer preserves deterministic mapping across SQL tables', () => {
+  const res = anonymizeDump(SAMPLE_SQL, { ...DEFAULT_ANON_OPTIONS, customColumns: 'Riya Mehta' })
+  assert.ok(res.replacements >= 8)
+  assert.doesNotMatch(res.output, /riya\.mehta@acme\.in|Riya Mehta|ABCDE1234F/)
+  const matches = res.output.match(/[a-z]+\.[a-z]+\.\d+@example\.test/g) ?? []
+  assert.equal(matches.length, 4)
+  assert.equal(matches[0], matches[2])
+})
+
+test('contract-scanner scores risky clauses and emits negotiation checklist', () => {
+  const res = scanContractRisks(SAMPLE_CONTRACT)
+  assert.equal(res.verdict, 'High Risk')
+  assert.ok(res.findings.length >= 6)
+  assert.ok(res.negotiationChecklist.length >= 6)
 })

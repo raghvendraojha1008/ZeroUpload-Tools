@@ -582,6 +582,26 @@ export const TOOLS: Tool[] = [
     tags: ['pii', 'aadhaar', 'pan', 'gstin', 'upi', 'redact', 'dpdp', 'compliance', 'mask', 'sha256'],
   },
   {
+    id: 'db-anonymizer',
+    name: 'Local DB Dump Anonymizer',
+    description:
+      'Replace real emails, phones, PAN, Aadhaar, cards, and IPs in SQL/JSON/CSV dumps with consistent fake values preserving foreign keys.',
+    href: '/tools/db-anonymizer',
+    category: 'Security',
+    icon: Database,
+    tags: ['sql', 'anonymize', 'mask', 'staging', 'gdpr', 'dpdp', 'fake data', 'json', 'csv'],
+  },
+  {
+    id: 'contract-scanner',
+    name: 'NDA & Contract Risk Scanner',
+    description:
+      'Flag unlimited liability, non-competes, broad IP transfer, auto-renewals, and Net 90 traps 100% locally with plain-English fixes.',
+    href: '/tools/contract-scanner',
+    category: 'Security',
+    icon: FileText,
+    tags: ['nda', 'contract', 'risk', 'redline', 'freelance', 'legal', 'clause', 'scanner', 'private'],
+  },
+  {
     id: 'pdf-bates-stamp',
     name: 'PDF Page & Bates Stamper',
     description:

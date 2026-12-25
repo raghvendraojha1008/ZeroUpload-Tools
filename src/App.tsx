@@ -195,6 +195,12 @@ const DpdpReady = lazy(() =>
 const PiiShield = lazy(() =>
   import('./pages/PiiShield').then((module) => ({ default: module.PiiShield })),
 )
+const DbAnonymizer = lazy(() =>
+  import('./pages/DbAnonymizer').then((module) => ({ default: module.DbAnonymizer })),
+)
+const ContractScanner = lazy(() =>
+  import('./pages/ContractScanner').then((module) => ({ default: module.ContractScanner })),
+)
 const PrivacyPolicy = lazy(() =>
   import('./pages/PrivacyPolicy').then((module) => ({ default: module.PrivacyPolicy })),
 )
@@ -692,6 +698,22 @@ export function App() {
             element={
               <Suspense fallback={<RouteFallback />}>
                 <PiiShield />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/db-anonymizer"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <DbAnonymizer />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/contract-scanner"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <ContractScanner />
               </Suspense>
             }
           />
