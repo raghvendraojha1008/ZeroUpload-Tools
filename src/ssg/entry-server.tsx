@@ -59,7 +59,11 @@ import { OpenApiToMcp } from '../pages/OpenApiToMcp'
 import { PdfDiff } from '../pages/PdfDiff'
 import { AtsResumeMatcher } from '../pages/AtsResumeMatcher'
 import { PrintSheetMaker } from '../pages/PrintSheetMaker'
+import { PdfBatesStamp } from '../pages/PdfBatesStamp'
+import { ResumeBulletAnalyzer } from '../pages/ResumeBulletAnalyzer'
+import { CspGenerator } from '../pages/CspGenerator'
 import { DpdpReady } from '../pages/DpdpReady'
+import { PiiShield } from '../pages/PiiShield'
 
 const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/', element: <Home /> },
@@ -116,7 +120,11 @@ const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/tools/pdf-diff', element: <PdfDiff /> },
   { path: '/tools/ats-resume-matcher', element: <AtsResumeMatcher /> },
   { path: '/tools/print-sheet-maker', element: <PrintSheetMaker /> },
+  { path: '/tools/pdf-bates-stamp', element: <PdfBatesStamp /> },
+  { path: '/tools/resume-bullet-analyzer', element: <ResumeBulletAnalyzer /> },
+  { path: '/tools/csp-generator', element: <CspGenerator /> },
   { path: '/tools/dpdp-ready', element: <DpdpReady /> },
+  { path: '/tools/pii-shield', element: <PiiShield /> },
   { path: '/tools/data', element: <CategoryHub category="Data" /> },
   { path: '/tools/security', element: <CategoryHub category="Security" /> },
   { path: '/tools/finance', element: <CategoryHub category="Finance" /> },

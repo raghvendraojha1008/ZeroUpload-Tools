@@ -178,8 +178,22 @@ const AtsResumeMatcher = lazy(() =>
 const PrintSheetMaker = lazy(() =>
   import('./pages/PrintSheetMaker').then((module) => ({ default: module.PrintSheetMaker })),
 )
+const PdfBatesStamp = lazy(() =>
+  import('./pages/PdfBatesStamp').then((module) => ({ default: module.PdfBatesStamp })),
+)
+const ResumeBulletAnalyzer = lazy(() =>
+  import('./pages/ResumeBulletAnalyzer').then((module) => ({
+    default: module.ResumeBulletAnalyzer,
+  })),
+)
+const CspGenerator = lazy(() =>
+  import('./pages/CspGenerator').then((module) => ({ default: module.CspGenerator })),
+)
 const DpdpReady = lazy(() =>
   import('./pages/DpdpReady').then((module) => ({ default: module.DpdpReady })),
+)
+const PiiShield = lazy(() =>
+  import('./pages/PiiShield').then((module) => ({ default: module.PiiShield })),
 )
 const PrivacyPolicy = lazy(() =>
   import('./pages/PrivacyPolicy').then((module) => ({ default: module.PrivacyPolicy })),
@@ -642,10 +656,42 @@ export function App() {
             }
           />
           <Route
+            path="tools/pdf-bates-stamp"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <PdfBatesStamp />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/resume-bullet-analyzer"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <ResumeBulletAnalyzer />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/csp-generator"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <CspGenerator />
+              </Suspense>
+            }
+          />
+          <Route
             path="tools/dpdp-ready"
             element={
               <Suspense fallback={<RouteFallback />}>
                 <DpdpReady />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/pii-shield"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <PiiShield />
               </Suspense>
             }
           />

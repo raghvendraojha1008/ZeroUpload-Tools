@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Download, FileText, Globe, Inbox, Lock, Printer, RotateCcw, ShieldCheck } from 'lucide-react'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { CopyButton } from '../components/CopyButton'
@@ -532,6 +533,14 @@ export function DpdpReady() {
             </Panel>
           </div>
         )}
+
+        <p className="rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-[11px] text-slate-600 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-400">
+          <strong>Need to scrub sensitive files too?</strong> Use{' '}
+          <Link to="/tools/pii-shield" className="font-semibold text-indigo-600 underline dark:text-indigo-400">
+            PII Shield Compliance Redactor
+          </Link>{' '}
+          to mask Aadhaar, PAN, GSTIN, UPI, cards, and phone numbers 100% locally with SHA-256 proof.
+        </p>
 
         <p className="rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-[11px] text-slate-600 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-400">
           <strong>Disclaimer:</strong> DPDP Ready provides technical readiness starter templates only — it does not constitute legal advice or guarantee statutory compliance under India&apos;s DPDP Act (2023).

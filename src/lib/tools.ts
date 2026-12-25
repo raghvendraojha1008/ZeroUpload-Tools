@@ -571,6 +571,46 @@ export const TOOLS: Tool[] = [
     icon: ShieldCheck,
     tags: ['dpdp', 'india', 'compliance', 'consent banner', 'privacy notice', 'dsr', 'hindi', '2027'],
   },
+  {
+    id: 'pii-shield',
+    name: 'PII Shield Compliance Redactor',
+    description:
+      'Auto-detect and redact Aadhaar, PAN, GSTIN, IFSC, UPI IDs, cards, phones, and emails locally with SHA-256 proof.',
+    href: '/tools/pii-shield',
+    category: 'Security',
+    icon: ShieldAlert,
+    tags: ['pii', 'aadhaar', 'pan', 'gstin', 'upi', 'redact', 'dpdp', 'compliance', 'mask', 'sha256'],
+  },
+  {
+    id: 'pdf-bates-stamp',
+    name: 'PDF Page & Bates Stamper',
+    description:
+      'Add Page X of Y, sequential numbers, or legal Bates numbering (EX-0001) to multi-page PDFs locally with zero watermarks.',
+    href: '/tools/pdf-bates-stamp',
+    category: 'Data',
+    icon: FileStack,
+    tags: ['pdf', 'page numbers', 'bates', 'stamp', 'footer', 'header', 'legal', 'no watermark'],
+  },
+  {
+    id: 'resume-bullet-analyzer',
+    name: 'Resume Bullet Verb Scorer',
+    description:
+      'Score resume bullets for strong action verbs, measurable %, $ metrics, and weak passive phrasing locally.',
+    href: '/tools/resume-bullet-analyzer',
+    category: 'Text',
+    icon: FileText,
+    tags: ['resume', 'bullets', 'action verbs', 'ats', 'cv', 'impact', 'career', 'score'],
+  },
+  {
+    id: 'csp-generator',
+    name: 'CSP Builder & Header Auditor',
+    description:
+      'Build Content-Security-Policy headers from presets or audit existing policies for XSS and clickjacking gaps.',
+    href: '/tools/csp-generator',
+    category: 'Security',
+    icon: ShieldCheck,
+    tags: ['csp', 'content-security-policy', 'xss', 'headers', 'security', 'audit', 'cloudflare'],
+  },
 ]
 
 export function matchesTool(tool: Tool, query: string): boolean {

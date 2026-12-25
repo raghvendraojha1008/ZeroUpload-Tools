@@ -30,6 +30,10 @@ import { convertOpenApiToMcp } from '../src/features/openapi-to-mcp/mcpGen.ts'
 import { diffLineArrays } from '../src/features/pdf-diff/diff.ts'
 import { analyzeAtsMatch } from '../src/features/ats-resume-matcher/ats.ts'
 import { computePrintGrid } from '../src/features/print-sheet-maker/grid.ts'
+import { stampPdfNumbers, DEFAULT_BATES_OPTIONS } from '../src/features/pdf-bates-stamp/bates.ts'
+import { analyzeResumeBullets } from '../src/features/resume-bullet-analyzer/bullets.ts'
+import { auditCspHeader, buildCspHeader, getCspPreset } from '../src/features/csp-generator/csp.ts'
+import { DEFAULT_ENABLED_DETECTORS, DEMO_SAMPLE, scrubComplianceText } from '../src/features/pii-shield/shield.ts'
 
 test('cron parser explains and computes upcoming runs', () => {
   const res = explainCron('*/15 * * * *')
@@ -406,4 +410,54 @@ test('print-sheet-maker computes 300 DPI grid counts for 2x2 on 4x6', () => {
   assert.equal(grid.cols, 2)
   assert.equal(grid.rows, 3)
   assert.equal(grid.totalTiles, 6)
+})
+
+test('pdf-bates-stamp numbers multi-page PDF cleanly', async () => {
+  const doc = await PDFDocument.create()
+  doc.addPage([600, 800])
+  doc.addPage([600, 800])
+  const bytes = await doc.save()
+  const out = await stampPdfNumbers(bytes, {
+    ...DEFAULT_BATES_OPTIONS,
+    mode: 'bates',
+    prefix: 'EX-',
+    digits: 4,
+    skipFirstPage: true,
+  })
+  assert.ok(out.length > bytes.length)
+})
+
+test('resume-bullet-analyzer scores strong vs weak bullets', () => {
+  const report = analyzeResumeBullets(
+    '- Responsible for dashboard.\n- Architected caching cutting latency by 42% for 50k users.',
+  )
+  assert.equal(report.bullets.length, 2)
+  assert.equal(report.weakCount, 1)
+  assert.equal(report.quantifiedCount, 1)
+  assert.ok(report.bullets[1].score > report.bullets[0].score)
+})
+
+test('csp-generator builds presets and audits unsafe-inline', () => {
+  const strict = buildCspHeader(getCspPreset('strict'))
+  assert.match(strict, /default-src 'none'/)
+  const findings = auditCspHeader("default-src 'self'; script-src 'self' 'unsafe-inline'")
+  assert.ok(findings.some((f) => f.severity === 'high'))
+})
+
+test('pii-shield detects India & global PII without card/aadhaar or gstin/pan collisions', () => {
+  const res = scrubComplianceText(DEMO_SAMPLE, {
+    enabled: { ...DEFAULT_ENABLED_DETECTORS },
+    style: 'label',
+    customTerms: 'Apex Diagnostics Pvt Ltd',
+  })
+  assert.equal(res.counts['Card Number'], 1)
+  assert.equal(res.counts['Aadhaar'], 1)
+  assert.equal(res.counts['GSTIN'], 1)
+  assert.equal(res.counts['PAN Card'], 1)
+  assert.equal(res.counts['IFSC'], 1)
+  assert.equal(res.counts['UPI ID'], 1)
+  assert.equal(res.counts['Email'], 1)
+  assert.equal(res.counts['Phone'], 1)
+  assert.equal(res.counts['Custom Term'], 1)
+  assert.doesNotMatch(res.sanitized, /4532 0151 1283 0366|4582 9103 7742|ABCDE1234F|okhdfcbank/)
 })

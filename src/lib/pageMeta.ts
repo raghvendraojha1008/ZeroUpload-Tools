@@ -93,9 +93,9 @@ export const PAGE_META = {
     path: '/tools/json-to-typescript',
   },
   unixTimestampConverter: {
-    title: 'Unix Timestamp Converter (Epoch/UTC)',
+    title: 'Unix & Linux Timestamp (UTC / IST)',
     description:
-      'Convert 10-digit, 13-digit, and hexadecimal Unix/Linux epoch timestamps to UTC, EST, CST, PST, and ISO 8601 dates. Live current epoch clock, 100% in-browser.',
+      'Convert 10-digit, 13-digit, and hex Unix/Linux epoch timestamps to UTC, IST, EST, PST, and ISO 8601 dates. Live current epoch clock, 100% in-browser.',
     path: '/tools/unix-timestamp-converter',
   },
   linuxTimestampConverter: {
@@ -135,9 +135,9 @@ export const PAGE_META = {
     path: '/tools/jsonl-to-csv',
   },
   harSanitizer: {
-    title: 'HAR File Sanitizer & Token Scrubber',
+    title: 'Strip HAR Secrets & Tokens Locally',
     description:
-      'Scrub Authorization headers, session cookies, API keys, and query secrets from browser .har captures before sharing. 100% in-browser, zero uploads.',
+      'Strip Authorization headers, session cookies, API keys, and query secrets from browser .har captures before sharing. 100% in-browser, zero uploads.',
     path: '/tools/har-sanitizer',
   },
   sqlToTypescript: {
@@ -309,9 +309,9 @@ export const PAGE_META = {
     path: '/tools/a2a-agent-card',
   },
   sbomViewer: {
-    title: 'SBOM Viewer & EU CRA License Checker',
+    title: 'SBOM Reader, Viewer & CRA Checker',
     description:
-      'Inspect CycloneDX and SPDX SBOM JSON files locally in your browser. Flag copyleft licenses, check NTIA/CRA completeness, and export CSV.',
+      'Free CycloneDX & SPDX SBOM reader and checker in your browser. Inspect dependencies, flag copyleft GPL licenses, score NTIA/CRA compliance, and export CSV.',
     path: '/tools/sbom-viewer',
   },
   openApiToMcp: {
@@ -321,15 +321,15 @@ export const PAGE_META = {
     path: '/tools/openapi-to-mcp',
   },
   pdfDiff: {
-    title: 'Local PDF Diff & Redline Checker',
+    title: 'Compare Two PDFs & Redline Checker',
     description:
-      'Compare two PDF files or contract drafts line by line in your browser. Filter whitespace, case, and shifting page numbers with zero uploads.',
+      'Compare two PDF files or contract drafts side-by-side in your browser. Ignore shifting page numbers and whitespace noise with zero uploads or watermarks.',
     path: '/tools/pdf-diff',
   },
   atsResumeMatcher: {
-    title: 'ATS Resume Keyword & Gap Analyzer',
+    title: 'ATS Resume Keyword Scanner (Free)',
     description:
-      'Compare your resume against any job description locally. See exact keyword frequencies, missing terms, and live match scores with zero sign-up.',
+      'Free ATS resume keyword scanner & job-match analyzer. Upload PDF/TXT or paste text to spot missing skills and exact keyword counts with zero sign-up.',
     path: '/tools/ats-resume-matcher',
   },
   printSheetMaker: {
@@ -338,11 +338,35 @@ export const PAGE_META = {
       'Create 300 DPI 4x6, A4, or Letter passport and ID photo print sheets locally with exact mm presets, zoom/pan crop framing, and zero watermarks.',
     path: '/tools/print-sheet-maker',
   },
+  pdfBatesStamp: {
+    title: 'PDF Page Number & Bates Stamper',
+    description:
+      'Add page numbers, Bates numbers (EX-0001), or custom headers and footers to multi-page PDFs locally with zero watermarks and zero page limits.',
+    path: '/tools/pdf-bates-stamp',
+  },
+  resumeBulletAnalyzer: {
+    title: 'Resume Bullet Impact & Verb Scorer',
+    description:
+      'Score resume bullets for strong action verbs, measurable metrics (%, $), and weak passive phrasing locally with zero sign-up.',
+    path: '/tools/resume-bullet-analyzer',
+  },
+  cspGenerator: {
+    title: 'CSP Header Builder & Policy Auditor',
+    description:
+      'Build Content-Security-Policy (CSP) headers with strict presets or audit existing policies for unsafe-inline, unsafe-eval, and wildcard risks.',
+    path: '/tools/csp-generator',
+  },
   dpdpReady: {
     title: 'India DPDP Act Compliance Kit & Banner Generator',
     description:
       'Free, zero-signup India DPDP Act (2023) readiness toolkit: 10-point self-audit, multilingual consent banner script (English, Hindi, Marathi, Bengali, Tamil), privacy notice, and DSR form generator.',
     path: '/tools/dpdp-ready',
+  },
+  piiShield: {
+    title: 'PII Shield: Aadhaar, PAN & DPDP Redactor (Local)',
+    description:
+      'Free zero-upload PII redactor for India & global compliance. Auto-detect and mask Aadhaar, PAN, GSTIN, IFSC, UPI, cards, phones, and emails locally with SHA-256 proof certificates.',
+    path: '/tools/pii-shield',
   },
   categoryData: {
     title: 'Client-Side Data, PDF & CSV Tools',
