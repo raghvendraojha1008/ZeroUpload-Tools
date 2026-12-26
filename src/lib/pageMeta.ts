@@ -470,6 +470,36 @@ export const PAGE_META = {
       'Create Gmail and Outlook-safe table email signatures with zero promotional links, plus flatten <style> rules into inline HTML styles 100% locally.',
     path: '/tools/email-signature-builder',
   },
+  spfDmarcBuilder: {
+    title: 'SPF, DKIM & DMARC Builder + 10-Lookup Audit',
+    description:
+      'Build and audit SPF and DMARC DNS TXT records locally with a live RFC 7208 10-DNS-lookup PermError meter, multiple-record detection, and zero corporate email gates.',
+    path: '/tools/spf-dmarc-builder',
+  },
+  schemaJsonldBuilder: {
+    title: 'Schema.org @graph JSON-LD Builder & Audit',
+    description:
+      'Generate interconnected Schema.org @graph JSON-LD for Article, Product, SoftwareApplication, and FAQPage, and validate Google Rich-Results required fields locally.',
+    path: '/tools/schema-jsonld-builder',
+  },
+  tailwindOklchGenerator: {
+    title: 'Tailwind v4 OKLCH Scale & Bento Grid Tool',
+    description:
+      'Generate perceptual 50-950 OKLCH shade ramps in Tailwind CSS v4 @theme syntax with P3 gamut flags and visually compose responsive Bento CSS Grids.',
+    path: '/tools/tailwind-oklch-generator',
+  },
+  svgSpriteBundler: {
+    title: 'SVG Icon Sprite & TS Component Bundler',
+    description:
+      'Bundle multiple SVG files locally with auto-namespaced gradient/clip IDs, per-icon currentColor control, icons.d.ts union types, and a React Icon wrapper.',
+    path: '/tools/svg-sprite-bundler',
+  },
+  bibtexCitationStudio: {
+    title: 'BibTeX, RIS & Academic Citation Studio',
+    description:
+      'Convert unlimited BibTeX, RIS, and CSL-JSON bibliographies locally, fix duplicate keys and unescaped LaTeX characters, and format APA 7, IEEE, MLA 9, and Chicago.',
+    path: '/tools/bibtex-citation-studio',
+  },
   categoryData: {
     title: 'Client-Side Data, PDF & CSV Tools',
     description:

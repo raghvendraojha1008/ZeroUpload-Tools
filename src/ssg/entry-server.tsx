@@ -81,6 +81,11 @@ import { FreelanceHourlyRate } from '../pages/FreelanceHourlyRate'
 import { GstVatCalculator } from '../pages/GstVatCalculator'
 import { RoasRtoCalculator } from '../pages/RoasRtoCalculator'
 import { EmailSignatureBuilder } from '../pages/EmailSignatureBuilder'
+import { SpfDmarcBuilder } from '../pages/SpfDmarcBuilder'
+import { SchemaJsonLdBuilder } from '../pages/SchemaJsonLdBuilder'
+import { TailwindOklchGenerator } from '../pages/TailwindOklchGenerator'
+import { SvgSpriteBundler } from '../pages/SvgSpriteBundler'
+import { BibtexCitationStudio } from '../pages/BibtexCitationStudio'
 
 const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/', element: <Home /> },
@@ -159,6 +164,11 @@ const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/tools/gst-vat-calculator', element: <GstVatCalculator /> },
   { path: '/tools/roas-rto-calculator', element: <RoasRtoCalculator /> },
   { path: '/tools/email-signature-builder', element: <EmailSignatureBuilder /> },
+  { path: '/tools/spf-dmarc-builder', element: <SpfDmarcBuilder /> },
+  { path: '/tools/schema-jsonld-builder', element: <SchemaJsonLdBuilder /> },
+  { path: '/tools/tailwind-oklch-generator', element: <TailwindOklchGenerator /> },
+  { path: '/tools/svg-sprite-bundler', element: <SvgSpriteBundler /> },
+  { path: '/tools/bibtex-citation-studio', element: <BibtexCitationStudio /> },
   { path: '/tools/data', element: <CategoryHub category="Data" /> },
   { path: '/tools/security', element: <CategoryHub category="Security" /> },
   { path: '/tools/finance', element: <CategoryHub category="Finance" /> },

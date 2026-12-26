@@ -246,6 +246,23 @@ const RoasRtoCalculator = lazy(() =>
 const EmailSignatureBuilder = lazy(() =>
   import('./pages/EmailSignatureBuilder').then((module) => ({ default: module.EmailSignatureBuilder })),
 )
+const SpfDmarcBuilder = lazy(() =>
+  import('./pages/SpfDmarcBuilder').then((module) => ({ default: module.SpfDmarcBuilder })),
+)
+const SchemaJsonLdBuilder = lazy(() =>
+  import('./pages/SchemaJsonLdBuilder').then((module) => ({ default: module.SchemaJsonLdBuilder })),
+)
+const TailwindOklchGenerator = lazy(() =>
+  import('./pages/TailwindOklchGenerator').then((module) => ({
+    default: module.TailwindOklchGenerator,
+  })),
+)
+const SvgSpriteBundler = lazy(() =>
+  import('./pages/SvgSpriteBundler').then((module) => ({ default: module.SvgSpriteBundler })),
+)
+const BibtexCitationStudio = lazy(() =>
+  import('./pages/BibtexCitationStudio').then((module) => ({ default: module.BibtexCitationStudio })),
+)
 const PrivacyPolicy = lazy(() =>
   import('./pages/PrivacyPolicy').then((module) => ({ default: module.PrivacyPolicy })),
 )
@@ -879,6 +896,46 @@ export function App() {
             element={
               <Suspense fallback={<RouteFallback />}>
                 <EmailSignatureBuilder />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/spf-dmarc-builder"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <SpfDmarcBuilder />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/schema-jsonld-builder"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <SchemaJsonLdBuilder />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/tailwind-oklch-generator"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <TailwindOklchGenerator />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/svg-sprite-bundler"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <SvgSpriteBundler />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/bibtex-citation-studio"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <BibtexCitationStudio />
               </Suspense>
             }
           />

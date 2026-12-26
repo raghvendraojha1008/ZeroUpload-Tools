@@ -72,6 +72,19 @@ import { SAMPLE_RATE_INPUT, calculateTrueFreelanceRate } from '../src/features/f
 import { calculateMixedSlabTaxes } from '../src/features/gst-vat-calculator/taxCalc.ts'
 import { SAMPLE_ROAS_INPUT, calculateRoasAndRto } from '../src/features/roas-rto-calculator/roasMath.ts'
 import { SAMPLE_SIGNATURE_PROFILE, buildSignatureHtml, inlineEmailCss } from '../src/features/email-signature-builder/signature.ts'
+import { auditDmarcRecord, auditSpfRecord, buildDmarcRecord, buildSpfRecord } from '../src/features/spf-dmarc-builder/emailAuth.ts'
+import { auditJsonLd, buildJsonLdGraph } from '../src/features/schema-jsonld-builder/schemaBuilder.ts'
+import { buildBentoGridExports, formatTailwindV4Theme, generateOklchScale } from '../src/features/tailwind-oklch-generator/designTokens.ts'
+import { compileSvgSpriteBundle } from '../src/features/svg-sprite-bundler/sprite.ts'
+import {
+  SAMPLE_BIBTEX,
+  formatBibliography,
+  lintBibEntries,
+  parseBibtex,
+  parseRis,
+  serializeBibtex,
+  serializeRis,
+} from '../src/features/bibtex-citation-studio/citations.ts'
 
 test('cron parser explains and computes upcoming runs', () => {
   const res = explainCron('*/15 * * * *')
@@ -528,6 +541,7 @@ test('static-qr-studio encodes ISO matrix with finder patterns, UPI/WiFi payload
   assert.equal(wifi, 'WIFI:T:WPA;S:Lab\\;WiFi;P:secret;;')
   const matrix = encodeQrMatrix('https://cleandevtools.com', 'Q')
   assert.equal(matrix.size, 17 + 4 * matrix.version)
+  // Top-left 7x7 finder outer border must be dark
   for (let i = 0; i < 7; i++) {
     assert.equal(matrix.modules[0][i], true)
     assert.equal(matrix.modules[6][i], true)
@@ -697,4 +711,83 @@ test('email-signature-builder emits table signature without watermarks and inlin
   const inlined = inlineEmailCss('<style>.btn{color:#fff;}</style><a class="btn" href="#">Go</a>')
   assert.equal(inlined.rulesInlined, 1)
   assert.match(inlined.html, /style="color:#fff;"/)
+})
+
+test('spf-dmarc-builder counts lookups, catches >10 PermError & ptr, and validates DMARC', () => {
+  const spf = buildSpfRecord({
+    selectedProviderIds: ['google', 'm365', 'mailchimp', 'ses', 'postmark', 'sendgrid'],
+    customIncludes: ['extra.example.com'],
+    ipv4s: [],
+    ipv6s: [],
+    allowMx: true,
+    allowA: true,
+    allQualifier: '~all',
+  })
+  const audit = auditSpfRecord(spf)
+  assert.ok(audit.totalEstimatedLookups > 10)
+  assert.ok(audit.findings.some((f) => f.severity === 'error'))
+  const dmarc = buildDmarcRecord({
+    policy: 'reject',
+    subdomainPolicy: 'reject',
+    pct: 100,
+    ruaEmails: ['dmarc@example.com'],
+    rufEmails: [],
+    adkim: 's',
+    aspf: 's',
+  })
+  assert.equal(auditDmarcRecord(dmarc).length, 0)
+})
+
+test('schema-jsonld-builder composes linked @graph and flags missing Product offers', () => {
+  const graph = buildJsonLdGraph({
+    siteUrl: 'https://example.com',
+    orgName: 'Example Corp',
+    primaryType: 'SoftwareApplication',
+    headlineOrName: 'Clean Tool',
+    description: 'Runs offline.',
+    pageUrl: 'https://example.com/tool',
+    price: '0',
+    currency: 'USD',
+  })
+  const okReport = auditJsonLd(graph)
+  assert.equal(okReport.validJson, true)
+  assert.equal(okReport.usesGraph, true)
+  assert.equal(okReport.findings.filter((f) => f.severity === 'error').length, 0)
+  const badReport = auditJsonLd('{"@context":"https://schema.org","@type":"Product","name":"X"}')
+  assert.ok(badReport.findings.some((f) => f.message.includes('offers')))
+})
+
+test('tailwind-oklch-generator produces 11 monotonic shades and Bento Tailwind code', () => {
+  const steps = generateOklchScale('#10b981')
+  assert.equal(steps.length, 11)
+  assert.ok(steps[0].l > steps[10].l)
+  const css = formatTailwindV4Theme('brand', steps)
+  assert.match(css, /@theme \{/)
+  assert.match(css, /--color-brand-500: oklch\(/)
+  const bento = buildBentoGridExports([{ id: '1', label: 'Hero', colSpan: 2, rowSpan: 2 }], 4, 16)
+  assert.match(bento.tailwindHtml, /md:col-span-2 md:row-span-2/)
+})
+
+test('svg-sprite-bundler namespaces colliding internal IDs across symbols', () => {
+  const bundle = compileSvgSpriteBundle([
+    { id: 'one', useCurrentColor: false, rawSvg: '<svg viewBox="0 0 24 24"><defs><linearGradient id="g"/></defs><rect fill="url(#g)"/></svg>' },
+    { id: 'two', useCurrentColor: true, rawSvg: '<svg viewBox="0 0 24 24"><defs><clipPath id="g"/></defs><path clip-path="url(#g)" fill="#000"/></svg>' },
+  ])
+  assert.equal(bundle.rewrittenIdCount, 2)
+  assert.match(bundle.spriteSvg, /id="icon-one__g"/)
+  assert.match(bundle.spriteSvg, /id="icon-two__g"/)
+  assert.match(bundle.spriteSvg, /fill="currentColor"/)
+  assert.match(bundle.dtsTypes, /'icon-one'/)
+})
+
+test('bibtex-citation-studio round-trips BibTeX/RIS, lints unescaped LaTeX, and formats IEEE', () => {
+  const parsed = parseBibtex(SAMPLE_BIBTEX)
+  assert.equal(parsed.length, 2)
+  const lint = lintBibEntries(parsed)
+  assert.ok(lint.some((l) => l.message.includes('Unescaped LaTeX')))
+  const escaped = serializeBibtex(parsed, true)
+  assert.match(escaped, /\\& QA/)
+  const ris = serializeRis(parsed)
+  assert.equal(parseRis(ris).length, 2)
+  assert.match(formatBibliography(parsed, 'ieee'), /\[1\]/)
 })
