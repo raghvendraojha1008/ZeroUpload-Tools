@@ -14,6 +14,7 @@ import {
   FileSpreadsheet,
   FileStack,
   FileText,
+  Film,
   Fingerprint,
   Frame,
   GitCompareArrows,
@@ -23,6 +24,7 @@ import {
   KeySquare,
   Link2,
   Plug,
+  QrCode,
   ReceiptText,
   ScanLine,
   ShieldAlert,
@@ -630,6 +632,56 @@ export const TOOLS: Tool[] = [
     category: 'Security',
     icon: ShieldCheck,
     tags: ['csp', 'content-security-policy', 'xss', 'headers', 'security', 'audit', 'cloudflare'],
+  },
+  {
+    id: 'static-qr-studio',
+    name: 'Permanent Static QR Studio',
+    description:
+      'Generate non-expiring static QR codes for URLs, UPI payments, Wi-Fi, and vCards locally with free SVG and PNG exports.',
+    href: '/tools/static-qr-studio',
+    category: 'Dev',
+    icon: QrCode,
+    tags: ['qr', 'upi', 'wifi', 'vcard', 'static', 'svg', 'png', 'no expiry'],
+  },
+  {
+    id: 'pdf-metadata-scrubber',
+    name: 'PDF Metadata & Hidden Layer Scrubber',
+    description:
+      'Inspect and strip Author, Creator, XMP XML, timestamps, comments, attachments, and PDF JS actions locally with SHA-256 proof.',
+    href: '/tools/pdf-metadata-scrubber',
+    category: 'Security',
+    icon: Eraser,
+    tags: ['pdf', 'metadata', 'xmp', 'privacy', 'exif', 'sanitize', 'scrub', 'no upload'],
+  },
+  {
+    id: 'ats-resume-builder',
+    name: 'ATS Clean Resume PDF Builder',
+    description:
+      'Build ATS-safe single-column selectable-text vector resume PDFs locally with zero watermarks, zero sign-ups, and JSON backups.',
+    href: '/tools/ats-resume-builder',
+    category: 'Text',
+    icon: FileText,
+    tags: ['resume', 'cv', 'ats', 'pdf builder', 'career', 'no watermark', 'free'],
+  },
+  {
+    id: 'gif-clip-maker',
+    name: 'Browser Video-to-GIF & Clip Trimmer',
+    description:
+      'Trim MP4/WebM clips, crop aspect ratios, tune FPS and colors, and encode animated GIFs locally with zero watermarks or upload caps.',
+    href: '/tools/gif-clip-maker',
+    category: 'Data',
+    icon: Film,
+    tags: ['gif', 'video trimmer', 'crop', 'mp4 to gif', 'no watermark', 'client side'],
+  },
+  {
+    id: 'markdown-to-pdf',
+    name: 'Markdown & Code to Clean PDF',
+    description:
+      'Convert Markdown docs, specs, and GFM tables into clean vector PDFs or standalone HTML locally with zero watermarks.',
+    href: '/tools/markdown-to-pdf',
+    category: 'Text',
+    icon: FileCode2,
+    tags: ['markdown', 'pdf', 'readme', 'code blocks', 'gfm table', 'no watermark'],
   },
 ]
 

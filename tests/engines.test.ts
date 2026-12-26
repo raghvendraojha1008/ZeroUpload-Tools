@@ -36,6 +36,22 @@ import { auditCspHeader, buildCspHeader, getCspPreset } from '../src/features/cs
 import { DEFAULT_ENABLED_DETECTORS, DEMO_SAMPLE, scrubComplianceText, verhoeffCheck } from '../src/features/pii-shield/shield.ts'
 import { DEFAULT_ANON_OPTIONS, SAMPLE_SQL, anonymizeDump } from '../src/features/db-anonymizer/anonymize.ts'
 import { SAMPLE_CONTRACT, scanContractRisks } from '../src/features/contract-scanner/scanner.ts'
+import {
+  contrastRatio,
+  encodeQrMatrix,
+  formatUpiUri,
+  formatWifiPayload,
+  renderQrSvg,
+} from '../src/features/static-qr-studio/qr.ts'
+import { inspectPdfMetadata, scrubPdfMetadata } from '../src/features/pdf-metadata-scrubber/scrubber.ts'
+import {
+  SAMPLE_RESUME_DRAFT,
+  buildAtsResumePdf,
+  buildAtsResumePlainText,
+  checkResumeAtsReadiness,
+} from '../src/features/ats-resume-builder/resumePdf.ts'
+import { encodeGifFromRgbaFrames } from '../src/features/gif-clip-maker/gifEncoder.ts'
+import { buildMarkdownPdf, buildStandaloneHtml, parseMarkdownBlocks } from '../src/features/markdown-to-pdf/mdPdf.ts'
 
 test('cron parser explains and computes upcoming runs', () => {
   const res = explainCron('*/15 * * * *')
@@ -483,4 +499,77 @@ test('contract-scanner scores risky clauses and emits negotiation checklist', ()
   assert.equal(res.verdict, 'High Risk')
   assert.ok(res.findings.length >= 6)
   assert.ok(res.negotiationChecklist.length >= 6)
+})
+
+test('static-qr-studio encodes ISO matrix with finder patterns, UPI/WiFi payloads, and SVG', () => {
+  const upi = formatUpiUri({ pa: 'shop@okaxis', pn: 'Cafe', am: '250', cu: 'INR' })
+  assert.match(upi, /^upi:\/\/pay\?/)
+  const wifi = formatWifiPayload({ ssid: 'Lab;WiFi', encryption: 'WPA', password: 'secret' })
+  assert.equal(wifi, 'WIFI:T:WPA;S:Lab\\;WiFi;P:secret;;')
+  const matrix = encodeQrMatrix('https://cleandevtools.com', 'Q')
+  assert.equal(matrix.size, 17 + 4 * matrix.version)
+  for (let i = 0; i < 7; i++) {
+    assert.equal(matrix.modules[0][i], true)
+    assert.equal(matrix.modules[6][i], true)
+  }
+  const svg = renderQrSvg(matrix, { badgeText: 'SCAN' })
+  assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/)
+  assert.ok(contrastRatio('#0f172a', '#ffffff') > 15)
+})
+
+test('pdf-metadata-scrubber inspects and strips author, creator, and dates locally', async () => {
+  const doc = await PDFDocument.create()
+  doc.setTitle('Public Brief')
+  doc.setAuthor('Jane Doe')
+  doc.setCreator('Secret Internal Word')
+  doc.setProducer('Acme Distiller')
+  doc.setCreationDate(new Date('2026-06-01T10:00:00Z'))
+  doc.addPage([500, 700])
+  const leaky = await doc.save()
+  const pre = await inspectPdfMetadata(leaky)
+  assert.equal(pre.info.author, 'Jane Doe')
+  const { cleanedBytes, after } = await scrubPdfMetadata(leaky)
+  assert.ok(cleanedBytes.length > 0)
+  assert.equal(after.info.author, '')
+  assert.equal(after.info.creator, '')
+  assert.equal(after.info.producer, '')
+  assert.notEqual(pre.sha256, after.sha256)
+})
+
+test('ats-resume-builder generates valid selectable PDF and readiness score', async () => {
+  const readiness = checkResumeAtsReadiness(SAMPLE_RESUME_DRAFT)
+  assert.equal(readiness.score, 100)
+  const txt = buildAtsResumePlainText(SAMPLE_RESUME_DRAFT)
+  assert.match(txt, /Alex Rivera/)
+  const pdf = await buildAtsResumePdf(SAMPLE_RESUME_DRAFT)
+  assert.equal(new TextDecoder().decode(pdf.slice(0, 5)), '%PDF-')
+})
+
+test('gif-clip-maker encodes valid animated GIF89a binary frames', () => {
+  const w = 16
+  const h = 16
+  const mkFrame = (r: number) => {
+    const rgba = new Uint8ClampedArray(w * h * 4)
+    for (let i = 0; i < w * h; i++) {
+      rgba[i * 4] = r
+      rgba[i * 4 + 1] = 180
+      rgba[i * 4 + 2] = 90
+      rgba[i * 4 + 3] = 255
+    }
+    return { rgba }
+  }
+  const bytes = encodeGifFromRgbaFrames([mkFrame(20), mkFrame(220)], w, h, { delayCs: 10, maxColors: 16 })
+  assert.equal(new TextDecoder().decode(bytes.slice(0, 6)), 'GIF89a')
+  assert.equal(bytes[bytes.length - 1], 0x3b)
+})
+
+test('markdown-to-pdf parses GFM tables/code blocks and builds valid PDF + HTML', async () => {
+  const md = '# Spec\n\n| Key | Value |\n|---|---|\n| a | 1 |\n\n```ts\nconst x = 1\n```'
+  const blocks = parseMarkdownBlocks(md)
+  assert.equal(blocks.length, 3)
+  assert.equal(blocks[1].type, 'table')
+  const pdf = await buildMarkdownPdf(md)
+  assert.equal(new TextDecoder().decode(pdf.slice(0, 5)), '%PDF-')
+  const html = buildStandaloneHtml(md)
+  assert.match(html, /<table>/)
 })

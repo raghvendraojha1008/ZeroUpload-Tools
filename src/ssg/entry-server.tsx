@@ -66,6 +66,11 @@ import { DpdpReady } from '../pages/DpdpReady'
 import { PiiShield } from '../pages/PiiShield'
 import { DbAnonymizer } from '../pages/DbAnonymizer'
 import { ContractScanner } from '../pages/ContractScanner'
+import { StaticQrStudio } from '../pages/StaticQrStudio'
+import { PdfMetadataScrubber } from '../pages/PdfMetadataScrubber'
+import { AtsResumeBuilder } from '../pages/AtsResumeBuilder'
+import { GifClipMaker } from '../pages/GifClipMaker'
+import { MarkdownToPdf } from '../pages/MarkdownToPdf'
 
 const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/', element: <Home /> },
@@ -129,6 +134,11 @@ const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/tools/pii-shield', element: <PiiShield /> },
   { path: '/tools/db-anonymizer', element: <DbAnonymizer /> },
   { path: '/tools/contract-scanner', element: <ContractScanner /> },
+  { path: '/tools/static-qr-studio', element: <StaticQrStudio /> },
+  { path: '/tools/pdf-metadata-scrubber', element: <PdfMetadataScrubber /> },
+  { path: '/tools/ats-resume-builder', element: <AtsResumeBuilder /> },
+  { path: '/tools/gif-clip-maker', element: <GifClipMaker /> },
+  { path: '/tools/markdown-to-pdf', element: <MarkdownToPdf /> },
   { path: '/tools/data', element: <CategoryHub category="Data" /> },
   { path: '/tools/security', element: <CategoryHub category="Security" /> },
   { path: '/tools/finance', element: <CategoryHub category="Finance" /> },

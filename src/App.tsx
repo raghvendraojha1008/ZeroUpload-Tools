@@ -201,6 +201,21 @@ const DbAnonymizer = lazy(() =>
 const ContractScanner = lazy(() =>
   import('./pages/ContractScanner').then((module) => ({ default: module.ContractScanner })),
 )
+const StaticQrStudio = lazy(() =>
+  import('./pages/StaticQrStudio').then((module) => ({ default: module.StaticQrStudio })),
+)
+const PdfMetadataScrubber = lazy(() =>
+  import('./pages/PdfMetadataScrubber').then((module) => ({ default: module.PdfMetadataScrubber })),
+)
+const AtsResumeBuilder = lazy(() =>
+  import('./pages/AtsResumeBuilder').then((module) => ({ default: module.AtsResumeBuilder })),
+)
+const GifClipMaker = lazy(() =>
+  import('./pages/GifClipMaker').then((module) => ({ default: module.GifClipMaker })),
+)
+const MarkdownToPdf = lazy(() =>
+  import('./pages/MarkdownToPdf').then((module) => ({ default: module.MarkdownToPdf })),
+)
 const PrivacyPolicy = lazy(() =>
   import('./pages/PrivacyPolicy').then((module) => ({ default: module.PrivacyPolicy })),
 )
@@ -714,6 +729,46 @@ export function App() {
             element={
               <Suspense fallback={<RouteFallback />}>
                 <ContractScanner />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/static-qr-studio"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <StaticQrStudio />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/pdf-metadata-scrubber"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <PdfMetadataScrubber />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/ats-resume-builder"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <AtsResumeBuilder />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/gif-clip-maker"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <GifClipMaker />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/markdown-to-pdf"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <MarkdownToPdf />
               </Suspense>
             }
           />

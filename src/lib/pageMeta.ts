@@ -380,6 +380,36 @@ export const PAGE_META = {
       'Scan NDAs, freelance contracts, and vendor agreements 100% locally. Flag unlimited liability, non-competes, broad IP assignment, auto-renewals, and Net 90 traps with redline fixes.',
     path: '/tools/contract-scanner',
   },
+  staticQrStudio: {
+    title: 'Static QR Code Studio (Free SVG & PNG)',
+    description:
+      'Generate permanent, non-expiring static QR codes for URLs, UPI payments, Wi-Fi logins, and vCards in your browser with free SVG vector and 1200px PNG export.',
+    path: '/tools/static-qr-studio',
+  },
+  pdfMetadataScrubber: {
+    title: 'PDF Metadata & Hidden Layer Scrubber',
+    description:
+      'Inspect and remove Author, Creator, timestamps, hidden XMP XML streams, annotations, and JavaScript triggers from PDFs 100% locally with SHA-256 verification.',
+    path: '/tools/pdf-metadata-scrubber',
+  },
+  atsResumeBuilder: {
+    title: 'ATS Clean Resume PDF Builder (Free)',
+    description:
+      'Build and export selectable-text single-column ATS resume PDFs directly in your browser. Zero watermarks, zero export paywalls, and instant ATS scanner handoff.',
+    path: '/tools/ats-resume-builder',
+  },
+  gifClipMaker: {
+    title: 'Video to GIF & Clip Trimmer (No Watermark)',
+    description:
+      'Trim MP4 and WebM clips, crop aspect ratios, and encode clean animated GIFs 100% locally in your browser with zero watermarks or 100MB upload limits.',
+    path: '/tools/gif-clip-maker',
+  },
+  markdownToPdf: {
+    title: 'Markdown to Clean PDF Converter Online',
+    description:
+      'Convert Markdown docs, fenced code blocks, and GFM tables into clean vector PDFs or standalone HTML in your browser with zero watermarks or daily caps.',
+    path: '/tools/markdown-to-pdf',
+  },
   categoryData: {
     title: 'Client-Side Data, PDF & CSV Tools',
     description:

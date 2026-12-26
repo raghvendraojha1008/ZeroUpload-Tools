@@ -306,6 +306,31 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://cleandevtools.com/tools/static-qr-studio</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cleandevtools.com/tools/pdf-metadata-scrubber</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cleandevtools.com/tools/ats-resume-builder</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cleandevtools.com/tools/gif-clip-maker</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cleandevtools.com/tools/markdown-to-pdf</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://cleandevtools.com/tools/data</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
