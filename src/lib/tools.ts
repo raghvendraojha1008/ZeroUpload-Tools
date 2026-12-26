@@ -24,6 +24,7 @@ import {
   KeyRound,
   KeySquare,
   Link2,
+  Mail,
   Palette,
   Plug,
   QrCode,
@@ -734,6 +735,56 @@ export const TOOLS: Tool[] = [
     category: 'Security',
     icon: Terminal,
     tags: ['github actions', 'yaml', 'ci/cd', 'sha pin', 'security', 'script injection'],
+  },
+  {
+    id: 'sow-proposal-builder',
+    name: 'Freelance SOW & Change-Order Builder',
+    description:
+      'Build Statements of Work, proposals, and change orders locally with milestone tables, out-of-scope exclusions, and zero-watermark PDF export.',
+    href: '/tools/sow-proposal-builder',
+    category: 'Finance',
+    icon: FileCheck2,
+    tags: ['sow', 'statement of work', 'proposal', 'change order', 'freelance', 'pdf', 'no watermark'],
+  },
+  {
+    id: 'freelance-hourly-rate',
+    name: 'True Freelance Hourly & Retainer Calc',
+    description:
+      'Calculate realistic hourly rates, day rates, and retainers accounting for taxes, overhead, unpaid PTO, and billable utilization.',
+    href: '/tools/freelance-hourly-rate',
+    category: 'Finance',
+    icon: Calculator,
+    tags: ['freelance', 'hourly rate', 'retainer', 'utilization', 'day rate', 'pricing'],
+  },
+  {
+    id: 'gst-vat-calculator',
+    name: 'GST, VAT & TDS Net-Receivable Calc',
+    description:
+      'Calculate mixed-slab GST (CGST+SGST, IGST, LUT) and VAT invoices with base-value TDS withholding and exact bank net payout.',
+    href: '/tools/gst-vat-calculator',
+    category: 'Finance',
+    icon: ReceiptText,
+    tags: ['gst', 'vat', 'tds', 'cgst', 'sgst', 'igst', '194j', 'net receivable'],
+  },
+  {
+    id: 'roas-rto-calculator',
+    name: 'Break-Even ROAS & COD RTO Planner',
+    description:
+      'Compute true Meta/Google Ads break-even ROAS and max CPA factoring in COD Return-to-Origin decay, reverse freight, and ad-spend GST ITC.',
+    href: '/tools/roas-rto-calculator',
+    category: 'Finance',
+    icon: TrendingUp,
+    tags: ['roas', 'rto', 'cod', 'ecommerce', 'd2c', 'cpa', 'itc', 'unit economics'],
+  },
+  {
+    id: 'email-signature-builder',
+    name: 'Email Signature & HTML CSS Inliner',
+    description:
+      'Build Gmail and Outlook-safe table email signatures with zero promo links, or flatten <style> CSS declarations inline locally.',
+    href: '/tools/email-signature-builder',
+    category: 'Text',
+    icon: Mail,
+    tags: ['email signature', 'outlook', 'gmail', 'css inliner', 'html email', 'no watermark'],
   },
 ]
 

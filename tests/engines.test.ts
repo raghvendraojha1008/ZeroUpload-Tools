@@ -67,6 +67,11 @@ import {
   validateDeepLinks,
 } from '../src/features/deep-link-manifest/deeplink.ts'
 import { auditGithubActionsWorkflow, buildShaResolverScript } from '../src/features/gha-security-auditor/ghaAudit.ts'
+import { SAMPLE_SOW_DRAFT, buildSowMarkdown, buildSowPdf, calculateSowTotal } from '../src/features/sow-proposal-builder/sowPdf.ts'
+import { SAMPLE_RATE_INPUT, calculateTrueFreelanceRate } from '../src/features/freelance-hourly-rate/rateCalc.ts'
+import { calculateMixedSlabTaxes } from '../src/features/gst-vat-calculator/taxCalc.ts'
+import { SAMPLE_ROAS_INPUT, calculateRoasAndRto } from '../src/features/roas-rto-calculator/roasMath.ts'
+import { SAMPLE_SIGNATURE_PROFILE, buildSignatureHtml, inlineEmailCss } from '../src/features/email-signature-builder/signature.ts'
 
 test('cron parser explains and computes upcoming runs', () => {
   const res = explainCron('*/15 * * * *')
@@ -642,4 +647,54 @@ test('gha-security-auditor detects unpinned tags, script injection, and pull_req
   assert.ok(audit.findings.some((f) => f.rule === 'pwn-request-checkout'))
   assert.ok(audit.findings.some((f) => f.rule === 'script-injection'))
   assert.match(buildShaResolverScript(audit.unpinnedActions), /gh api repos\/actions\/checkout/)
+})
+
+test('sow-proposal-builder totals milestones and emits valid watermark-free PDF', async () => {
+  assert.equal(calculateSowTotal(SAMPLE_SOW_DRAFT), 8000)
+  const md = buildSowMarkdown(SAMPLE_SOW_DRAFT)
+  assert.match(md, /Explicit Out-of-Scope/)
+  const pdf = await buildSowPdf(SAMPLE_SOW_DRAFT)
+  assert.equal(new TextDecoder().decode(pdf.slice(0, 5)), '%PDF-')
+})
+
+test('freelance-hourly-rate accounts for utilization and exceeds naive 2080 rate', () => {
+  const res = calculateTrueFreelanceRate(SAMPLE_RATE_INPUT)
+  assert.ok(res.recommendedHourlyRate > res.minViableHourlyRate)
+  assert.ok(res.minViableHourlyRate > res.naiveHourlyRate * 1.5)
+  assert.equal(Math.round(res.dayRate8h), Math.round(res.recommendedHourlyRate * 8))
+})
+
+test('gst-vat-calculator computes mixed slabs, inclusive extraction, and TDS on base value only', () => {
+  const res = calculateMixedSlabTaxes(
+    [
+      { id: '1', description: 'Consulting', qty: 1, unitPrice: 10000, taxRatePct: 18, isInclusive: false },
+      { id: '2', description: 'Handbook', qty: 1, unitPrice: 1120, taxRatePct: 12, isInclusive: true },
+    ],
+    'gst_intrastate',
+    10,
+    'Rupees',
+  )
+  assert.equal(Math.round(res.taxableSubtotal), 11000)
+  assert.equal(Math.round(res.cgstTotal), 960)
+  assert.equal(Math.round(res.sgstTotal), 960)
+  assert.equal(Math.round(res.grossInvoiceTotal), 12920)
+  assert.equal(Math.round(res.tdsAmount), 1100)
+  assert.equal(Math.round(res.netBankReceivable), 11820)
+})
+
+test('roas-rto-calculator computes RTO-adjusted platform ROAS and stress table', () => {
+  const res = calculateRoasAndRto(SAMPLE_ROAS_INPUT)
+  assert.ok(res.weightedDeliveryRatio < 0.85)
+  assert.ok(res.platformBreakEvenRoas > res.deliveredBreakEvenMer)
+  assert.equal(res.sensitivityRows.length, 5)
+  assert.ok(res.sensitivityRows[4].platformBreakEvenRoas > res.sensitivityRows[0].platformBreakEvenRoas)
+})
+
+test('email-signature-builder emits table signature without watermarks and inlines style CSS', () => {
+  const sig = buildSignatureHtml(SAMPLE_SIGNATURE_PROFILE)
+  assert.match(sig, /<table/)
+  assert.doesNotMatch(sig, /created with|powered by/i)
+  const inlined = inlineEmailCss('<style>.btn{color:#fff;}</style><a class="btn" href="#">Go</a>')
+  assert.equal(inlined.rulesInlined, 1)
+  assert.match(inlined.html, /style="color:#fff;"/)
 })

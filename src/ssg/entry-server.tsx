@@ -76,6 +76,11 @@ import { WcagPaletteFixer } from '../pages/WcagPaletteFixer'
 import { IosPrivacyManifest } from '../pages/IosPrivacyManifest'
 import { DeepLinkManifest } from '../pages/DeepLinkManifest'
 import { GhaSecurityAuditor } from '../pages/GhaSecurityAuditor'
+import { SowProposalBuilder } from '../pages/SowProposalBuilder'
+import { FreelanceHourlyRate } from '../pages/FreelanceHourlyRate'
+import { GstVatCalculator } from '../pages/GstVatCalculator'
+import { RoasRtoCalculator } from '../pages/RoasRtoCalculator'
+import { EmailSignatureBuilder } from '../pages/EmailSignatureBuilder'
 
 const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/', element: <Home /> },
@@ -149,6 +154,11 @@ const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/tools/ios-privacy-manifest', element: <IosPrivacyManifest /> },
   { path: '/tools/deep-link-manifest', element: <DeepLinkManifest /> },
   { path: '/tools/gha-security-auditor', element: <GhaSecurityAuditor /> },
+  { path: '/tools/sow-proposal-builder', element: <SowProposalBuilder /> },
+  { path: '/tools/freelance-hourly-rate', element: <FreelanceHourlyRate /> },
+  { path: '/tools/gst-vat-calculator', element: <GstVatCalculator /> },
+  { path: '/tools/roas-rto-calculator', element: <RoasRtoCalculator /> },
+  { path: '/tools/email-signature-builder', element: <EmailSignatureBuilder /> },
   { path: '/tools/data', element: <CategoryHub category="Data" /> },
   { path: '/tools/security', element: <CategoryHub category="Security" /> },
   { path: '/tools/finance', element: <CategoryHub category="Finance" /> },

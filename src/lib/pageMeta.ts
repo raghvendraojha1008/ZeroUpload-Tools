@@ -440,6 +440,36 @@ export const PAGE_META = {
       'Audit .github/workflows YAML locally for unpinned mutable action tags, pull_request_target PR checkouts, shell injection, and missing GITHUB_TOKEN permissions.',
     path: '/tools/gha-security-auditor',
   },
+  sowProposalBuilder: {
+    title: 'SOW, Proposal & Change-Order PDF Builder',
+    description:
+      'Create client-ready Statements of Work, freelance proposals, and Change Orders in your browser with milestones, out-of-scope protection, and watermark-free PDFs.',
+    path: '/tools/sow-proposal-builder',
+  },
+  freelanceHourlyRate: {
+    title: 'True Freelance Hourly Rate Calculator',
+    description:
+      'Calculate realistic freelance hourly rates, day rates, and retainers accounting for billable utilization, unpaid PTO, taxes, and monthly overhead with zero sign-up.',
+    path: '/tools/freelance-hourly-rate',
+  },
+  gstVatCalculator: {
+    title: 'GST, VAT & TDS Net-Receivable Calculator',
+    description:
+      'Compute mixed-slab GST (CGST+SGST, IGST, LUT) and VAT invoices with statutory base-value TDS deductions to see exact net bank cash and amount in words.',
+    path: '/tools/gst-vat-calculator',
+  },
+  roasRtoCalculator: {
+    title: 'Break-Even ROAS & COD RTO Planner',
+    description:
+      'Calculate real platform break-even ROAS and maximum allowable CPA factoring in COD Return-to-Origin decay, reverse logistics penalties, and ad-spend GST ITC.',
+    path: '/tools/roas-rto-calculator',
+  },
+  emailSignatureBuilder: {
+    title: 'Email Signature & HTML CSS Inliner',
+    description:
+      'Create Gmail and Outlook-safe table email signatures with zero promotional links, plus flatten <style> rules into inline HTML styles 100% locally.',
+    path: '/tools/email-signature-builder',
+  },
   categoryData: {
     title: 'Client-Side Data, PDF & CSV Tools',
     description:

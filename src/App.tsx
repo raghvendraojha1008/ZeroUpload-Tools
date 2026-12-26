@@ -231,6 +231,21 @@ const DeepLinkManifest = lazy(() =>
 const GhaSecurityAuditor = lazy(() =>
   import('./pages/GhaSecurityAuditor').then((module) => ({ default: module.GhaSecurityAuditor })),
 )
+const SowProposalBuilder = lazy(() =>
+  import('./pages/SowProposalBuilder').then((module) => ({ default: module.SowProposalBuilder })),
+)
+const FreelanceHourlyRate = lazy(() =>
+  import('./pages/FreelanceHourlyRate').then((module) => ({ default: module.FreelanceHourlyRate })),
+)
+const GstVatCalculator = lazy(() =>
+  import('./pages/GstVatCalculator').then((module) => ({ default: module.GstVatCalculator })),
+)
+const RoasRtoCalculator = lazy(() =>
+  import('./pages/RoasRtoCalculator').then((module) => ({ default: module.RoasRtoCalculator })),
+)
+const EmailSignatureBuilder = lazy(() =>
+  import('./pages/EmailSignatureBuilder').then((module) => ({ default: module.EmailSignatureBuilder })),
+)
 const PrivacyPolicy = lazy(() =>
   import('./pages/PrivacyPolicy').then((module) => ({ default: module.PrivacyPolicy })),
 )
@@ -824,6 +839,46 @@ export function App() {
             element={
               <Suspense fallback={<RouteFallback />}>
                 <GhaSecurityAuditor />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/sow-proposal-builder"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <SowProposalBuilder />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/freelance-hourly-rate"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <FreelanceHourlyRate />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/gst-vat-calculator"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <GstVatCalculator />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/roas-rto-calculator"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <RoasRtoCalculator />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/email-signature-builder"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <EmailSignatureBuilder />
               </Suspense>
             }
           />
