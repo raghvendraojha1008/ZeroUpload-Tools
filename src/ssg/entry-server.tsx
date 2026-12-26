@@ -71,6 +71,11 @@ import { PdfMetadataScrubber } from '../pages/PdfMetadataScrubber'
 import { AtsResumeBuilder } from '../pages/AtsResumeBuilder'
 import { GifClipMaker } from '../pages/GifClipMaker'
 import { MarkdownToPdf } from '../pages/MarkdownToPdf'
+import { AccessibilityAuditor } from '../pages/AccessibilityAuditor'
+import { WcagPaletteFixer } from '../pages/WcagPaletteFixer'
+import { IosPrivacyManifest } from '../pages/IosPrivacyManifest'
+import { DeepLinkManifest } from '../pages/DeepLinkManifest'
+import { GhaSecurityAuditor } from '../pages/GhaSecurityAuditor'
 
 const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/', element: <Home /> },
@@ -139,6 +144,11 @@ const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/tools/ats-resume-builder', element: <AtsResumeBuilder /> },
   { path: '/tools/gif-clip-maker', element: <GifClipMaker /> },
   { path: '/tools/markdown-to-pdf', element: <MarkdownToPdf /> },
+  { path: '/tools/accessibility-auditor', element: <AccessibilityAuditor /> },
+  { path: '/tools/wcag-palette-fixer', element: <WcagPaletteFixer /> },
+  { path: '/tools/ios-privacy-manifest', element: <IosPrivacyManifest /> },
+  { path: '/tools/deep-link-manifest', element: <DeepLinkManifest /> },
+  { path: '/tools/gha-security-auditor', element: <GhaSecurityAuditor /> },
   { path: '/tools/data', element: <CategoryHub category="Data" /> },
   { path: '/tools/security', element: <CategoryHub category="Security" /> },
   { path: '/tools/finance', element: <CategoryHub category="Finance" /> },

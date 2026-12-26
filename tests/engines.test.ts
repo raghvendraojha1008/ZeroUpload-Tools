@@ -52,6 +52,21 @@ import {
 } from '../src/features/ats-resume-builder/resumePdf.ts'
 import { encodeGifFromRgbaFrames } from '../src/features/gif-clip-maker/gifEncoder.ts'
 import { buildMarkdownPdf, buildStandaloneHtml, parseMarkdownBlocks } from '../src/features/markdown-to-pdf/mdPdf.ts'
+import { auditAccessibilityHtml, generateAccessibilityStatement } from '../src/features/accessibility-auditor/audit.ts'
+import { autoFixContrast, wcagContrastRatio } from '../src/features/wcag-palette-fixer/palette.ts'
+import {
+  mergeXcprivacyManifests,
+  parseXcprivacyXml,
+  serializeXcprivacyXml,
+  validateXcprivacy,
+} from '../src/features/ios-privacy-manifest/xcprivacy.ts'
+import {
+  buildAasaJson,
+  buildAssetLinksJson,
+  normalizeSha256Fingerprint,
+  validateDeepLinks,
+} from '../src/features/deep-link-manifest/deeplink.ts'
+import { auditGithubActionsWorkflow, buildShaResolverScript } from '../src/features/gha-security-auditor/ghaAudit.ts'
 
 test('cron parser explains and computes upcoming runs', () => {
   const res = explainCron('*/15 * * * *')
@@ -572,4 +587,59 @@ test('markdown-to-pdf parses GFM tables/code blocks and builds valid PDF + HTML'
   assert.equal(new TextDecoder().decode(pdf.slice(0, 5)), '%PDF-')
   const html = buildStandaloneHtml(md)
   assert.match(html, /<table>/)
+})
+
+test('accessibility-auditor flags missing alt, unlabeled input, skipped headings, and generates EAA statement', () => {
+  const report = auditAccessibilityHtml('<html><body><h1>Hi</h1><h3>Sub</h3><img src="x.png"><input type="text"><button></button></body></html>')
+  assert.ok(report.issues.some((i) => i.ruleId === 'img-alt'))
+  assert.ok(report.issues.some((i) => i.ruleId === 'label-missing'))
+  assert.ok(report.issues.some((i) => i.ruleId === 'heading-order'))
+  assert.ok(report.issues.some((i) => i.ruleId === 'button-name'))
+  const stmt = generateAccessibilityStatement({
+    organization: 'Acme EU',
+    websiteUrl: 'https://acme.eu',
+    contactEmail: 'a11y@acme.eu',
+    standard: 'EAA (EN 301 549 / WCAG 2.2 AA)',
+    conformance: 'Fully Conformant',
+    dateIso: '2026-12-26',
+  })
+  assert.match(stmt.html, /Acme EU/)
+})
+
+test('wcag-palette-fixer auto-snaps failing foreground color to >= 4.5:1 via OKLCH', () => {
+  assert.ok(wcagContrastRatio('#94a3b8', '#ffffff') < 4.5)
+  const fixed = autoFixContrast('#94a3b8', '#ffffff', 4.5)
+  assert.ok(wcagContrastRatio(fixed, '#ffffff') >= 4.5)
+})
+
+test('ios-privacy-manifest merges SDK plists without duplicate reason codes and catches invalid codes', () => {
+  const xml1 = '<plist><dict><key>NSPrivacyAccessedAPITypes</key><array><dict><key>NSPrivacyAccessedAPIType</key><string>NSPrivacyAccessedAPICategoryUserDefaults</string><key>NSPrivacyAccessedAPITypeReasons</key><array><string>CA92.1</string></array></dict></array></dict></plist>'
+  const xml2 = '<plist><dict><key>NSPrivacyAccessedAPITypes</key><array><dict><key>NSPrivacyAccessedAPIType</key><string>NSPrivacyAccessedAPICategoryUserDefaults</string><key>NSPrivacyAccessedAPITypeReasons</key><array><string>CA92.1</string><string>INVALID.9</string></array></dict></array></dict></plist>'
+  const merged = mergeXcprivacyManifests([parseXcprivacyXml(xml1), parseXcprivacyXml(xml2)])
+  assert.equal(merged.accessedApis[0].reasons.filter((r) => r === 'CA92.1').length, 1)
+  const issues = validateXcprivacy(merged)
+  assert.ok(issues.some((i) => i.message.includes('INVALID.9')))
+  assert.match(serializeXcprivacyXml(merged), /NSPrivacyAccessedAPICategoryUserDefaults/)
+})
+
+test('deep-link-manifest normalizes SHA-256 and validates AASA Team ID prefix', () => {
+  const norm = normalizeSha256Fingerprint('146de983c5730650d8eeb9952f34fc6416a08342e61dbeaaa88a0d96b0203c4f')
+  assert.equal(norm.valid, true)
+  assert.match(norm.formatted, /^14:6D:E9/)
+  const issues = validateDeepLinks(
+    [{ appId: 'BAD.com.app', paths: ['/app/*'], useModernComponents: true }],
+    [{ packageName: 'com.app', sha256Fingerprints: ['short'] }],
+  )
+  assert.equal(issues.length, 2)
+  assert.match(buildAasaJson([{ appId: 'AB12CD34EF.com.app', paths: ['/x/*'], useModernComponents: true }]), /components/)
+  assert.match(buildAssetLinksJson([{ packageName: 'com.app', sha256Fingerprints: [norm.formatted] }]), /delegate_permission/)
+})
+
+test('gha-security-auditor detects unpinned tags, script injection, and pull_request_target checkouts', () => {
+  const wf = `on:\n  pull_request_target:\njobs:\n  b:\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          ref: \${{ github.event.pull_request.head.sha }}\n      - run: echo "\${{ github.event.issue.title }}"`
+  const audit = auditGithubActionsWorkflow(wf)
+  assert.ok(audit.findings.some((f) => f.rule === 'unpinned-action-sha'))
+  assert.ok(audit.findings.some((f) => f.rule === 'pwn-request-checkout'))
+  assert.ok(audit.findings.some((f) => f.rule === 'script-injection'))
+  assert.match(buildShaResolverScript(audit.unpinnedActions), /gh api repos\/actions\/checkout/)
 })

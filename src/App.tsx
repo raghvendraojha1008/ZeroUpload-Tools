@@ -216,6 +216,21 @@ const GifClipMaker = lazy(() =>
 const MarkdownToPdf = lazy(() =>
   import('./pages/MarkdownToPdf').then((module) => ({ default: module.MarkdownToPdf })),
 )
+const AccessibilityAuditor = lazy(() =>
+  import('./pages/AccessibilityAuditor').then((module) => ({ default: module.AccessibilityAuditor })),
+)
+const WcagPaletteFixer = lazy(() =>
+  import('./pages/WcagPaletteFixer').then((module) => ({ default: module.WcagPaletteFixer })),
+)
+const IosPrivacyManifest = lazy(() =>
+  import('./pages/IosPrivacyManifest').then((module) => ({ default: module.IosPrivacyManifest })),
+)
+const DeepLinkManifest = lazy(() =>
+  import('./pages/DeepLinkManifest').then((module) => ({ default: module.DeepLinkManifest })),
+)
+const GhaSecurityAuditor = lazy(() =>
+  import('./pages/GhaSecurityAuditor').then((module) => ({ default: module.GhaSecurityAuditor })),
+)
 const PrivacyPolicy = lazy(() =>
   import('./pages/PrivacyPolicy').then((module) => ({ default: module.PrivacyPolicy })),
 )
@@ -769,6 +784,46 @@ export function App() {
             element={
               <Suspense fallback={<RouteFallback />}>
                 <MarkdownToPdf />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/accessibility-auditor"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <AccessibilityAuditor />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/wcag-palette-fixer"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <WcagPaletteFixer />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/ios-privacy-manifest"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <IosPrivacyManifest />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/deep-link-manifest"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <DeepLinkManifest />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/gha-security-auditor"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <GhaSecurityAuditor />
               </Suspense>
             }
           />

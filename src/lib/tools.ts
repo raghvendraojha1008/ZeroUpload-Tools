@@ -9,6 +9,7 @@ import {
   DatabaseZap,
   Eraser,
   FileCode2,
+  FileCheck2,
   FileJson2,
   FileKey2,
   FileSpreadsheet,
@@ -23,6 +24,7 @@ import {
   KeyRound,
   KeySquare,
   Link2,
+  Palette,
   Plug,
   QrCode,
   ReceiptText,
@@ -682,6 +684,56 @@ export const TOOLS: Tool[] = [
     category: 'Text',
     icon: FileCode2,
     tags: ['markdown', 'pdf', 'readme', 'code blocks', 'gfm table', 'no watermark'],
+  },
+  {
+    id: 'accessibility-auditor',
+    name: 'EU EAA & WCAG Accessibility Auditor',
+    description:
+      'Audit HTML for missing alt text, unlabeled inputs, skipped headings, and inline contrast locally plus build EAA/ADA statements.',
+    href: '/tools/accessibility-auditor',
+    category: 'Security',
+    icon: FileCheck2,
+    tags: ['wcag', 'eaa', 'accessibility', 'ada', 'en 301 549', 'html audit', 'a11y'],
+  },
+  {
+    id: 'wcag-palette-fixer',
+    name: 'WCAG 2.2 Palette Matrix & Auto-Fixer',
+    description:
+      'Evaluate N×N WCAG 2.2 & APCA contrast grids, simulate color blindness, and auto-fix colors with hue-preserving OKLCH math.',
+    href: '/tools/wcag-palette-fixer',
+    category: 'Dev',
+    icon: Palette,
+    tags: ['wcag', 'contrast', 'oklch', 'palette', 'apca', 'color blindness', 'aa', 'aaa'],
+  },
+  {
+    id: 'ios-privacy-manifest',
+    name: 'iOS PrivacyInfo.xcprivacy & SDK Merger',
+    description:
+      'Generate Apple Required-Reason API manifests or merge multiple SDK .xcprivacy XML files locally to pass ITMS-91053 review.',
+    href: '/tools/ios-privacy-manifest',
+    category: 'Dev',
+    icon: FileCode2,
+    tags: ['ios', 'xcprivacy', 'app store', 'itms-91053', 'privacy manifest', 'xcode', 'plist'],
+  },
+  {
+    id: 'deep-link-manifest',
+    name: 'AASA & assetlinks.json Deep Link Builder',
+    description:
+      'Generate and validate iOS Universal Links and Android assetlinks.json with SHA-256 normalizer and CDN header configs.',
+    href: '/tools/deep-link-manifest',
+    category: 'Dev',
+    icon: Link2,
+    tags: ['aasa', 'assetlinks', 'universal links', 'app links', 'deep link', 'ios', 'android'],
+  },
+  {
+    id: 'gha-security-auditor',
+    name: 'GitHub Actions Security & SHA Auditor',
+    description:
+      'Audit workflow YAML locally for unpinned @v4 tags, pull_request_target checkouts, script injection, and token permissions.',
+    href: '/tools/gha-security-auditor',
+    category: 'Security',
+    icon: Terminal,
+    tags: ['github actions', 'yaml', 'ci/cd', 'sha pin', 'security', 'script injection'],
   },
 ]
 

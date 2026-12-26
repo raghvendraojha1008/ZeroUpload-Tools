@@ -410,6 +410,36 @@ export const PAGE_META = {
       'Convert Markdown docs, fenced code blocks, and GFM tables into clean vector PDFs or standalone HTML in your browser with zero watermarks or daily caps.',
     path: '/tools/markdown-to-pdf',
   },
+  accessibilityAuditor: {
+    title: 'EAA & WCAG HTML Accessibility Auditor',
+    description:
+      'Audit HTML markup 100% locally for WCAG 2.2 AA and EU EAA EN 301 549 compliance and generate W3C-aligned HTML or Markdown accessibility statements with zero overlay bloat.',
+    path: '/tools/accessibility-auditor',
+  },
+  wcagPaletteFixer: {
+    title: 'WCAG 2.2 Palette Contrast Matrix & Fixer',
+    description:
+      'Test full N x N color palette pairs for WCAG 2.2 AA/AAA and APCA contrast, simulate color blindness, and auto-fix colors with hue-preserving OKLCH lightness math.',
+    path: '/tools/wcag-palette-fixer',
+  },
+  iosPrivacyManifest: {
+    title: 'iOS PrivacyInfo.xcprivacy Manifest Builder',
+    description:
+      'Generate Apple Required-Reason API plists, apply SDK presets, validate ITMS-91053 codes, and merge multiple SDK PrivacyInfo.xcprivacy XML files locally.',
+    path: '/tools/ios-privacy-manifest',
+  },
+  deepLinkManifest: {
+    title: 'AASA & assetlinks.json Deep Link Builder',
+    description:
+      'Build and validate iOS apple-app-site-association and Android assetlinks.json files locally with SHA-256 fingerprint normalization and Cloudflare/Nginx header snippets.',
+    path: '/tools/deep-link-manifest',
+  },
+  ghaSecurityAuditor: {
+    title: 'GitHub Actions Security & SHA Pin Auditor',
+    description:
+      'Audit .github/workflows YAML locally for unpinned mutable action tags, pull_request_target PR checkouts, shell injection, and missing GITHUB_TOKEN permissions.',
+    path: '/tools/gha-security-auditor',
+  },
   categoryData: {
     title: 'Client-Side Data, PDF & CSV Tools',
     description:
