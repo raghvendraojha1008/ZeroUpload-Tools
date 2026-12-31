@@ -47,6 +47,11 @@ const WORKFLOW_NEIGHBORS: Record<string, string[]> = {
   'gif-clip-maker': ['audio-silence-trimmer', 'subtitle-cleaner', 'image-optimizer'],
   'markdown-to-pdf': ['markdown-table-generator', 'ats-resume-builder', 'pdf-toolkit'],
   'email-signature-builder': ['static-qr-studio', 'svg-optimizer', 'markdown-to-pdf'],
+  'spf-dmarc-builder': ['csp-generator', 'ai-robots-txt', 'ssl-csr-decoder'],
+  'schema-jsonld-builder': ['llms-txt-generator', 'ai-robots-txt', 'deep-link-manifest'],
+  'tailwind-oklch-generator': ['wcag-palette-fixer', 'svg-sprite-bundler', 'screenshot-beautifier'],
+  'svg-sprite-bundler': ['svg-optimizer', 'tailwind-oklch-generator', 'static-qr-studio'],
+  'bibtex-citation-studio': ['markdown-to-pdf', 'markdown-table-generator', 'pdf-bates-stamp'],
 }
 
 export function RelatedTools({ currentToolId, category }: RelatedToolsProps) {

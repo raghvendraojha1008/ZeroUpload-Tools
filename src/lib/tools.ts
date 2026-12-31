@@ -1,5 +1,6 @@
 import {
   Binary,
+  BookOpen,
   Bot,
   Calculator,
   CalendarClock,
@@ -23,6 +24,7 @@ import {
   Image,
   KeyRound,
   KeySquare,
+  Layers,
   Link2,
   Mail,
   Palette,
@@ -815,6 +817,56 @@ export const TOOLS: Tool[] = [
     category: 'Finance',
     icon: FileCheck2,
     tags: ['eway bill', 'ewb', 'cewb', '14 digit', 'gst', 'excel', 'csv', 'logistics'],
+  },
+  {
+    id: 'spf-dmarc-builder',
+    name: 'SPF, DKIM & DMARC 10-Lookup Auditor',
+    description:
+      'Build RFC 7208 SPF and DMARC DNS records or audit existing TXT strings with a live 10-DNS-lookup budget meter and zero email gates.',
+    href: '/tools/spf-dmarc-builder',
+    category: 'Security',
+    icon: ShieldCheck,
+    tags: ['spf', 'dmarc', 'dkim', 'dns', '10 lookup', 'email auth', 'rfc 7208'],
+  },
+  {
+    id: 'schema-jsonld-builder',
+    name: 'Schema.org @graph JSON-LD Builder',
+    description:
+      'Compose linked Organization, WebSite, Article, Product, and SoftwareApplication JSON-LD graphs and check Google Rich-Results fields locally.',
+    href: '/tools/schema-jsonld-builder',
+    category: 'Dev',
+    icon: Code2,
+    tags: ['schema.org', 'json-ld', 'rich results', 'seo', 'structured data', '@graph'],
+  },
+  {
+    id: 'tailwind-oklch-generator',
+    name: 'Tailwind v4 @theme OKLCH & Bento Studio',
+    description:
+      'Generate perceptual Tailwind v4 @theme OKLCH 50-950 scales with P3 alerts and design responsive Bento CSS Grid layouts cleanly.',
+    href: '/tools/tailwind-oklch-generator',
+    category: 'Dev',
+    icon: Palette,
+    tags: ['tailwind v4', 'oklch', '@theme', 'color palette', 'bento grid', 'css grid'],
+  },
+  {
+    id: 'svg-sprite-bundler',
+    name: 'SVG Sprite Sheet & TS Component Bundler',
+    description:
+      'Merge SVG icons locally with collision-proof gradient/clip ID scoping, per-icon currentColor control, icons.d.ts, and React wrapper.',
+    href: '/tools/svg-sprite-bundler',
+    category: 'Dev',
+    icon: Layers,
+    tags: ['svg sprite', 'symbol', 'typescript', 'react icon', 'gradient id', 'currentColor'],
+  },
+  {
+    id: 'bibtex-citation-studio',
+    name: 'BibTeX, RIS & Citation Studio',
+    description:
+      'Convert unlimited BibTeX, RIS, and CSL-JSON references, fix unescaped LaTeX characters, and format APA 7, IEEE, MLA 9, and Chicago citations.',
+    href: '/tools/bibtex-citation-studio',
+    category: 'Text',
+    icon: BookOpen,
+    tags: ['bibtex', 'ris', 'csl-json', 'apa', 'ieee', 'citation', 'latex', 'academic'],
   },
 ]
 

@@ -84,6 +84,11 @@ import { EmailSignatureBuilder } from '../pages/EmailSignatureBuilder'
 import { GstRcmSelfInvoice } from '../pages/GstRcmSelfInvoice'
 import { GstIrpDebugger } from '../pages/GstIrpDebugger'
 import { EwayBillChecker } from '../pages/EwayBillChecker'
+import { SpfDmarcBuilder } from '../pages/SpfDmarcBuilder'
+import { SchemaJsonLdBuilder } from '../pages/SchemaJsonLdBuilder'
+import { TailwindOklchGenerator } from '../pages/TailwindOklchGenerator'
+import { SvgSpriteBundler } from '../pages/SvgSpriteBundler'
+import { BibtexCitationStudio } from '../pages/BibtexCitationStudio'
 
 const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/', element: <Home /> },
@@ -165,6 +170,11 @@ const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/tools/gst-rcm-self-invoice', element: <GstRcmSelfInvoice /> },
   { path: '/tools/gst-irp-debugger', element: <GstIrpDebugger /> },
   { path: '/tools/eway-bill-checker', element: <EwayBillChecker /> },
+  { path: '/tools/spf-dmarc-builder', element: <SpfDmarcBuilder /> },
+  { path: '/tools/schema-jsonld-builder', element: <SchemaJsonLdBuilder /> },
+  { path: '/tools/tailwind-oklch-generator', element: <TailwindOklchGenerator /> },
+  { path: '/tools/svg-sprite-bundler', element: <SvgSpriteBundler /> },
+  { path: '/tools/bibtex-citation-studio', element: <BibtexCitationStudio /> },
   { path: '/tools/data', element: <CategoryHub category="Data" /> },
   { path: '/tools/security', element: <CategoryHub category="Security" /> },
   { path: '/tools/finance', element: <CategoryHub category="Finance" /> },

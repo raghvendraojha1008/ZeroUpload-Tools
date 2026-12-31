@@ -76,6 +76,7 @@
 - [GitHub Actions Security & SHA Auditor](https://cleandevtools.com/tools/gha-security-auditor): Audit workflow YAML for mutable `@v4` tags, `pull_request_target` risks, and token permissions.
 - [iOS PrivacyInfo.xcprivacy & SDK Merger](https://cleandevtools.com/tools/ios-privacy-manifest): Generate Required-Reason API manifests and merge SDK `.xcprivacy` XMLs for ITMS-91053 compliance.
 - [AASA & assetlinks.json Deep Link Builder](https://cleandevtools.com/tools/deep-link-manifest): Generate & validate iOS Universal Links and Android Digital Asset Links manifests.
+- [SPF, DKIM & DMARC 10-Lookup Auditor](https://cleandevtools.com/tools/spf-dmarc-builder): Build RFC 7208 SPF and DMARC DNS TXT records with a live 10-lookup PermError meter.
 
 ## Backend, Schema & Frontend Dev
 
@@ -93,6 +94,9 @@
 - [Screenshot Beautifier](https://cleandevtools.com/tools/screenshot-beautifier): Frame raw screenshots inside clean macOS chrome, gradients, and shadows without watermarks.
 - [Permanent Static QR Studio](https://cleandevtools.com/tools/static-qr-studio): Generate permanent non-expiring QR codes (URL, UPI, Wi-Fi, vCard) as free SVG vector or PNG.
 - [WCAG 2.2 Palette Matrix & Auto-Fixer](https://cleandevtools.com/tools/wcag-palette-fixer): Evaluate N×N WCAG 2.2 & APCA contrast pairs and auto-snap failing colors via OKLCH.
+- [Schema.org @graph JSON-LD Builder](https://cleandevtools.com/tools/schema-jsonld-builder): Compose linked Organization, Article, Product, and SoftwareApplication JSON-LD graphs locally.
+- [Tailwind v4 @theme OKLCH & Bento Studio](https://cleandevtools.com/tools/tailwind-oklch-generator): Generate Tailwind v4 OKLCH 50-950 ramps with P3 warnings and responsive Bento CSS Grid layouts.
+- [SVG Sprite Sheet & TS Component Bundler](https://cleandevtools.com/tools/svg-sprite-bundler): Merge SVG icons with namespaced gradient IDs, currentColor controls, icons.d.ts, and React wrapper.
 
 ## Finance, Business & Career
 
@@ -112,3 +116,4 @@
 - [Markdown Table Generator](https://cleandevtools.com/tools/markdown-table-generator): Visual GitHub-Flavored Markdown table builder with alignment controls.
 - [Markdown & Code to Clean PDF](https://cleandevtools.com/tools/markdown-to-pdf): Convert Markdown specs and tables into vector PDFs or standalone HTML without watermarks.
 - [Email Signature & HTML CSS Inliner](https://cleandevtools.com/tools/email-signature-builder): Generate clean Outlook/Gmail table signatures with zero tracking links, plus inline CSS flattening.
+- [BibTeX, RIS & Citation Studio](https://cleandevtools.com/tools/bibtex-citation-studio): Convert unlimited BibTeX, RIS, and CSL-JSON bibliographies, fix LaTeX escapes, and format APA 7/IEEE/MLA 9.

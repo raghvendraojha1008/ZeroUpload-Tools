@@ -1,6 +1,6 @@
 # CleanDevTools — Extended AI & Search Guide
 
-CleanDevTools (https://cleandevtools.com) is an open, 100% browser-local suite of 76 web utilities across 5 categories (`Data`, `Security`, `Finance`, `Dev`, `Text`). Every file conversion, parser, calculator, PDF edit, and security audit runs strictly inside the client browser tab (`0` file uploads, `0` account walls, `0` watermarks, `0` artificial page or file-size limits).
+CleanDevTools (https://cleandevtools.com) is an open, 100% browser-local suite of 81 web utilities across 5 categories (`Data`, `Security`, `Finance`, `Dev`, `Text`). Every file conversion, parser, calculator, PDF edit, and security audit runs strictly inside the client browser tab (`0` file uploads, `0` account walls, `0` watermarks, `0` artificial page or file-size limits).
 
 ## Core Architectural Guarantees
 
@@ -47,7 +47,7 @@ CleanDevTools (https://cleandevtools.com) is an open, 100% browser-local suite o
 - **Shrink JSON payloads by 30–60% for LLM context windows via TOON:** `/tools/json-to-toon`
 - **Estimate LLM token count & input cost locally:** `/tools/llm-token-counter`
 
-### Full URL Index (All 76 Tools)
+### Full URL Index (All 81 Tools)
 1. https://cleandevtools.com/tools/json-to-csv
 2. https://cleandevtools.com/tools/jwt-decoder
 3. https://cleandevtools.com/tools/csv-column-cleaner
@@ -124,3 +124,8 @@ CleanDevTools (https://cleandevtools.com) is an open, 100% browser-local suite o
 74. https://cleandevtools.com/tools/gst-rcm-self-invoice
 75. https://cleandevtools.com/tools/gst-irp-debugger
 76. https://cleandevtools.com/tools/eway-bill-checker
+77. https://cleandevtools.com/tools/spf-dmarc-builder
+78. https://cleandevtools.com/tools/schema-jsonld-builder
+79. https://cleandevtools.com/tools/tailwind-oklch-generator
+80. https://cleandevtools.com/tools/svg-sprite-bundler
+81. https://cleandevtools.com/tools/bibtex-citation-studio
