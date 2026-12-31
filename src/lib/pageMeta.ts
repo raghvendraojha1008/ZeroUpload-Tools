@@ -53,7 +53,7 @@ export const PAGE_META = {
   sqlToJsonCsv: {
     title: 'SQL to JSON & CSV Converter Online',
     description:
-      'Convert SQL INSERT statements and table dumps into JSON or clean CSV in your browser. Reads column names, handles NULLs and multi-row values, then copies or downloads instantly.',
+      'Convert SQL INSERT statements and table dumps into JSON or clean CSV in your browser. Reads columns, handles NULLs, and copies or downloads cleanly.',
     path: '/tools/sql-to-json-csv',
   },
   base64FileConverter: {
@@ -71,7 +71,7 @@ export const PAGE_META = {
   uuidGenerator: {
     title: 'Bulk UUID v4 & v7 Generator Online',
     description:
-      'Generate up to 1,000 UUID v4 or timestamp-based v7 identifiers instantly. Toggle uppercase, hyphens and JSON output, then copy or download. Runs fully in your browser.',
+      'Generate up to 1,000 UUID v4 or timestamp-sorted v7 identifiers instantly. Toggle uppercase, hyphens, and JSON output in your browser.',
     path: '/tools/uuid-generator',
   },
   urlParser: {
@@ -357,15 +357,15 @@ export const PAGE_META = {
     path: '/tools/csp-generator',
   },
   dpdpReady: {
-    title: 'India DPDP Act Compliance Kit & Banner Generator',
+    title: 'DPDP Ready Kit & Consent Banner Builder',
     description:
-      'Free, zero-signup India DPDP Act (2023) readiness toolkit: 10-point self-audit, multilingual consent banner script (English, Hindi, Marathi, Bengali, Tamil), privacy notice, and DSR form generator.',
+      'Free India DPDP Act readiness kit: 10-point audit, 10-language consent banner script, privacy notice, and DSR request form — 100% browser-local.',
     path: '/tools/dpdp-ready',
   },
   piiShield: {
-    title: 'PII Shield: Aadhaar, PAN & DPDP Redactor (Local)',
+    title: 'PII Shield: Aadhaar & PAN Local Redactor',
     description:
-      'Free zero-upload PII redactor for India & global compliance. Auto-detect and mask Aadhaar, PAN, GSTIN, IFSC, UPI, cards, phones, and emails locally with SHA-256 proof certificates.',
+      'Zero-upload PII redactor for Aadhaar, PAN, GSTIN, IFSC, UPI, cards, phones, and emails locally in your browser with SHA-256 verification proof.',
     path: '/tools/pii-shield',
   },
   dbAnonymizer: {
@@ -377,7 +377,7 @@ export const PAGE_META = {
   contractScanner: {
     title: 'Zero-Upload NDA & Contract Risk Scanner',
     description:
-      'Scan NDAs, freelance contracts, and vendor agreements 100% locally. Flag unlimited liability, non-competes, broad IP assignment, auto-renewals, and Net 90 traps with redline fixes.',
+      'Scan NDAs and freelance contracts locally in your browser to flag unlimited liability, non-competes, IP traps, auto-renewals, and Net 90 clauses.',
     path: '/tools/contract-scanner',
   },
   staticQrStudio: {
@@ -413,7 +413,7 @@ export const PAGE_META = {
   accessibilityAuditor: {
     title: 'EAA & WCAG HTML Accessibility Auditor',
     description:
-      'Audit HTML markup 100% locally for WCAG 2.2 AA and EU EAA EN 301 549 compliance and generate W3C-aligned HTML or Markdown accessibility statements with zero overlay bloat.',
+      'Audit HTML markup locally for WCAG 2.2 AA and EU EAA compliance and generate W3C-aligned HTML or Markdown accessibility statements with zero bloat.',
     path: '/tools/accessibility-auditor',
   },
   wcagPaletteFixer: {
@@ -431,7 +431,7 @@ export const PAGE_META = {
   deepLinkManifest: {
     title: 'AASA & assetlinks.json Deep Link Builder',
     description:
-      'Build and validate iOS apple-app-site-association and Android assetlinks.json files locally with SHA-256 fingerprint normalization and Cloudflare/Nginx header snippets.',
+      'Generate and validate iOS apple-app-site-association and Android assetlinks.json files locally with SHA-256 normalization and CDN header snippets.',
     path: '/tools/deep-link-manifest',
   },
   ghaSecurityAuditor: {
@@ -470,34 +470,52 @@ export const PAGE_META = {
       'Create Gmail and Outlook-safe table email signatures with zero promotional links, plus flatten <style> rules into inline HTML styles 100% locally.',
     path: '/tools/email-signature-builder',
   },
+  gstRcmSelfInvoice: {
+    title: 'GST RCM Self-Invoice JSON Builder (v1.2)',
+    description:
+      'Generate and validate Jan 2027 NIC e-Invoice Schema v1.2 JSON for RCMDOM & RCMIMP reverse-charge self-invoices locally with URP & tax-split checks.',
+    path: '/tools/gst-rcm-self-invoice',
+  },
+  gstIrpDebugger: {
+    title: 'GST IRP e-Invoice Rejection Debugger',
+    description:
+      'Look up NIC IRP error codes (2150, 2172, 2211, 2265, 3028, 3043) and inspect e-Invoice JSON payloads locally in your browser before API submission.',
+    path: '/tools/gst-irp-debugger',
+  },
+  ewayBillChecker: {
+    title: '14-Digit E-Way Bill & cEWB Validator',
+    description:
+      'Validate 14-digit E-Way Bill and 11-digit cEWB batches locally, detect Excel E+13 scientific notation damage, and export text-safe CSVs with SQL regex.',
+    path: '/tools/eway-bill-checker',
+  },
   categoryData: {
     title: 'Client-Side Data, PDF & CSV Tools',
     description:
-      'Free browser-local tools for JSON, Parquet, CSV cleaning, SQL dumps, PDF signing, and PDF bank statement extraction with zero file limits.',
+      'Free browser-local tools for JSON, Parquet, CSV cleaning, SQL dumps, Video-to-GIF, PDF signing, Bates stamping, and bank statement CSV extraction.',
     path: '/tools/data',
   },
   categorySecurity: {
     title: 'Zero-Upload Security & Auth Tools',
     description:
-      'Decode JWTs, SAML, WebAuthn Passkeys, SSL/CSR certificates, scrub HAR logs, and anonymize AI prompts locally in your browser.',
+      'Decode JWTs, SAML, WebAuthn, inspect SBOMs, run DPDP/PII compliance redaction, scan NDAs, audit GitHub Actions & EAA HTML locally in-browser.',
     path: '/tools/security',
   },
   categoryFinance: {
     title: 'Freelance, Invoice & Margin Tools',
     description:
-      'Compare Stripe, PayPal, and Wise fees, calculate OmniMargin profit, generate watermark-free PDF invoices, and extract bank statements.',
+      'Build watermark-free PDF invoices and SOWs, model GST/VAT/TDS and freelance hourly rates, compare gateway fees, and plan COD RTO break-even ROAS.',
     path: '/tools/finance',
   },
   categoryDev: {
     title: 'In-Browser Developer Utilities',
     description:
-      'Generate TypeScript/Zod schemas, test regex, parse URLs and cron schedules, minify SVGs, count LLM tokens, and configure MCP locally.',
+      'Generate TypeScript, OpenAPI/MCP, A2A cards, permanent static QR SVGs, iOS privacy manifests, WCAG palettes, TOON payloads, and token counts locally.',
     path: '/tools/dev',
   },
   categoryText: {
-    title: 'Markdown, Subtitle & Audio Tools',
+    title: 'Markdown, Resume & Audio Tools',
     description:
-      'Build padded Markdown tables, clean Whisper/SRT/VTT captions, and trim audio dead air locally with zero sign-ups or watermarks.',
+      'Build ATS-ready resumes and Outlook-safe email signatures, convert Markdown to clean PDF, clean Whisper captions, test regex, and trim audio locally.',
     path: '/tools/text',
   },
   privacyPolicy: {
@@ -508,7 +526,8 @@ export const PAGE_META = {
   },
   termsOfService: {
     title: 'Terms of Service',
-    description: 'Terms and conditions for using CleanDevTools free client-side developer utilities.',
+    description:
+      'Read the CleanDevTools Terms of Service covering free client-side developer, PDF, finance, and compliance utilities with zero accounts.',
     path: '/terms',
   },
   about: {

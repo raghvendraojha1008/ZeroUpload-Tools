@@ -16,7 +16,7 @@ interface ToolHeaderProps {
 function handleStartOver() {
   if (typeof window === 'undefined') return
   try {
-    const preserve = new Set(['cdt-theme', 'cdt-recent'])
+    const preserve = new Set(['zu-theme', 'cdt-theme', 'cdt-recent', 'cdt-recent-tools'])
     const toRemove: string[] = []
     for (let i = 0; i < window.localStorage.length; i++) {
       const key = window.localStorage.key(i)

@@ -39,12 +39,15 @@ async function buildSampleStatementPdf(): Promise<Uint8Array> {
   const font = await doc.embedFont(StandardFonts.Helvetica)
   const bold = await doc.embedFont(StandardFonts.HelveticaBold)
 
+  const today = new Date()
+  const fmt = (offsetDays: number) =>
+    new Date(today.getTime() - offsetDays * 86_400_000).toISOString().slice(0, 10)
   const rows = [
     ['Date', 'Description', 'Category', 'Amount', 'Balance'],
-    ['2026-12-01', 'STRIPE PAYOUT #8492', 'Income', '+2450.00', '8450.00'],
-    ['2026-12-03', 'CLOUDFLARE WORKERS', 'Hosting', '-25.00', '8425.00'],
-    ['2026-12-05', 'FIGMA PRO PLAN', 'Software', '-15.00', '8410.00'],
-    ['2026-12-08', 'CLIENT RETAINER WIRE', 'Income', '+1800.00', '10210.00'],
+    [fmt(7), 'STRIPE PAYOUT #8492', 'Income', '+2450.00', '8450.00'],
+    [fmt(5), 'CLOUDFLARE WORKERS', 'Hosting', '-25.00', '8425.00'],
+    [fmt(3), 'FIGMA PRO PLAN', 'Software', '-15.00', '8410.00'],
+    [fmt(1), 'CLIENT RETAINER WIRE', 'Income', '+1800.00', '10210.00'],
   ]
   const xs = [48, 130, 320, 420, 505]
   rows.forEach((cols, rIdx) => {

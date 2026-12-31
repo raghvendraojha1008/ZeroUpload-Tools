@@ -27,35 +27,35 @@ const CATEGORY_COPY: Record<
     title: 'Client-Side Data,',
     highlight: 'PDF & CSV Tools',
     description:
-      'Convert JSON, Parquet, SQL dumps, PDF bank statements, and multi-page documents locally in your browser with zero file-size caps or server uploads.',
+      'Convert JSON, Parquet, SQL dumps, Video-to-GIF, PDF bank statements, and unlimited-page PDFs locally with Bates stamping, signing, and zero uploads.',
   },
   Security: {
     meta: PAGE_META.categorySecurity,
     title: 'Zero-Upload Security,',
-    highlight: 'Auth & Privacy Tools',
+    highlight: 'Compliance & Privacy Tools',
     description:
-      'Decode JWTs, SAML, WebAuthn Passkeys, SSL/CSR certificates, scrub HAR logs, and anonymize AI prompts strictly inside your browser tab.',
+      'Run India DPDP Act kits, PII Shield redaction, NDA contract risk checks, WCAG/EAA HTML audits, SBOM checks, GitHub Actions auditing, and JWT/SAML debugging locally.',
   },
   Finance: {
     meta: PAGE_META.categoryFinance,
     title: 'Freelance, Invoice &',
-    highlight: 'Margin Calculators',
+    highlight: 'GST / Margin Calculators',
     description:
-      'Compare Stripe, PayPal, and Wise fees, calculate OmniMargin e-commerce profit, generate watermark-free PDF invoices, and extract bank statements.',
+      'Build watermark-free PDF invoices and SOWs, compute GST/VAT/TDS and true freelance hourly rates, compare gateway fees, and model COD RTO & OmniMargin profit.',
   },
   Dev: {
     meta: PAGE_META.categoryDev,
     title: 'In-Browser Developer',
-    highlight: 'Converters & Builders',
+    highlight: 'AI, MCP & Schema Builders',
     description:
-      'Generate TypeScript/Zod schemas, test regex, parse URLs and cron schedules, minify SVGs, count LLM tokens, and build MCP configs offline-ready.',
+      'Generate TypeScript/Zod, OpenAPI/MCP, A2A cards, permanent static QR SVGs, iOS PrivacyInfo manifests, WCAG palettes, TOON payloads, and token counts offline.',
   },
   Text: {
     meta: PAGE_META.categoryText,
-    title: 'Markdown, Subtitle &',
-    highlight: 'Text Utilities',
+    title: 'Markdown, Resume &',
+    highlight: 'Creator Utilities',
     description:
-      'Build padded Markdown tables, clean Whisper/SRT/VTT captions, and trim audio dead air locally with zero sign-ups or watermarks.',
+      'Build ATS-ready resumes and Outlook-safe email signatures, convert Markdown to PDF, clean Whisper/SRT captions, test regex, and trim audio dead air locally.',
   },
 }
 

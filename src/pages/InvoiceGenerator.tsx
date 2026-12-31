@@ -20,6 +20,14 @@ import { usePageMeta } from '../lib/usePageMeta'
 
 const STORAGE_KEY = 'cdt-invoice-draft-v1'
 
+function isoOffsetDays(days: number): string {
+  return new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10)
+}
+
+function defaultInvoiceNo(): string {
+  return `INV-${new Date().getUTCFullYear()}-001`
+}
+
 const FAQ_SCHEMA = buildFaqSchema(FAQ_ITEMS)
 const APP_SCHEMA = buildAppSchema({
   name: 'Zero-Watermark Freelance Invoice Generator',
@@ -36,9 +44,9 @@ const APP_SCHEMA = buildAppSchema({
 export function InvoiceGenerator() {
   usePageMeta(PAGE_META.invoiceGenerator)
 
-  const [invoiceNo, setInvoiceNo] = useState('INV-2026-001')
-  const [issueDate, setIssueDate] = useState('2026-12-14')
-  const [dueDate, setDueDate] = useState('2026-12-28')
+  const [invoiceNo, setInvoiceNo] = useState(defaultInvoiceNo)
+  const [issueDate, setIssueDate] = useState(() => isoOffsetDays(0))
+  const [dueDate, setDueDate] = useState(() => isoOffsetDays(14))
   const [fromName, setFromName] = useState('Alex Mercer Studio\nalex@example.com')
   const [toName, setToName] = useState('Acme Corp\nbilling@acme.com')
   const [currency, setCurrency] = useState<CurrencyCode>('USD')

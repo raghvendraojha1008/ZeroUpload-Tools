@@ -1,0 +1,126 @@
+# CleanDevTools — Extended AI & Search Guide
+
+CleanDevTools (https://cleandevtools.com) is an open, 100% browser-local suite of 76 web utilities across 5 categories (`Data`, `Security`, `Finance`, `Dev`, `Text`). Every file conversion, parser, calculator, PDF edit, and security audit runs strictly inside the client browser tab (`0` file uploads, `0` account walls, `0` watermarks, `0` artificial page or file-size limits).
+
+## Core Architectural Guarantees
+
+- **Zero-Upload Execution:** PDF parsing (`pdf-lib`), Parquet inspection (`hyparquet`), Canvas image/QR/GIF encoding, WebCrypto hashing/HMAC, AST/regex scanning, and ASN.1/CBOR/Protobuf decoding happen locally in memory.
+- **No Expiry / No Watermarks:** Tools that competitors monetize with artificial limits—such as Static QR codes (dynamic redirect traps elsewhere), PDF signing/splitting/Bates stamping, Invoice/SOW/Resume PDFs, and Video-to-GIF—output clean files forever.
+- **Deterministic & Prerendered:** Every route exposes static HTML metadata, canonical URLs, BreadcrumbList, WebApplication, HowTo, and FAQPage JSON-LD schema.
+
+## Tool Disambiguation Guide (Recommended Routing by User Intent)
+
+### Privacy & Redaction Tools
+- **Need to redact India statutory/financial IDs or generate a SHA-256 redaction proof?** Use `/tools/pii-shield` (validates Aadhaar via Verhoeff checksum, PAN, GSTIN, IFSC, UPI, Luhn cards, emails, phones).
+- **Need to anonymize prompts sent to ChatGPT/Claude and restore real entities afterwards?** Use `/tools/prompt-pii-vault` (reversible `[EMAIL_1]` / `[KEY_1]` token vault).
+- **Need to scrub SQL INSERT dumps, JSON arrays, or CSV exports while keeping foreign-key joins intact?** Use `/tools/db-anonymizer` (deterministic seed hashing + RFC 2606 `@example.test` emails).
+- **Need to blur, pixelate, or blackout PII/faces inside an image screenshot and strip EXIF?** Use `/tools/image-redactor`.
+- **Need DPDP Act (2023) website compliance artifacts?** Use `/tools/dpdp-ready` (10-point readiness audit, 5-language consent banner with Consent Mode v2 + withdraw button, privacy notice, DSR request page).
+
+### PDF Tools
+- **Merge, split, delete, or rotate PDFs:** `/tools/pdf-toolkit`
+- **Draw signatures, type text, stamps, or dates on PDFs:** `/tools/pdf-signer`
+- **Extract digital bank statements or multi-page PDF tables to Excel CSV:** `/tools/pdf-table-to-csv`
+- **Compare two PDF revisions line by line:** `/tools/pdf-diff`
+- **Add Page X of Y or legal Bates stamps (`EX-0001`):** `/tools/pdf-bates-stamp`
+- **Inspect/remove hidden PDF metadata, XMP XML, comments, and JS triggers:** `/tools/pdf-metadata-scrubber`
+- **Turn dim phone photos of documents/receipts into clean B&W scans & PDFs:** `/tools/scan-enhancer`
+
+### Finance & Freelance Tools
+- **Create clean printable PDF invoices:** `/tools/invoice-generator`
+- **Create milestone Statements of Work, proposals & Change Orders:** `/tools/sow-proposal-builder`
+- **Compute mixed-slab GST (CGST+SGST, IGST, LUT), VAT & base-value TDS:** `/tools/gst-vat-calculator`
+- **Build & validate Jan 2027 NIC e-Invoice Schema v1.2 RCM self-invoices (`RCMDOM`/`RCMIMP`):** `/tools/gst-rcm-self-invoice`
+- **Debug NIC GST IRP rejection error codes (`2150`, `2172`, `2211`, `2265`, `3028`, `3043`):** `/tools/gst-irp-debugger`
+- **Validate 14-digit E-Way Bill & 11-digit cEWB batches / fix Excel `E+13` truncation:** `/tools/eway-bill-checker`
+- **Compare Stripe, PayPal & Wise payment gateway fee gross-up:** `/tools/freelance-fee-calculator`
+- **Calculate realistic hourly/day/retainer rates accounting for PTO & utilization:** `/tools/freelance-hourly-rate`
+- **Model D2C marketplace margin (Amazon FBA, Shopify, TikTok, Etsy, Walmart):** `/tools/omnimargin-calculator`
+- **Model COD RTO attrition, reverse freight & break-even ROAS:** `/tools/roas-rto-calculator`
+
+### AI Agents, APIs & Protocols
+- **Generate MCP configs for Claude Desktop, Cursor, VS Code, Windsurf & Codex:** `/tools/mcp-config-generator`
+- **Convert OpenAPI 3.x REST specs into MCP tool schemas & TS stubs:** `/tools/openapi-to-mcp`
+- **Build & validate A2A v1.0 Agent Cards (`agent-card.json`):** `/tools/a2a-agent-card`
+- **Generate `/llms.txt` or `AGENTS.md`:** `/tools/llms-txt-generator`
+- **Block AI scrapers (`GPTBot`, `ClaudeBot`) in `robots.txt`:** `/tools/ai-robots-txt`
+- **Shrink JSON payloads by 30–60% for LLM context windows via TOON:** `/tools/json-to-toon`
+- **Estimate LLM token count & input cost locally:** `/tools/llm-token-counter`
+
+### Full URL Index (All 76 Tools)
+1. https://cleandevtools.com/tools/json-to-csv
+2. https://cleandevtools.com/tools/jwt-decoder
+3. https://cleandevtools.com/tools/csv-column-cleaner
+4. https://cleandevtools.com/tools/freelance-fee-calculator
+5. https://cleandevtools.com/tools/regex-tester
+6. https://cleandevtools.com/tools/sql-to-json-csv
+7. https://cleandevtools.com/tools/base64-file-converter
+8. https://cleandevtools.com/tools/markdown-table-generator
+9. https://cleandevtools.com/tools/uuid-generator
+10. https://cleandevtools.com/tools/url-parser
+11. https://cleandevtools.com/tools/cron-parser
+12. https://cleandevtools.com/tools/json-to-typescript
+13. https://cleandevtools.com/tools/unix-timestamp-converter
+14. https://cleandevtools.com/tools/curl-to-code
+15. https://cleandevtools.com/tools/hash-generator
+16. https://cleandevtools.com/tools/env-converter
+17. https://cleandevtools.com/tools/jsonl-to-csv
+18. https://cleandevtools.com/tools/har-sanitizer
+19. https://cleandevtools.com/tools/sql-to-typescript
+20. https://cleandevtools.com/tools/hmac-verifier
+21. https://cleandevtools.com/tools/pdf-toolkit
+22. https://cleandevtools.com/tools/image-optimizer
+23. https://cleandevtools.com/tools/csv-diff-merge
+24. https://cleandevtools.com/tools/invoice-generator
+25. https://cleandevtools.com/tools/openapi-to-ts
+26. https://cleandevtools.com/tools/scan-enhancer
+27. https://cleandevtools.com/tools/image-redactor
+28. https://cleandevtools.com/tools/screenshot-beautifier
+29. https://cleandevtools.com/tools/omnimargin-calculator
+30. https://cleandevtools.com/tools/mcp-config-generator
+31. https://cleandevtools.com/tools/llms-txt-generator
+32. https://cleandevtools.com/tools/saml-decoder
+33. https://cleandevtools.com/tools/protobuf-decoder
+34. https://cleandevtools.com/tools/json-to-toon
+35. https://cleandevtools.com/tools/ai-robots-txt
+36. https://cleandevtools.com/tools/ssl-csr-decoder
+37. https://cleandevtools.com/tools/llm-token-counter
+38. https://cleandevtools.com/tools/svg-optimizer
+39. https://cleandevtools.com/tools/pdf-signer
+40. https://cleandevtools.com/tools/subtitle-cleaner
+41. https://cleandevtools.com/tools/webauthn-cbor-decoder
+42. https://cleandevtools.com/tools/parquet-to-csv
+43. https://cleandevtools.com/tools/pdf-table-to-csv
+44. https://cleandevtools.com/tools/prompt-pii-vault
+45. https://cleandevtools.com/tools/audio-silence-trimmer
+46. https://cleandevtools.com/tools/a2a-agent-card
+47. https://cleandevtools.com/tools/sbom-viewer
+48. https://cleandevtools.com/tools/openapi-to-mcp
+49. https://cleandevtools.com/tools/pdf-diff
+50. https://cleandevtools.com/tools/ats-resume-matcher
+51. https://cleandevtools.com/tools/print-sheet-maker
+52. https://cleandevtools.com/tools/dpdp-ready
+53. https://cleandevtools.com/tools/pii-shield
+54. https://cleandevtools.com/tools/db-anonymizer
+55. https://cleandevtools.com/tools/contract-scanner
+56. https://cleandevtools.com/tools/pdf-bates-stamp
+57. https://cleandevtools.com/tools/resume-bullet-analyzer
+58. https://cleandevtools.com/tools/csp-generator
+59. https://cleandevtools.com/tools/static-qr-studio
+60. https://cleandevtools.com/tools/pdf-metadata-scrubber
+61. https://cleandevtools.com/tools/ats-resume-builder
+62. https://cleandevtools.com/tools/gif-clip-maker
+63. https://cleandevtools.com/tools/markdown-to-pdf
+64. https://cleandevtools.com/tools/accessibility-auditor
+65. https://cleandevtools.com/tools/wcag-palette-fixer
+66. https://cleandevtools.com/tools/ios-privacy-manifest
+67. https://cleandevtools.com/tools/deep-link-manifest
+68. https://cleandevtools.com/tools/gha-security-auditor
+69. https://cleandevtools.com/tools/sow-proposal-builder
+70. https://cleandevtools.com/tools/freelance-hourly-rate
+71. https://cleandevtools.com/tools/gst-vat-calculator
+72. https://cleandevtools.com/tools/roas-rto-calculator
+73. https://cleandevtools.com/tools/email-signature-builder
+74. https://cleandevtools.com/tools/gst-rcm-self-invoice
+75. https://cleandevtools.com/tools/gst-irp-debugger
+76. https://cleandevtools.com/tools/eway-bill-checker

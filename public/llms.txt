@@ -1,0 +1,114 @@
+# CleanDevTools
+
+> Free, fast, 100% client-side developer, compliance, finance, PDF, and creator utilities running directly in the user's browser with zero server uploads, zero accounts, and zero paywalls.
+
+- Website: https://cleandevtools.com/
+- Sitemap: https://cleandevtools.com/sitemap.xml
+- Extended guide: https://cleandevtools.com/llms-full.txt
+- Privacy Policy: https://cleandevtools.com/privacy
+- About: https://cleandevtools.com/about
+
+## Category Hubs
+
+- [Data, PDF & CSV Tools](https://cleandevtools.com/tools/data): Client-side JSON, Parquet, SQL, CSV, OCR/scan, GIF, and unlimited-page PDF utilities.
+- [Security, Auth & Privacy Tools](https://cleandevtools.com/tools/security): Zero-upload JWT, SAML, WebAuthn, SSL/CSR, PII redaction, DPDP compliance, contract risk, and CI/CD auditors.
+- [Freelance, Invoice & Margin Calculators](https://cleandevtools.com/tools/finance): Watermark-free invoices, SOW PDFs, Stripe/PayPal/Wise fee calculators, OmniMargin e-commerce profit, GST/VAT/TDS, and COD RTO math.
+- [Developer & AI Agents Tools](https://cleandevtools.com/tools/dev): OpenAPI/MCP/A2A builders, TypeScript/Zod/Prisma generators, JSON-to-TOON, LLM token counters, SVG optimizers, static QR codes, and WCAG palettes.
+- [Markdown, Subtitle, Resume & Audio Tools](https://cleandevtools.com/tools/text): ATS resume builder & matcher, subtitle cleaner, Markdown-to-PDF, regex tester, audio silence trimmer, and email signature builder.
+
+## Compliance, Privacy & Legal Utilities
+
+- [India DPDP Act Compliance Kit](https://cleandevtools.com/tools/dpdp-ready): 10-point readiness audit, multilingual consent banner script (10 Indian languages + Consent Mode v2), privacy notice, and DSR form exporter.
+- [PII Shield Compliance Redactor](https://cleandevtools.com/tools/pii-shield): Auto-detect & mask Verhoeff-validated Aadhaar, PAN, GSTIN, IFSC, UPI, cards, phones, and emails locally with SHA-256 verification.
+- [Reversible Prompt PII Vault](https://cleandevtools.com/tools/prompt-pii-vault): Scrub API keys, JWTs, IPs, and PII before AI prompts and restore real values locally after the LLM responds.
+- [Local DB Dump Anonymizer](https://cleandevtools.com/tools/db-anonymizer): Anonymize SQL INSERT dumps, JSON arrays, and CSVs while preserving foreign keys via deterministic seed hashing.
+- [Screenshot & PII Redactor](https://cleandevtools.com/tools/image-redactor): Drag-draw pixelate, blur, or blackout masks on screenshots locally with EXIF stripped.
+- [NDA & Contract Risk Scanner](https://cleandevtools.com/tools/contract-scanner): Detect unlimited liability, non-competes, broad IP transfer, auto-renewals, and Net 90 payment traps with redline rewrites.
+- [EU EAA & WCAG Accessibility Auditor](https://cleandevtools.com/tools/accessibility-auditor): Audit raw HTML against WCAG 2.2 AA / EN 301 549 rules and generate downloadable accessibility statements.
+- [SBOM Viewer & CRA Checker](https://cleandevtools.com/tools/sbom-viewer): Inspect CycloneDX and SPDX SBOM files, flag copyleft licenses, and score NTIA / EU Cyber Resilience Act readiness.
+
+## PDF, Document & Media Tools
+
+- [PDF Merge, Split & Cleaner](https://cleandevtools.com/tools/pdf-toolkit): Merge, split, rotate, and strip PDF metadata locally with zero daily page caps.
+- [PDF Signer & Form Filler](https://cleandevtools.com/tools/pdf-signer): Draw signatures, stamp text, dates, and checkmarks onto unlimited PDF pages locally without watermarks.
+- [PDF Bank Statement to CSV](https://cleandevtools.com/tools/pdf-table-to-csv): Coordinate-based multi-page digital PDF table extractor outputting Excel UTF-8 BOM CSV or JSON.
+- [PDF Diff & Redline Checker](https://cleandevtools.com/tools/pdf-diff): Compare two PDF revisions locally line by line with header/page-number ignoring.
+- [PDF Page & Bates Stamper](https://cleandevtools.com/tools/pdf-bates-stamp): Add sequential Page X of Y or legal Bates numbering (e.g. EX-0001) across unlimited pages.
+- [PDF Metadata & Hidden Layer Scrubber](https://cleandevtools.com/tools/pdf-metadata-scrubber): Strip Author, Creator, XMP XML, comments, attachments, and PDF JS triggers with SHA-256 verification.
+- [Document Scan Enhancer](https://cleandevtools.com/tools/scan-enhancer): Adaptive threshold B&W scan cleanup, shadow removal, target-KB compression, and multi-page PDF export.
+- [Passport & Print-Sheet Maker](https://cleandevtools.com/tools/print-sheet-maker): Tile ID photos onto 4x6, A4, or Letter sheets at 300 DPI with cut guides.
+- [Image Optimizer & EXIF Stripper](https://cleandevtools.com/tools/image-optimizer): Batch-convert PNG/JPEG to WebP, resize dimensions, and strip EXIF/GPS metadata.
+- [Browser Video-to-GIF & Clip Trimmer](https://cleandevtools.com/tools/gif-clip-maker): Trim MP4/WebM video clips locally and export watermark-free animated GIF89a files.
+- [Audio Silence Trimmer](https://cleandevtools.com/tools/audio-silence-trimmer): Trim dead-air silence and normalize loudness locally into clean WAV audio without minute limits.
+- [Subtitle Cleaner & SRT/VTT Converter](https://cleandevtools.com/tools/subtitle-cleaner): Clean SRT, VTT, SBV, and plain transcripts, strip SDH/filler tags, and shift timestamps.
+
+## Data Engineering & Formats
+
+- [JSON to CSV Converter](https://cleandevtools.com/tools/json-to-csv): Flatten nested JSON objects into Excel-ready CSV with delimiter and column control.
+- [JSONL / NDJSON to CSV](https://cleandevtools.com/tools/jsonl-to-csv): Parse streaming logs and OpenAI batch exports into flattened CSV or JSON arrays.
+- [CSV Column Cleaner](https://cleandevtools.com/tools/csv-column-cleaner): Pick, reorder, deduplicate, and trim CSV columns locally.
+- [CSV Smart Diff & VLOOKUP](https://cleandevtools.com/tools/csv-diff-merge): Order-independent row diffing and browser-local Left/Inner VLOOKUP joins.
+- [Parquet Viewer & CSV/JSON](https://cleandevtools.com/tools/parquet-to-csv): Inspect Apache Parquet schemas, filter rows, and convert to CSV/JSON locally with zero size caps.
+- [SQL to JSON / CSV](https://cleandevtools.com/tools/sql-to-json-csv): Convert SQL INSERT statements into structured JSON or CSV in the browser.
+- [Base64 File Converter](https://cleandevtools.com/tools/base64-file-converter): Encode images, SVGs, PDFs, or text into Base64 / Data URIs or decode back to files.
+
+## AI Agent & Developer Protocols
+
+- [MCP Config Generator](https://cleandevtools.com/tools/mcp-config-generator): Build valid MCP configs for Claude Desktop, Cursor, VS Code, Windsurf, Claude Code, and Codex TOML.
+- [OpenAPI to MCP Generator](https://cleandevtools.com/tools/openapi-to-mcp): Convert OpenAPI 3.x specs into MCP `tools/list` JSON schemas and TypeScript `server.tool()` stubs.
+- [A2A Agent Card Builder](https://cleandevtools.com/tools/a2a-agent-card): Build and validate A2A v1.0 `/.well-known/agent-card.json` discovery manifests.
+- [llms.txt & AGENTS.md Builder](https://cleandevtools.com/tools/llms-txt-generator): Generate `/llms.txt` from sitemaps or `AGENTS.md` project instructions for AI coding agents.
+- [AI Crawler robots.txt](https://cleandevtools.com/tools/ai-robots-txt): Configure `robots.txt` rules to block AI scrapers (`GPTBot`, `ClaudeBot`) while preserving AI search citation bots.
+- [JSON ↔ TOON Converter](https://cleandevtools.com/tools/json-to-toon): Convert JSON to Token-Oriented Object Notation (TOON) to cut LLM prompt tokens by 30–60%.
+- [LLM Token & Cost Counter](https://cleandevtools.com/tools/llm-token-counter): Estimate prompt tokens and API input cost across GPT-4o, Claude, Gemini, and DeepSeek locally.
+
+## Security, Auth & DevOps
+
+- [JWT Decoder](https://cleandevtools.com/tools/jwt-decoder): Decode JWT headers, payloads, and live expiry timers with zero network calls.
+- [SAML Response Decoder](https://cleandevtools.com/tools/saml-decoder): Decode Base64/DEFLATE SAMLRequest/SAMLResponse XML and extract assertions and NameID.
+- [WebAuthn & CBOR Debugger](https://cleandevtools.com/tools/webauthn-cbor-decoder): Decode CBOR attestation objects, `authenticatorData` flags, AAGUID, and COSE JWK keys.
+- [SSL & CSR Decoder](https://cleandevtools.com/tools/ssl-csr-decoder): Parse X.509 SSL certificates and PKCS#10 CSRs cleanly in-browser.
+- [Hash & Checksum Generator](https://cleandevtools.com/tools/hash-generator): Compute SHA-256, SHA-512, SHA-1, and MD5 checksums using native WebCrypto.
+- [HMAC & Webhook Verifier](https://cleandevtools.com/tools/hmac-verifier): Generate and verify HMAC digests and Stripe, GitHub, or Shopify webhook signatures.
+- [HAR File Sanitizer](https://cleandevtools.com/tools/har-sanitizer): Remove Auth headers, cookies, API keys, and query secrets from `.har` network logs before sharing.
+- [.env Converter & Masker](https://cleandevtools.com/tools/env-converter): Convert `.env` files into masked `.env.example` files, Docker YAML, JSON, TypeScript, or Zod schemas.
+- [CSP Builder & Header Auditor](https://cleandevtools.com/tools/csp-generator): Generate strict Content-Security-Policy headers or audit existing directives for XSS risks.
+- [GitHub Actions Security & SHA Auditor](https://cleandevtools.com/tools/gha-security-auditor): Audit workflow YAML for mutable `@v4` tags, `pull_request_target` risks, and token permissions.
+- [iOS PrivacyInfo.xcprivacy & SDK Merger](https://cleandevtools.com/tools/ios-privacy-manifest): Generate Required-Reason API manifests and merge SDK `.xcprivacy` XMLs for ITMS-91053 compliance.
+- [AASA & assetlinks.json Deep Link Builder](https://cleandevtools.com/tools/deep-link-manifest): Generate & validate iOS Universal Links and Android Digital Asset Links manifests.
+
+## Backend, Schema & Frontend Dev
+
+- [SQL to TypeScript / Zod / Prisma](https://cleandevtools.com/tools/sql-to-typescript): Convert SQL DDL (`CREATE TABLE`) into TypeScript interfaces, Zod schemas, or Prisma models.
+- [JSON to TypeScript & Zod](https://cleandevtools.com/tools/json-to-typescript): Generate TypeScript types and Zod validators from sample JSON payloads.
+- [OpenAPI to TypeScript SDK](https://cleandevtools.com/tools/openapi-to-ts): Transform OpenAPI 3.x specs into typed `fetch()` clients and interfaces.
+- [cURL to Code Converter](https://cleandevtools.com/tools/curl-to-code): Turn cURL commands into Fetch, Axios, Python Requests, HTTPX, or Go code.
+- [Protobuf Wire Decoder](https://cleandevtools.com/tools/protobuf-decoder): Decode Hex/Base64 Protobuf binary wire payloads without `.proto` definitions.
+- [Cron Expression Parser](https://cleandevtools.com/tools/cron-parser): Translate 5-field cron expressions into plain English and preview upcoming execution times.
+- [Unix Timestamp Converter](https://cleandevtools.com/tools/unix-timestamp-converter): Convert epoch seconds, milliseconds, and hex timestamps to UTC, ISO 8601, and local time.
+- [URL Parser](https://cleandevtools.com/tools/url-parser): Inspect, edit, and rebuild URLs and query parameters inline.
+- [UUID / GUID Generator](https://cleandevtools.com/tools/uuid-generator): Bulk-generate RFC-compliant UUID v4 and sortable timestamp v7 IDs.
+- [Regex Tester](https://cleandevtools.com/tools/regex-tester): Live regex matcher with group captures, indices, and cheat sheet.
+- [SVG Optimizer & Favicon](https://cleandevtools.com/tools/svg-optimizer): Minify SVG XML via DOMParser and export PNG + multi-size `favicon.ico`.
+- [Screenshot Beautifier](https://cleandevtools.com/tools/screenshot-beautifier): Frame raw screenshots inside clean macOS chrome, gradients, and shadows without watermarks.
+- [Permanent Static QR Studio](https://cleandevtools.com/tools/static-qr-studio): Generate permanent non-expiring QR codes (URL, UPI, Wi-Fi, vCard) as free SVG vector or PNG.
+- [WCAG 2.2 Palette Matrix & Auto-Fixer](https://cleandevtools.com/tools/wcag-palette-fixer): Evaluate N×N WCAG 2.2 & APCA contrast pairs and auto-snap failing colors via OKLCH.
+
+## Finance, Business & Career
+
+- [Zero-Watermark Invoice Generator](https://cleandevtools.com/tools/invoice-generator): Print-ready PDF invoices with multi-currency support and optional fee pass-through.
+- [Freelance Fee Calculator](https://cleandevtools.com/tools/freelance-fee-calculator): Compare Stripe, PayPal, and Wise fee impact and gross-up exact invoice totals.
+- [True Freelance Hourly & Retainer Calc](https://cleandevtools.com/tools/freelance-hourly-rate): Model real hourly, day, and retainer rates after utilization, unpaid PTO, taxes, and overhead.
+- [Freelance SOW & Change-Order Builder](https://cleandevtools.com/tools/sow-proposal-builder): Build milestone SOWs, proposals, and change orders with watermark-free PDF export.
+- [GST, VAT & TDS Net-Receivable Calc](https://cleandevtools.com/tools/gst-vat-calculator): Calculate mixed-slab GST/VAT invoices and statutory TDS withholding to see net bank payout.
+- [GST RCM Self-Invoice JSON (v1.2)](https://cleandevtools.com/tools/gst-rcm-self-invoice): Generate and validate Jan 2027 NIC e-Invoice Schema v1.2 JSON for RCMDOM & RCMIMP reverse-charge self-invoices.
+- [GST IRP e-Invoice Rejection Debugger](https://cleandevtools.com/tools/gst-irp-debugger): Look up NIC IRP rejection codes (2150, 2172, 2211, 2265, 3028, 3043) and audit invoice JSON locally.
+- [14-Digit E-Way Bill & cEWB Validator](https://cleandevtools.com/tools/eway-bill-checker): Validate 14-digit EWB and 11-digit cEWB batches locally, detect Excel E+13 corruption, and export text-safe CSVs.
+- [OmniMargin Profit & ROAS](https://cleandevtools.com/tools/omnimargin-calculator): Compare marketplace fees, net margin, break-even ROAS, and target price across Amazon, Shopify, TikTok, Etsy & Walmart.
+- [Break-Even ROAS & COD RTO Planner](https://cleandevtools.com/tools/roas-rto-calculator): Model real D2C break-even ROAS and CPA accounting for COD RTO decay and GST ITC.
+- [ATS Clean Resume PDF Builder](https://cleandevtools.com/tools/ats-resume-builder): Export selectable-text single-column ATS resume PDFs locally with zero watermarks.
+- [ATS Resume Keyword Matcher](https://cleandevtools.com/tools/ats-resume-matcher): Check resume keyword overlap and gaps against job descriptions privately.
+- [Resume Bullet Verb Scorer](https://cleandevtools.com/tools/resume-bullet-analyzer): Score resume bullets for action verbs, quantified metrics, and weak phrasing.
+- [Markdown Table Generator](https://cleandevtools.com/tools/markdown-table-generator): Visual GitHub-Flavored Markdown table builder with alignment controls.
+- [Markdown & Code to Clean PDF](https://cleandevtools.com/tools/markdown-to-pdf): Convert Markdown specs and tables into vector PDFs or standalone HTML without watermarks.
+- [Email Signature & HTML CSS Inliner](https://cleandevtools.com/tools/email-signature-builder): Generate clean Outlook/Gmail table signatures with zero tracking links, plus inline CSS flattening.

@@ -579,11 +579,16 @@ function escapeXml(str: string): string {
     .replace(/"/g, '&quot;')
 }
 
+function safeHexColor(input: string | undefined, fallback: string): string {
+  const val = (input ?? '').trim()
+  return /^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(val) ? val : fallback
+}
+
 /** Renders clean standalone SVG markup with zero external links or tracking. */
 export function renderQrSvg(matrix: QrMatrix, opts: QrSvgOptions = {}): string {
   const quiet = Math.max(1, Math.min(8, Math.round(opts.quietZone ?? 4)))
-  const fg = opts.fgColor ?? '#0f172a'
-  const bg = opts.bgColor ?? '#ffffff'
+  const fg = safeHexColor(opts.fgColor, '#0f172a')
+  const bg = safeHexColor(opts.bgColor, '#ffffff')
   const style = opts.moduleStyle ?? 'square'
   const total = matrix.size + quiet * 2
   const sizePx = opts.sizePx ?? 512

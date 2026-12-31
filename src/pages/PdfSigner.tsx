@@ -439,7 +439,7 @@ export function PdfSigner() {
                 <div
                   onClick={handlePlaceStamp}
                   style={{ aspectRatio: `${pageInfo.width} / ${pageInfo.height}` }}
-                  className="relative mx-auto w-full max-w-lg cursor-crosshair overflow-hidden rounded-lg border border-slate-300 bg-white shadow-sm"
+                  className="relative mx-auto w-full max-w-lg cursor-crosshair overflow-hidden rounded-lg border border-slate-300 bg-white text-slate-900 shadow-sm dark:border-slate-700"
                 >
                   <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-center text-xs text-slate-400">
                     Click anywhere on this page sheet to place your {activeTool}

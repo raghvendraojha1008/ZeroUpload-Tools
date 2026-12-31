@@ -8,6 +8,7 @@ import { ToastProvider } from './Toast'
 import { CommandPalette } from './CommandPalette'
 import { useTheme } from '../lib/useTheme'
 import { useTrackRecentTool } from '../lib/useRecentTools'
+import { trackPageView } from '../lib/analytics'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -15,6 +16,7 @@ function ScrollToTop() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' })
+    trackPageView(pathname)
   }, [pathname])
 
   return null

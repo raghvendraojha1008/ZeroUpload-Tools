@@ -1,5 +1,10 @@
 import { useEffect, useRef } from 'react'
-import { ADSENSE_CLIENT_ID, ADSENSE_SLOT_BANNER, ADSENSE_SLOT_RAIL } from '../lib/site'
+import {
+  ADSENSE_CLIENT_ID,
+  ADSENSE_SLOT_BANNER,
+  ADSENSE_SLOT_RAIL,
+  MONETIZATION_FLAGS,
+} from '../lib/site'
 import { cn } from '../lib/cn'
 
 interface AdSlotProps {
@@ -13,24 +18,23 @@ const SIZES = {
 } as const
 
 /**
- * Renders nothing at all until an AdSense client ID is configured, so the
- * shipped pages stay completely clean. Once an ID exists it reserves the same
- * space as before and mounts the standard AdSense container.
+ * Renders nothing at all until `MONETIZATION_FLAGS.adsEnabled` is true and an
+ * AdSense client ID is configured, keeping all pages ad-free by default.
  */
 export function AdSlot({ variant, className }: AdSlotProps) {
   const containerRef = useRef<HTMLModElement>(null)
   const size = SIZES[variant]
+  const active = MONETIZATION_FLAGS.adsEnabled && Boolean(ADSENSE_CLIENT_ID)
 
   useEffect(() => {
-    // Ads are off, or the Ins element is not mounted.
-    if (!ADSENSE_CLIENT_ID || !containerRef.current) return
+    if (!active || !containerRef.current) return
 
     const scope = window as unknown as { adsbygoogle?: unknown[] }
     scope.adsbygoogle = scope.adsbygoogle ?? []
     scope.adsbygoogle.push({})
-  }, [])
+  }, [active])
 
-  if (!ADSENSE_CLIENT_ID) return null
+  if (!active) return null
 
   return (
     <aside aria-label="Advertisement" className={cn(size.height, className)}>

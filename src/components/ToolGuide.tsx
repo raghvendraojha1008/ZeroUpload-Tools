@@ -147,7 +147,7 @@ export function ToolGuide({
         </div>
       </div>
 
-      <SupportBanner category={category} />
+      <SupportBanner category={category} toolId={toolId} />
 
       {toolId && <RelatedTools currentToolId={toolId} category={category} />}
     </section>

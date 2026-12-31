@@ -58,16 +58,25 @@ function escapeHtml(val: string): string {
     .replace(/"/g, '&quot;')
 }
 
+/** Allows safe http(s) URLs (and optional mailto:/tel: links), stripping javascript:/data: vectors. */
+function safeHref(raw: string, allowContactSchemes = false): string {
+  const val = raw.trim()
+  if (!val || /[\s\u0000-\u001F]/.test(val)) return ''
+  if (/^https?:\/\//i.test(val)) return val
+  if (allowContactSchemes && /^(?:mailto:|tel:)/i.test(val)) return val
+  if (/^[a-zA-Z][a-zA-Z\d+.-]*:/.test(val)) return ''
+  return `https://${val}`
+}
+
 /**
  * Generates clean Outlook & Gmail compatible table-based HTML signature
  * with zero promotional footers, tracking pixels, or branding watermarks.
  */
 export function buildSignatureHtml(p: SignatureProfile): string {
   const accent = /^#[0-9a-fA-F]{3,6}$/.test(p.accentHex.trim()) ? p.accentHex.trim() : '#0f766e'
-  const cleanSiteHref =
-    p.website.trim() && !/^https?:\/\//i.test(p.website.trim())
-      ? `https://${p.website.trim()}`
-      : p.website.trim()
+  const cleanSiteHref = safeHref(p.website, false)
+  const cleanAvatarUrl = safeHref(p.avatarUrl, false)
+  const cleanCtaUrl = safeHref(p.ctaUrl, true)
 
   const contactBits: string[] = []
   if (p.email.trim()) {
@@ -85,8 +94,8 @@ export function buildSignatureHtml(p: SignatureProfile): string {
     )
   }
 
-  const avatarCell = p.avatarUrl.trim()
-    ? `<td valign="top" style="padding-right:14px;"><img src="${escapeHtml(p.avatarUrl.trim())}" width="64" height="64" alt="${escapeHtml(p.fullName || 'Avatar')}" style="display:block;border-radius:${p.template === 'compact' ? '50%' : '8px'};border:2px solid ${accent};object-fit:cover;" /></td>`
+  const avatarCell = cleanAvatarUrl
+    ? `<td valign="top" style="padding-right:14px;"><img src="${escapeHtml(cleanAvatarUrl)}" width="64" height="64" alt="${escapeHtml(p.fullName || 'Avatar')}" style="display:block;border-radius:${p.template === 'compact' ? '50%' : '8px'};border:2px solid ${accent};object-fit:cover;" /></td>`
     : ''
 
   const borderStyle =
@@ -97,8 +106,8 @@ export function buildSignatureHtml(p: SignatureProfile): string {
         : `border-left:3px solid ${accent};padding-left:14px;`
 
   const ctaRow =
-    p.ctaLabel.trim() && p.ctaUrl.trim()
-      ? `<tr><td style="padding-top:8px;"><a href="${escapeHtml(p.ctaUrl.trim())}" style="display:inline-block;background-color:${accent};color:#ffffff;font-size:12px;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:5px;">${escapeHtml(p.ctaLabel.trim())}</a></td></tr>`
+    p.ctaLabel.trim() && cleanCtaUrl
+      ? `<tr><td style="padding-top:8px;"><a href="${escapeHtml(cleanCtaUrl)}" style="display:inline-block;background-color:${accent};color:#ffffff;font-size:12px;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:5px;">${escapeHtml(p.ctaLabel.trim())}</a></td></tr>`
       : ''
 
   const disclaimerRow = p.disclaimer.trim()

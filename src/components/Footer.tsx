@@ -2,7 +2,25 @@ import { Link } from 'react-router-dom'
 import { TOOLS } from '../lib/tools'
 import { Logo } from './Logo'
 
+const POPULAR_TOOL_IDS = [
+  'dpdp-ready',
+  'pii-shield',
+  'pdf-toolkit',
+  'pdf-table-to-csv',
+  'invoice-generator',
+  'gst-vat-calculator',
+  'mcp-config-generator',
+  'static-qr-studio',
+  'ats-resume-builder',
+  'accessibility-auditor',
+] as const
+
 export function Footer() {
+  const byId = new Map(TOOLS.map((t) => [t.id, t]))
+  const popularTools = POPULAR_TOOL_IDS.map((id) => byId.get(id)).filter(
+    (t): t is NonNullable<typeof t> => Boolean(t),
+  )
+
   return (
     <footer className="mt-20 border-t border-slate-200 dark:border-slate-800">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 sm:px-6 md:flex-row md:items-start md:justify-between">
@@ -16,13 +34,13 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="flex gap-12 text-[13px]">
+        <div className="grid grid-cols-2 gap-8 text-[13px] sm:grid-cols-4 sm:gap-10">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
-              Tools
+              Popular Tools
             </p>
             <ul className="mt-3 space-y-2">
-              {TOOLS.map((tool) => (
+              {popularTools.map((tool) => (
                 <li key={tool.id}>
                   <Link
                     to={tool.href}
@@ -35,9 +53,9 @@ export function Footer() {
               <li>
                 <Link
                   to="/"
-                  className="text-slate-600 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
+                  className="font-medium text-indigo-600 transition hover:text-indigo-500 dark:text-cyan-400 dark:hover:text-cyan-300"
                 >
-                  All tools
+                  All {TOOLS.length} tools →
                 </Link>
               </li>
             </ul>

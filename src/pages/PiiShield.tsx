@@ -17,6 +17,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs'
 import { CopyButton } from '../components/CopyButton'
 import { JsonLd } from '../components/FaqAccordion'
 import { Panel } from '../components/Panel'
+import { PipelineBar } from '../components/PipelineBar'
 import { StatStrip } from '../components/StatStrip'
 import { StepRoadmap } from '../components/StepRoadmap'
 import { ToolGuide, buildAppSchema, buildFaqSchema } from '../components/ToolGuide'
@@ -44,7 +45,7 @@ const APP_SCHEMA = buildAppSchema({
   description:
     'Free 100% local PII redaction portal for India & global compliance. Detect and scrub Aadhaar, PAN, GSTIN, IFSC, UPI, cards, phones, and emails with SHA-256 redaction proof.',
   features: [
-    'Auto-detect Aadhaar, PAN, GSTIN, IFSC, UPI, Luhn-checked cards, phones, emails & IPv4',
+    'Auto-detect Aadhaar (Verhoeff), PAN, GSTIN, IFSC, UPI, cards, Indian/E.164 phones, emails, US SSN & IBAN',
     'Three redaction modes: [LABEL], Partial Mask, and Solid Block',
     'Cryptographic SHA-256 Redaction Proof Certificate (printable PDF & JSON)',
     'Custom client/patient term masking with zero server uploads',
@@ -462,6 +463,16 @@ export function PiiShield() {
                   >
                     Open Proof Certificate <ArrowRight className="size-3" />
                   </button>
+                </div>
+              )}
+              {scrubResult.sanitized.trim() && (
+                <div className="mt-3">
+                  <PipelineBar
+                    targets={[
+                      { label: 'Reversible Prompt Vault', to: '/tools/prompt-pii-vault', payload: scrubResult.sanitized },
+                      { label: 'Markdown to Clean PDF', to: '/tools/markdown-to-pdf', payload: scrubResult.sanitized },
+                    ]}
+                  />
                 </div>
               )}
             </Panel>

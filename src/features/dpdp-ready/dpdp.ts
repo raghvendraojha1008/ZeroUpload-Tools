@@ -67,6 +67,46 @@ export const LANG_PACK: Record<
     accept: 'ஏற்கிறேன்',
     reject: 'அவசியமானவை மட்டும்',
   },
+  te: {
+    label: 'తెలుగు',
+    title: 'మీ గోప్యతా ఎంపిక',
+    body: '{brand} మీ డేటాను {purposes} కోసం ఉపయోగిస్తుంది. మా',
+    link: 'గోప్యతా నోటీసు చదవండి',
+    accept: 'అంగీకరించు',
+    reject: 'అవసరమైనవి మాత్రమే',
+  },
+  kn: {
+    label: 'ಕನ್ನಡ',
+    title: 'ನಿಮ್ಮ ಗೌಪ್ಯತಾ ಆಯ್ಕೆ',
+    body: '{brand} ನಿಮ್ಮ ಡೇಟಾವನ್ನು {purposes} ಗಾಗಿ ಬಳಸುತ್ತದೆ. ನಮ್ಮ',
+    link: 'ಗೌಪ್ಯತಾ ಸೂಚನೆಯನ್ನು ಓದಿ',
+    accept: 'ಒಪ್ಪಿಕೊಳ್ಳಿ',
+    reject: 'ಅಗತ್ಯವಿರುವವು ಮಾತ್ರ',
+  },
+  ml: {
+    label: 'മലയാളം',
+    title: 'നിങ്ങളുടെ സ്വകാര്യതാ തിരഞ്ഞെടുപ്പ്',
+    body: '{brand} നിങ്ങളുടെ ഡാറ്റ {purposes} ആവശ്യങ്ങൾക്കായി ഉപയോഗിക്കുന്നു. ഞങ്ങളുടെ',
+    link: 'സ്വകാര്യതാ അറിയിപ്പ് വായിക്കുക',
+    accept: 'അംഗീകരിക്കുക',
+    reject: 'അത്യാവശ്യമുള്ളവ മാത്രം',
+  },
+  gu: {
+    label: 'ગુજરાતી',
+    title: 'તમારી ગોપનીયતા પસંદગી',
+    body: '{brand} તમારા ડેટાનો ઉપયોગ {purposes} માટે કરે છે. અમારી',
+    link: 'ગોપનીયતા સૂચના વાંચો',
+    accept: 'સ્વીકારો',
+    reject: 'માત્ર જરૂરી',
+  },
+  pa: {
+    label: 'ਪੰਜਾਬੀ',
+    title: 'ਤੁਹਾਡੀ ਗੋਪਨੀਯਤਾ ਚੋਣ',
+    body: '{brand} ਤੁਹਾਡੇ ਡੇਟਾ ਦੀ ਵਰਤੋਂ {purposes} ਲਈ ਕਰਦਾ ਹੈ। ਸਾਡੀ',
+    link: 'ਗੋਪਨੀਯਤਾ ਸੂਚਨਾ ਪੜ੍ਹੋ',
+    accept: 'ਮਨਜ਼ੂਰ ਕਰੋ',
+    reject: 'ਸਿਰਫ਼ ਜ਼ਰੂਰੀ',
+  },
 }
 
 export const DATA_FIELD_OPTIONS = [
@@ -87,6 +127,22 @@ export function escHtml(str: string): string {
     .replace(/'/g, '&#39;')
 }
 
+function safeHexColor(val: string, fallback = '#4f46e5'): string {
+  const clean = val.trim()
+  return /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(clean) ? clean : fallback
+}
+
+function safePolicyHref(raw: string): string {
+  const clean = raw.trim()
+  if (!clean || /[\s\u0000-\u001F]/.test(clean)) return '/privacy-policy'
+  if (clean.startsWith('/') || /^https?:\/\//i.test(clean)) return clean
+  return '/privacy-policy'
+}
+
+function safeScriptJson(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, '\\u003c')
+}
+
 export function buildBannerSnippet(input: {
   brand: string
   policy: string
@@ -97,51 +153,88 @@ export function buildBannerSnippet(input: {
   purposes: string
   saveLog: boolean
 }): string {
-  const cfg = JSON.stringify({
+  const accent = safeHexColor(input.accent)
+  const cfg = safeScriptJson({
     brand: input.brand.trim() || 'Our Website',
-    policy: input.policy.trim() || '/privacy-policy',
+    policy: safePolicyHref(input.policy),
     defaultLang: input.defaultLang,
     position: input.position,
-    accent: input.accent,
+    accent,
     switcher: input.switcher,
     purposes: input.purposes.trim() || 'essential features and analytics',
     saveLog: input.saveLog,
   })
-  const dict = JSON.stringify(LANG_PACK)
+  const dict = safeScriptJson(LANG_PACK)
 
-  return `<!-- DPDP Ready Multilingual Consent Banner (cleandevtools.com/tools/dpdp-ready) -->
+  return `<!-- DPDP Ready Multilingual Consent Banner + GA4/Meta Gating (cleandevtools.com/tools/dpdp-ready) -->
+<!-- Optional: Place before gtag.js to deny analytics by default until consent -->
+<!-- <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});</script> -->
 <script>
 (function(){
   var KEY='dpdp_consent_v1',CFG=${cfg},DICT=${dict};
-  try{if(localStorage.getItem(KEY))return;}catch(e){}
   var lang=CFG.defaultLang;
-  var box=document.createElement('div');
-  box.id='dpdp-consent-banner';
-  var isFull=CFG.position==='bottom';
-  box.style.cssText='position:fixed;z-index:99999;font-family:system-ui,sans-serif;background:#fff;color:#0f172a;border:1px solid #cbd5e1;box-shadow:0 12px 32px rgba(15,23,42,.18);padding:14px 16px;font-size:13px;line-height:1.45;'
-    +(isFull?'left:0;right:0;bottom:0;border-radius:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;':'right:16px;bottom:16px;max-width:360px;border-radius:12px;');
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  function save(choice){
-    if(CFG.saveLog){try{localStorage.setItem(KEY,JSON.stringify({choice:choice,lang:lang,ts:new Date().toISOString()}));}catch(e){}}
-    box.remove();
+  function applySignals(choice){
+    var granted=choice==='accepted';
+    if(typeof window.gtag==='function'){
+      window.gtag('consent','update',{
+        analytics_storage:granted?'granted':'denied',
+        ad_storage:granted?'granted':'denied',
+        ad_user_data:granted?'granted':'denied',
+        ad_personalization:granted?'granted':'denied'
+      });
+    }
+    if(typeof window.fbq==='function'){window.fbq('consent',granted?'grant':'revoke');}
     window.dispatchEvent(new CustomEvent('dpdp:consent',{detail:{choice:choice,lang:lang}}));
   }
-  function render(){
-    var t=DICT[lang]||DICT.en;
-    var msg=esc(t.body).replace('{brand}','<strong>'+esc(CFG.brand)+'</strong>').replace('{purposes}',esc(CFG.purposes));
-    var opts=Object.keys(DICT).map(function(k){return '<option value="'+k+'"'+(k===lang?' selected':'')+'>'+DICT[k].label+'</option>';}).join('');
-    box.innerHTML='<div style="flex:1;min-width:220px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;"><strong>'+t.title+'</strong>'
-      +(CFG.switcher?'<select id="dpdp-lang-sel" style="font-size:11px;padding:2px 4px;border:1px solid #cbd5e1;border-radius:6px;">'+opts+'</select>':'')
-      +'</div><div>'+msg+' <a href="'+esc(CFG.policy)+'" style="color:'+CFG.accent+';font-weight:600;">'+t.link+'</a>.</div></div>'
-      +'<div style="display:flex;gap:8px;margin-top:'+(isFull?'0':'10px')+';"><button id="dpdp-reject" style="flex:1;padding:7px 12px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;border-radius:8px;font-weight:600;cursor:pointer;">'+t.reject+'</button>'
-      +'<button id="dpdp-accept" style="flex:1;padding:7px 12px;border:none;background:'+CFG.accent+';color:#fff;border-radius:8px;font-weight:600;cursor:pointer;">'+t.accept+'</button></div>';
-    var sel=box.querySelector('#dpdp-lang-sel');
-    if(sel)sel.onchange=function(){lang=sel.value;render();};
-    box.querySelector('#dpdp-accept').onclick=function(){save('accepted');};
-    box.querySelector('#dpdp-reject').onclick=function(){save('essential_only');};
+  function showManageBtn(){
+    if(!CFG.saveLog||document.getElementById('dpdp-manage-btn'))return;
+    var btn=document.createElement('button');
+    btn.id='dpdp-manage-btn';
+    btn.type='button';
+    btn.textContent='Privacy / Consent';
+    btn.style.cssText='position:fixed;left:12px;bottom:12px;z-index:99998;font-family:system-ui,sans-serif;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;cursor:pointer;box-shadow:0 2px 8px rgba(15,23,42,.12);';
+    btn.onclick=function(){btn.remove();openBanner();};
+    document.body.appendChild(btn);
   }
-  render();
-  document.body.appendChild(box);
+  function openBanner(){
+    if(document.getElementById('dpdp-consent-banner'))return;
+    var box=document.createElement('div');
+    box.id='dpdp-consent-banner';
+    var isFull=CFG.position==='bottom';
+    box.style.cssText='position:fixed;z-index:99999;font-family:system-ui,sans-serif;background:#fff;color:#0f172a;border:1px solid #cbd5e1;box-shadow:0 12px 32px rgba(15,23,42,.18);padding:14px 16px;font-size:13px;line-height:1.45;'
+      +(isFull?'left:0;right:0;bottom:0;border-radius:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;':'right:16px;bottom:16px;max-width:360px;border-radius:12px;');
+    function save(choice){
+      if(CFG.saveLog){try{localStorage.setItem(KEY,JSON.stringify({choice:choice,lang:lang,ts:new Date().toISOString()}));}catch(e){}}
+      box.remove();
+      applySignals(choice);
+      showManageBtn();
+    }
+    function render(){
+      var t=DICT[lang]||DICT.en;
+      var msg=esc(t.body).replace('{brand}','<strong>'+esc(CFG.brand)+'</strong>').replace('{purposes}',esc(CFG.purposes));
+      var opts=Object.keys(DICT).map(function(k){return '<option value="'+k+'"'+(k===lang?' selected':'')+'>'+DICT[k].label+'</option>';}).join('');
+      box.innerHTML='<div style="flex:1;min-width:220px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;"><strong>'+t.title+'</strong>'
+        +(CFG.switcher?'<select id="dpdp-lang-sel" style="font-size:11px;padding:2px 4px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#0f172a;">'+opts+'</select>':'')
+        +'</div><div>'+msg+' <a href="'+esc(CFG.policy)+'" style="color:'+CFG.accent+';font-weight:600;">'+t.link+'</a>.</div></div>'
+        +'<div style="display:flex;gap:8px;margin-top:'+(isFull?'0':'10px')+';"><button id="dpdp-reject" style="flex:1;padding:7px 12px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;border-radius:8px;font-weight:600;cursor:pointer;">'+t.reject+'</button>'
+        +'<button id="dpdp-accept" style="flex:1;padding:7px 12px;border:none;background:'+CFG.accent+';color:#fff;border-radius:8px;font-weight:600;cursor:pointer;">'+t.accept+'</button></div>';
+      var sel=box.querySelector('#dpdp-lang-sel');
+      if(sel)sel.onchange=function(){lang=sel.value;render();};
+      box.querySelector('#dpdp-accept').onclick=function(){save('accepted');};
+      box.querySelector('#dpdp-reject').onclick=function(){save('essential_only');};
+    }
+    render();
+    document.body.appendChild(box);
+  }
+  try{
+    var saved=localStorage.getItem(KEY);
+    if(saved){
+      var parsed=JSON.parse(saved);
+      if(parsed&&parsed.choice){applySignals(parsed.choice);showManageBtn();return;}
+    }
+  }catch(e){}
+  openBanner();
 })();
 </script>`
 }
@@ -249,21 +342,23 @@ export function buildDsrHtmlFile(input: {
   const brand = input.brand.trim() || 'Our Business'
   const target = input.target.trim() || (input.mode === 'whatsapp' ? '919999999999' : 'privacy@example.in')
   const cleanNum = target.replace(/[^0-9]/g, '') || '919999999999'
+  const cleanEmail = target.replace(/[\r\n<>"'&]/g, '')
+  const webhookTarget = safePolicyHref(target)
 
   const submitLogic =
     input.mode === 'mailto'
       ? `const subject = encodeURIComponent("DPDP Request: " + reqType + " (" + name + ")");
       const body = encodeURIComponent("Request Type: " + reqType + "\\nName: " + name + "\\nEmail/Phone: " + contact + "\\nDetails: " + details + "\\nSubmitted: " + new Date().toISOString());
-      window.location.href = "mailto:${escHtml(target)}?subject=" + subject + "&body=" + body;
+      window.location.href = "mailto:" + ${safeScriptJson(cleanEmail)} + "?subject=" + subject + "&body=" + body;
       status.textContent = "Opening your email app with the pre-filled request...";`
       : input.mode === 'whatsapp'
-      ? `const msg = encodeURIComponent("DPDP Data Request - " + ${JSON.stringify(brand)} + "\\nType: " + reqType + "\\nName: " + name + "\\nContact: " + contact + "\\nDetails: " + details);
+      ? `const msg = encodeURIComponent("DPDP Data Request - " + ${safeScriptJson(brand)} + "\\nType: " + reqType + "\\nName: " + name + "\\nContact: " + contact + "\\nDetails: " + details);
       window.open("https://wa.me/${cleanNum}?text=" + msg, "_blank");
       status.textContent = "Opening WhatsApp with your request...";`
-      : `fetch(${JSON.stringify(target)}, {
+      : `fetch(${safeScriptJson(webhookTarget)}, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ business: ${JSON.stringify(brand)}, requestType: reqType, name, contact, details, submittedAt: new Date().toISOString() })
+        body: JSON.stringify({ business: ${safeScriptJson(brand)}, requestType: reqType, name, contact, details, submittedAt: new Date().toISOString() })
       }).then(r => {
         status.textContent = r.ok ? "Request submitted successfully. Save your timestamp for reference." : "Could not submit. Please try again.";
       }).catch(() => { status.textContent = "Network error while sending request."; });`

@@ -7,15 +7,77 @@ interface RelatedToolsProps {
   category?: ToolCategory
 }
 
+const WORKFLOW_NEIGHBORS: Record<string, string[]> = {
+  'dpdp-ready': ['pii-shield', 'contract-scanner', 'db-anonymizer'],
+  'pii-shield': ['dpdp-ready', 'prompt-pii-vault', 'db-anonymizer'],
+  'prompt-pii-vault': ['pii-shield', 'image-redactor', 'llm-token-counter'],
+  'db-anonymizer': ['pii-shield', 'sql-to-json-csv', 'csv-diff-merge'],
+  'image-redactor': ['pii-shield', 'image-optimizer', 'screenshot-beautifier'],
+  'contract-scanner': ['sow-proposal-builder', 'pdf-diff', 'dpdp-ready'],
+  'invoice-generator': ['gst-vat-calculator', 'sow-proposal-builder', 'freelance-fee-calculator'],
+  'gst-vat-calculator': ['gst-rcm-self-invoice', 'invoice-generator', 'roas-rto-calculator'],
+  'gst-rcm-self-invoice': ['gst-irp-debugger', 'eway-bill-checker', 'gst-vat-calculator'],
+  'gst-irp-debugger': ['gst-rcm-self-invoice', 'eway-bill-checker', 'gst-vat-calculator'],
+  'eway-bill-checker': ['gst-irp-debugger', 'gst-rcm-self-invoice', 'csv-column-cleaner'],
+  'sow-proposal-builder': ['invoice-generator', 'freelance-hourly-rate', 'contract-scanner'],
+  'freelance-hourly-rate': ['sow-proposal-builder', 'freelance-fee-calculator', 'gst-vat-calculator'],
+  'roas-rto-calculator': ['omnimargin-calculator', 'gst-vat-calculator', 'invoice-generator'],
+  'omnimargin-calculator': ['roas-rto-calculator', 'gst-vat-calculator', 'freelance-fee-calculator'],
+  'ats-resume-builder': ['ats-resume-matcher', 'resume-bullet-analyzer', 'markdown-to-pdf'],
+  'ats-resume-matcher': ['ats-resume-builder', 'resume-bullet-analyzer', 'pdf-diff'],
+  'resume-bullet-analyzer': ['ats-resume-builder', 'ats-resume-matcher', 'email-signature-builder'],
+  'accessibility-auditor': ['wcag-palette-fixer', 'csp-generator', 'gha-security-auditor'],
+  'wcag-palette-fixer': ['accessibility-auditor', 'svg-optimizer', 'static-qr-studio'],
+  'ios-privacy-manifest': ['deep-link-manifest', 'sbom-viewer', 'gha-security-auditor'],
+  'deep-link-manifest': ['ios-privacy-manifest', 'url-parser', 'csp-generator'],
+  'gha-security-auditor': ['sbom-viewer', 'csp-generator', 'env-converter'],
+  'pdf-toolkit': ['pdf-signer', 'pdf-metadata-scrubber', 'pdf-bates-stamp'],
+  'pdf-signer': ['pdf-toolkit', 'pdf-bates-stamp', 'pdf-metadata-scrubber'],
+  'pdf-metadata-scrubber': ['pdf-toolkit', 'pii-shield', 'pdf-bates-stamp'],
+  'pdf-bates-stamp': ['pdf-toolkit', 'pdf-diff', 'pdf-signer'],
+  'pdf-table-to-csv': ['csv-diff-merge', 'csv-column-cleaner', 'pdf-toolkit'],
+  'mcp-config-generator': ['openapi-to-mcp', 'a2a-agent-card', 'llms-txt-generator'],
+  'openapi-to-mcp': ['mcp-config-generator', 'a2a-agent-card', 'openapi-to-ts'],
+  'a2a-agent-card': ['mcp-config-generator', 'openapi-to-mcp', 'llms-txt-generator'],
+  'llms-txt-generator': ['ai-robots-txt', 'mcp-config-generator', 'a2a-agent-card'],
+  'ai-robots-txt': ['llms-txt-generator', 'csp-generator', 'deep-link-manifest'],
+  'json-to-toon': ['llm-token-counter', 'json-to-csv', 'jsonl-to-csv'],
+  'llm-token-counter': ['json-to-toon', 'prompt-pii-vault', 'jsonl-to-csv'],
+  'static-qr-studio': ['print-sheet-maker', 'svg-optimizer', 'url-parser'],
+  'gif-clip-maker': ['audio-silence-trimmer', 'subtitle-cleaner', 'image-optimizer'],
+  'markdown-to-pdf': ['markdown-table-generator', 'ats-resume-builder', 'pdf-toolkit'],
+  'email-signature-builder': ['static-qr-studio', 'svg-optimizer', 'markdown-to-pdf'],
+}
+
 export function RelatedTools({ currentToolId, category }: RelatedToolsProps) {
-  // Prioritize tools in the same category, followed by other popular utilities
-  const related = TOOLS.filter((tool) => tool.id !== currentToolId)
-    .sort((a, b) => {
-      if (a.category === category && b.category !== category) return -1
-      if (b.category === category && a.category !== category) return 1
-      return 0
-    })
-    .slice(0, 3)
+  const current = TOOLS.find((t) => t.id === currentToolId)
+  const currentTags = new Set(current?.tags ?? [])
+  const explicitIds = WORKFLOW_NEIGHBORS[currentToolId] ?? []
+  const byId = new Map(TOOLS.map((t) => [t.id, t]))
+
+  const chosen: Tool[] = []
+  for (const id of explicitIds) {
+    const t = byId.get(id)
+    if (t && t.id !== currentToolId && !chosen.includes(t)) chosen.push(t)
+  }
+
+  if (chosen.length < 3) {
+    const scored = TOOLS.filter((tool) => tool.id !== currentToolId && !chosen.includes(tool))
+      .map((tool) => {
+        const tagHits = tool.tags.reduce((n, tag) => n + (currentTags.has(tag) ? 1 : 0), 0)
+        const catScore = tool.category === category ? 4 : 0
+        return { tool, score: catScore + tagHits * 3 }
+      })
+      .sort((a, b) => b.score - a.score)
+      .map((entry) => entry.tool)
+
+    for (const tool of scored) {
+      if (chosen.length >= 3) break
+      chosen.push(tool)
+    }
+  }
+
+  const related = chosen.slice(0, 3)
 
   return (
     <div className="mt-14 border-t border-slate-200/80 pt-10 dark:border-slate-800">

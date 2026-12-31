@@ -293,7 +293,7 @@ export function EmailSignatureBuilder() {
                   </div>
                 }
               >
-                <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div className="rounded-xl border border-slate-200 bg-white p-6 text-slate-900 shadow-sm dark:border-slate-700">
                   <div dangerouslySetInnerHTML={{ __html: signatureHtml }} />
                 </div>
                 <div className="mt-3 flex flex-wrap justify-between gap-2">

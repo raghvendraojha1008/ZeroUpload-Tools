@@ -22,8 +22,6 @@ export interface ScrubReport {
   style: RedactionStyle
 }
 
-export const RAZORPAY_PAYMENT_URL = ''
-
 function luhnCheck(numStr: string): boolean {
   let sum = 0
   let dbl = false
@@ -97,7 +95,7 @@ export const DETECTORS: DetectorDef[] = [
     label: 'Aadhaar',
     defaultEnabled: true,
     regex: /(?<!\d)[2-9]\d{3}[\s-]?\d{4}[\s-]?\d{4}(?!\d)/g,
-    validate: (m) => m.replace(/\D/g, '').length === 12,
+    validate: (m) => verhoeffCheck(m.replace(/\D/g, '')),
     mask: (m) => `XXXX-XXXX-${m.replace(/\D/g, '').slice(-4)}`,
   },
   {
@@ -143,6 +141,45 @@ export const DETECTORS: DetectorDef[] = [
     mask: (m) => `XXXXXX${m.replace(/\D/g, '').slice(-4)}`,
   },
   {
+    id: 'intl_phone',
+    label: 'Intl Phone (E.164)',
+    defaultEnabled: false,
+    regex: /\+[1-9]\d{0,2}[\s.-]?(?:\(?\d{2,4}\)?[\s.-]?){2,4}\d{2,5}\b/g,
+    validate: (m) => {
+      const digits = m.replace(/\D/g, '')
+      return digits.length >= 8 && digits.length <= 15
+    },
+    mask: (m) => `+XX-XXXXXX${m.replace(/\D/g, '').slice(-4)}`,
+  },
+  {
+    id: 'us_ssn',
+    label: 'US SSN',
+    defaultEnabled: false,
+    regex: /\b(?!000|666|9\d{2})\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b/g,
+    mask: (m) => `XXX-XX-${m.slice(-4)}`,
+  },
+  {
+    id: 'iban',
+    label: 'IBAN',
+    defaultEnabled: false,
+    regex: /\b[A-Z]{2}\d{2}(?:[\s-]?[A-Z0-9]{4}){2,7}(?:[\s-]?[A-Z0-9]{1,4})?\b/g,
+    validate: (m) => {
+      const clean = m.replace(/[^A-Z0-9]/g, '')
+      if (clean.length < 15 || clean.length > 34) return false
+      const rearranged = clean.slice(4) + clean.slice(0, 4)
+      let mod = 0
+      for (const ch of rearranged) {
+        const val = ch >= 'A' && ch <= 'Z' ? String(ch.charCodeAt(0) - 55) : ch
+        for (const d of val) mod = (mod * 10 + Number(d)) % 97
+      }
+      return mod === 1
+    },
+    mask: (m) => {
+      const clean = m.replace(/\s+/g, '')
+      return `${clean.slice(0, 4)}XXXXXXXX${clean.slice(-4)}`
+    },
+  },
+  {
     id: 'ipv4',
     label: 'IPv4',
     defaultEnabled: false,
@@ -160,7 +197,7 @@ Patient: Priya Verma
 Company: Apex Diagnostics Pvt Ltd
 Phone: +91 98765 43210
 Email: priya.verma@example.in
-Aadhaar: 4582 9103 7742
+Aadhaar: 4582 9103 7745
 PAN: ABCDE1234F
 GSTIN: 27ABCDE1234F1Z5
 IFSC: HDFC0001234

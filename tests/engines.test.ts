@@ -72,6 +72,23 @@ import { SAMPLE_RATE_INPUT, calculateTrueFreelanceRate } from '../src/features/f
 import { calculateMixedSlabTaxes } from '../src/features/gst-vat-calculator/taxCalc.ts'
 import { SAMPLE_ROAS_INPUT, calculateRoasAndRto } from '../src/features/roas-rto-calculator/roasMath.ts'
 import { SAMPLE_SIGNATURE_PROFILE, buildSignatureHtml, inlineEmailCss } from '../src/features/email-signature-builder/signature.ts'
+import { LANG_PACK, buildBannerSnippet, buildDsrHtmlFile } from '../src/features/dpdp-ready/dpdp.ts'
+import {
+  buildRcmSelfInvoicePayload,
+  getSampleRcmInput,
+  validateRcmSchemaV12,
+} from '../src/features/gst-rcm-self-invoice/rcmSchema.ts'
+import { SAMPLE_BROKEN_IRP_JSON, diagnoseIrpJson } from '../src/features/gst-irp-debugger/irpCodes.ts'
+import {
+  SAMPLE_EWB_BATCH,
+  auditEwayBillBatch,
+  exportSafeEwbCsv,
+} from '../src/features/eway-bill-checker/ewb.ts'
+import {
+  MONETIZATION_FLAGS,
+  PARTNER_RECOMMENDATIONS,
+  resolveMonetizationState,
+} from '../src/lib/site.ts'
 
 test('cron parser explains and computes upcoming runs', () => {
   const res = explainCron('*/15 * * * *')
@@ -497,7 +514,17 @@ test('pii-shield detects India & global PII without card/aadhaar or gstin/pan co
   assert.equal(res.counts['Email'], 1)
   assert.equal(res.counts['Phone'], 1)
   assert.equal(res.counts['Custom Term'], 1)
-  assert.doesNotMatch(res.sanitized, /4532 0151 1283 0366|4582 9103 7742|ABCDE1234F|okhdfcbank/)
+  assert.doesNotMatch(res.sanitized, /4532 0151 1283 0366|4582 9103 7745|ABCDE1234F|okhdfcbank/)
+})
+
+test('pii-shield rejects 12-digit IDs that fail Aadhaar Verhoeff checksum', () => {
+  const res = scrubComplianceText('Invoice ref: 4582 9103 7742', {
+    enabled: { ...DEFAULT_ENABLED_DETECTORS },
+    style: 'mask',
+    customTerms: '',
+  })
+  assert.equal(res.counts['Aadhaar'] ?? 0, 0)
+  assert.match(res.sanitized, /4582 9103 7742/)
 })
 
 test('pii-shield Verhoeff checksum validates Aadhaar digits accurately', () => {
@@ -697,4 +724,172 @@ test('email-signature-builder emits table signature without watermarks and inlin
   const inlined = inlineEmailCss('<style>.btn{color:#fff;}</style><a class="btn" href="#">Go</a>')
   assert.equal(inlined.rulesInlined, 1)
   assert.match(inlined.html, /style="color:#fff;"/)
+})
+
+test('static-qr-studio and email-signature-builder sanitize untrusted color and URL inputs', () => {
+  const matrix = encodeQrMatrix('https://cleandevtools.com', 'L')
+  const svg = renderQrSvg(matrix, {
+    fgColor: '#000" onload="alert(1)',
+    bgColor: 'javascript:alert(1)',
+  })
+  assert.doesNotMatch(svg, /onload|javascript:/)
+  assert.match(svg, /fill="#0f172a"/)
+
+  const xssSig = buildSignatureHtml({
+    ...SAMPLE_SIGNATURE_PROFILE,
+    avatarUrl: 'javascript:alert(1)',
+    ctaUrl: 'javascript:alert(2)',
+  })
+  assert.doesNotMatch(xssSig, /javascript:/)
+  assert.doesNotMatch(xssSig, /<img /)
+})
+
+test('dpdp-ready banner & DSR generators escape script breakouts and include withdraw + Consent Mode v2', () => {
+  const snippet = buildBannerSnippet({
+    brand: '</script><script>alert(1)</script>',
+    policy: 'javascript:alert(1)',
+    defaultLang: 'en',
+    position: 'bottom-right',
+    accent: '#4f46e5;background:url(x)',
+    switcher: true,
+    purposes: 'analytics',
+    saveLog: true,
+  })
+  assert.doesNotMatch(snippet, /"brand":"<\/script>/)
+  assert.match(snippet, /dpdp-manage-btn/)
+  assert.match(snippet, /gtag\('consent','update'/)
+  assert.match(snippet, /"policy":"\/privacy-policy"/)
+
+  const dsr = buildDsrHtmlFile({
+    brand: 'Acme & Co </script>',
+    mode: 'mailto',
+    target: 'privacy+dpdp@example.in',
+    sla: 'Within 48 hours',
+  })
+  assert.match(dsr, /"privacy\+dpdp@example\.in"/)
+  assert.doesNotMatch(dsr, /"Acme & Co <\/script>"/)
+
+  const webhookDsr = buildDsrHtmlFile({
+    brand: 'Acme',
+    mode: 'webhook',
+    target: 'https://api.example.com/dsr?a=1&b=2',
+    sla: '48h',
+  })
+  assert.match(webhookDsr, /fetch\("https:\/\/api\.example\.com\/dsr\?a=1&b=2"/)
+})
+
+test('dpdp-ready provides 10 Indian languages and pii-shield detects E.164 phone, US SSN, and IBAN', () => {
+  assert.equal(Object.keys(LANG_PACK).length, 10)
+  assert.ok(LANG_PACK.te && LANG_PACK.kn && LANG_PACK.ml && LANG_PACK.gu && LANG_PACK.pa)
+
+  const res = scrubComplianceText(
+    'UK: +44 20 7946 0958 | SSN: 123-45-6789 | IBAN: DE89 3704 0044 0532 0130 00 | InvalidIBAN: DE00 3704 0044 0532 0130 00',
+    {
+      enabled: { ...DEFAULT_ENABLED_DETECTORS, intl_phone: true, us_ssn: true, iban: true },
+      style: 'mask',
+      customTerms: '',
+    },
+  )
+  assert.equal(res.counts['Intl Phone (E.164)'], 1)
+  assert.equal(res.counts['US SSN'], 1)
+  assert.equal(res.counts['IBAN'], 1)
+  assert.match(res.sanitized, /DE00 3704 0044 0532 0130 00/)
+})
+
+test('gst-rcm-self-invoice builds valid Schema v1.2 RCMDOM/RCMIMP JSON and catches state/tax errors', () => {
+  const domPayload = buildRcmSelfInvoicePayload(getSampleRcmInput('RCMDOM'))
+  const domRes = validateRcmSchemaV12(JSON.stringify(domPayload))
+  assert.equal(domRes.validSyntax, true)
+  assert.equal(domRes.issues.filter((i) => i.severity === 'error').length, 0)
+  assert.equal(domRes.summary.version, '1.2')
+  assert.equal(domRes.summary.sellerGstin, 'URP')
+
+  const impPayload = buildRcmSelfInvoicePayload(getSampleRcmInput('RCMIMP'))
+  const impRes = validateRcmSchemaV12(JSON.stringify(impPayload))
+  assert.equal(impRes.issues.filter((i) => i.severity === 'error').length, 0)
+  assert.equal(impRes.summary.supTyp, 'RCMIMP')
+
+  const broken = JSON.stringify({
+    Version: '1.1',
+    TranDtls: { SupTyp: 'RCMIMP', RegRev: 'N' },
+    SellerDtls: { Gstin: '27ABCDE1234F1Z5', Stcd: '27' },
+    BuyerDtls: { Gstin: '27ABCDE1234F1Z5', Stcd: '29', Pos: '27' },
+    ItemList: [{ IsSrvc: 'N', CgstAmt: 90, SgstAmt: 90, IgstAmt: 0 }],
+  })
+  const badRes = validateRcmSchemaV12(broken)
+  assert.ok(badRes.issues.some((i) => i.field === 'Version'))
+  assert.ok(badRes.issues.some((i) => i.field === 'SellerDtls.Gstin'))
+  assert.ok(badRes.issues.some((i) => i.field === 'BuyerDtls.Stcd'))
+})
+
+test('gst-irp-debugger catches IRP 2211, 2195, 2265, 2240, 2172, and 2228 triggers locally', () => {
+  const diag = diagnoseIrpJson(SAMPLE_BROKEN_IRP_JSON)
+  assert.equal(diag.parsedOk, true)
+  const codes = new Set(diag.findings.map((f) => f.code))
+  for (const expected of ['2211', '2195', '2265', '2240', '2172', '2228']) {
+    assert.ok(codes.has(expected), `Expected IRP code ${expected}`)
+  }
+})
+
+test('eway-bill-checker classifies 14-digit EWB, legacy 12-digit EWB, 11-digit cEWB & Excel E+13 damage', () => {
+  const audit = auditEwayBillBatch(SAMPLE_EWB_BATCH)
+  assert.equal(audit.counts.ewb14, 2)
+  assert.equal(audit.counts.ewb12, 1)
+  assert.equal(audit.counts.cewb11, 1)
+  assert.equal(audit.counts.cewb10, 1)
+  assert.equal(audit.counts.excelDamaged, 1)
+  assert.equal(audit.counts.invalid, 1)
+  const csv = exportSafeEwbCsv(audit.rows)
+  assert.match(csv, /=""14100987654321""/)
+})
+
+test('monetization and analytics flags stay strictly dormant by default and activate cleanly via config', () => {
+  assert.deepEqual(MONETIZATION_FLAGS, {
+    adsEnabled: false,
+    analyticsEnabled: false,
+    supportBannerEnabled: false,
+    affiliateCtasEnabled: false,
+    digitalPacksEnabled: false,
+  })
+  assert.equal(Object.keys(PARTNER_RECOMMENDATIONS).length, 5)
+
+  const defaultState = resolveMonetizationState({ category: 'Finance', toolId: 'dpdp-ready' })
+  assert.equal(defaultState.showAds, false)
+  assert.equal(defaultState.analyticsActive, false)
+  assert.equal(defaultState.showSupport, false)
+  assert.equal(defaultState.showPartner, false)
+  assert.equal(defaultState.showPack, false)
+
+  const activeState = resolveMonetizationState({
+    category: 'Finance',
+    toolId: 'dpdp-ready',
+    flags: {
+      adsEnabled: true,
+      analyticsEnabled: true,
+      supportBannerEnabled: true,
+      affiliateCtasEnabled: true,
+      digitalPacksEnabled: true,
+    },
+    adsenseClientId: 'ca-pub-test',
+    gaId: 'G-TEST',
+    supportUrl: 'https://buymeacoffee.com/test',
+    partners: {
+      Finance: { title: 'Test', description: 'Desc', cta: 'Go', url: 'https://example.com/partner' },
+    },
+    packs: {
+      'dpdp-ready': {
+        title: 'DPDP Pack',
+        subtitle: 'Workbook',
+        badge: 'Pro',
+        cta: 'Get',
+        url: 'https://gumroad.com/l/test',
+        priceLabel: '$9',
+      },
+    },
+  })
+  assert.equal(activeState.showAds, true)
+  assert.equal(activeState.analyticsActive, true)
+  assert.equal(activeState.showSupport, true)
+  assert.equal(activeState.showPartner, true)
+  assert.equal(activeState.showPack, true)
 })

@@ -246,6 +246,15 @@ const RoasRtoCalculator = lazy(() =>
 const EmailSignatureBuilder = lazy(() =>
   import('./pages/EmailSignatureBuilder').then((module) => ({ default: module.EmailSignatureBuilder })),
 )
+const GstRcmSelfInvoice = lazy(() =>
+  import('./pages/GstRcmSelfInvoice').then((module) => ({ default: module.GstRcmSelfInvoice })),
+)
+const GstIrpDebugger = lazy(() =>
+  import('./pages/GstIrpDebugger').then((module) => ({ default: module.GstIrpDebugger })),
+)
+const EwayBillChecker = lazy(() =>
+  import('./pages/EwayBillChecker').then((module) => ({ default: module.EwayBillChecker })),
+)
 const PrivacyPolicy = lazy(() =>
   import('./pages/PrivacyPolicy').then((module) => ({ default: module.PrivacyPolicy })),
 )
@@ -879,6 +888,30 @@ export function App() {
             element={
               <Suspense fallback={<RouteFallback />}>
                 <EmailSignatureBuilder />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/gst-rcm-self-invoice"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <GstRcmSelfInvoice />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/gst-irp-debugger"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <GstIrpDebugger />
+              </Suspense>
+            }
+          />
+          <Route
+            path="tools/eway-bill-checker"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <EwayBillChecker />
               </Suspense>
             }
           />

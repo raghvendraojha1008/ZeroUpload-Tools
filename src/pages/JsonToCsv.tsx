@@ -19,7 +19,9 @@ import { AdSlot } from '../components/AdSlot'
 import { CopyButton } from '../components/CopyButton'
 import { FileDropZone } from '../components/FileDropZone'
 import { Panel } from '../components/Panel'
+import { PipelineBar } from '../components/PipelineBar'
 import { StatStrip } from '../components/StatStrip'
+import { StepRoadmap } from '../components/StepRoadmap'
 import { Switch } from '../components/Switch'
 import { ToolHeader } from '../components/ToolHeader'
 import { useToast } from '../components/Toast'
@@ -40,6 +42,7 @@ import {
 import { SAMPLE_JSON } from '../features/json-to-csv/sample'
 import { PAGE_META } from '../lib/pageMeta'
 import { usePageMeta } from '../lib/usePageMeta'
+import { usePersistedState } from '../lib/usePersistedState'
 import { cn } from '../lib/cn'
 
 const DELIMITERS: Array<{ value: Delimiter; label: string }> = [
@@ -52,7 +55,7 @@ export function JsonToCsv() {
   usePageMeta(PAGE_META.jsonToCsv)
 
   const toast = useToast()
-  const [source, setSource] = useState('')
+  const [source, setSource] = usePersistedState('cdt-json-to-csv-v1', '')
   const [fileName, setFileName] = useState<string | null>(null)
   const [readError, setReadError] = useState<string | null>(null)
   const [errorDismissed, setErrorDismissed] = useState(false)
@@ -142,6 +145,22 @@ export function JsonToCsv() {
               value: hasOutput ? sizeLabel : '—',
               icon: HardDrive,
             },
+          ]}
+        />
+
+        <StepRoadmap
+          steps={[
+            { label: 'Paste or Drop JSON', done: source.trim().length > 0, active: !source.trim() },
+            { label: 'Configure Delimiter & Columns', done: hasOutput, active: source.trim().length > 0 && !hasOutput },
+            { label: 'Export CSV or Send Next', done: hasOutput, active: hasOutput },
+          ]}
+        />
+
+        <PipelineBar
+          targets={[
+            { label: 'CSV Column Cleaner', to: '/tools/csv-column-cleaner', payload: csv },
+            { label: 'JSON ↔ TOON', to: '/tools/json-to-toon', payload: source },
+            { label: 'JSON to TypeScript', to: '/tools/json-to-typescript', payload: source },
           ]}
         />
 

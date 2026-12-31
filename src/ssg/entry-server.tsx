@@ -81,6 +81,9 @@ import { FreelanceHourlyRate } from '../pages/FreelanceHourlyRate'
 import { GstVatCalculator } from '../pages/GstVatCalculator'
 import { RoasRtoCalculator } from '../pages/RoasRtoCalculator'
 import { EmailSignatureBuilder } from '../pages/EmailSignatureBuilder'
+import { GstRcmSelfInvoice } from '../pages/GstRcmSelfInvoice'
+import { GstIrpDebugger } from '../pages/GstIrpDebugger'
+import { EwayBillChecker } from '../pages/EwayBillChecker'
 
 const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/', element: <Home /> },
@@ -159,6 +162,9 @@ const ROUTES: Array<{ path: string; element: ReactElement }> = [
   { path: '/tools/gst-vat-calculator', element: <GstVatCalculator /> },
   { path: '/tools/roas-rto-calculator', element: <RoasRtoCalculator /> },
   { path: '/tools/email-signature-builder', element: <EmailSignatureBuilder /> },
+  { path: '/tools/gst-rcm-self-invoice', element: <GstRcmSelfInvoice /> },
+  { path: '/tools/gst-irp-debugger', element: <GstIrpDebugger /> },
+  { path: '/tools/eway-bill-checker', element: <EwayBillChecker /> },
   { path: '/tools/data', element: <CategoryHub category="Data" /> },
   { path: '/tools/security', element: <CategoryHub category="Security" /> },
   { path: '/tools/finance', element: <CategoryHub category="Finance" /> },

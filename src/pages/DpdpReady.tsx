@@ -5,7 +5,9 @@ import { Breadcrumbs } from '../components/Breadcrumbs'
 import { CopyButton } from '../components/CopyButton'
 import { JsonLd } from '../components/FaqAccordion'
 import { Panel } from '../components/Panel'
+import { PipelineBar } from '../components/PipelineBar'
 import { StatStrip } from '../components/StatStrip'
+import { StepRoadmap } from '../components/StepRoadmap'
 import { ToolGuide, buildAppSchema, buildFaqSchema } from '../components/ToolGuide'
 import { ToolHeader } from '../components/ToolHeader'
 import { useToast } from '../components/Toast'
@@ -34,7 +36,7 @@ const APP_SCHEMA = buildAppSchema({
     'Free client-side toolkit for India DPDP Act (2023) technical readiness: 10-point self-audit, multilingual consent banner generator, privacy notice generator, and DSR form generator.',
   features: [
     'Interactive 10-point DPDP readiness score & printable PDF report',
-    'Multilingual consent banner script (English, Hindi, Marathi, Bengali, Tamil)',
+    'Multilingual consent banner script (10 Indian languages + Consent Mode v2)',
     'Publish-ready DPDP privacy notice generator (HTML & Markdown)',
     'Standalone data principal request (DSR) form exporter',
   ],
@@ -43,12 +45,34 @@ const APP_SCHEMA = buildAppSchema({
 const INPUT_CLS =
   'mt-1 w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100'
 
+const STORAGE_KEY = 'cdt-dpdp-ready-v1'
+const MONTH_NAMES = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+]
+
+function getDefaultMonthYear(): string {
+  const now = new Date()
+  return `${MONTH_NAMES[now.getUTCMonth()]} ${now.getUTCFullYear()}`
+}
+
 export function DpdpReady() {
   const toast = useToast()
   usePageMeta(PAGE_META.dpdpReady)
 
   const [tab, setTab] = useState<DpdpTabId>('audit')
   const [daysLeft, setDaysLeft] = useState<number | null>(null)
+  const [hydrated, setHydrated] = useState(false)
   useEffect(() => {
     const target = new Date('2027-05-13T00:00:00+05:30').getTime()
     setDaysLeft(Math.max(0, Math.ceil((target - Date.now()) / (1000 * 60 * 60 * 24))))
@@ -98,6 +122,7 @@ export function DpdpReady() {
     'Responding to customer inquiries, delivering requested services/orders, sending transactional updates, and improving website reliability.',
   )
   const [pnProcessors, setPnProcessors] = useState('Cloudflare, Razorpay, Google Analytics, WhatsApp Business API')
+  const [pnDate, setPnDate] = useState(getDefaultMonthYear)
   const [pnFields, setPnFields] = useState<string[]>([
     'Full name',
     'Phone / WhatsApp number',
@@ -115,9 +140,9 @@ export function DpdpReady() {
       purpose: pnPurpose,
       processors: pnProcessors,
       fields: pnFields,
-      date: 'December 2026',
+      date: pnDate.trim() || getDefaultMonthYear(),
     }),
-    [pnCompany, pnDomain, pnEmail, pnRetention, pnAddress, pnPurpose, pnProcessors, pnFields],
+    [pnCompany, pnDomain, pnEmail, pnRetention, pnAddress, pnPurpose, pnProcessors, pnFields, pnDate],
   )
   const noticeMarkdown = useMemo(() => buildNoticeMarkdown(noticeData), [noticeData])
   const noticeHtml = useMemo(() => buildNoticeHtmlFile(noticeData), [noticeData])
@@ -131,6 +156,103 @@ export function DpdpReady() {
     () => buildDsrHtmlFile({ brand: dsrBrand, mode: dsrMode, target: dsrTarget, sla: dsrSla }),
     [dsrBrand, dsrMode, dsrTarget, dsrSla],
   )
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY)
+      if (saved) {
+        const s = JSON.parse(saved)
+        if (s.checked && typeof s.checked === 'object') setChecked(s.checked)
+        if (typeof s.bnBrand === 'string') setBnBrand(s.bnBrand)
+        if (typeof s.bnPolicy === 'string') setBnPolicy(s.bnPolicy)
+        if (typeof s.bnLang === 'string') {
+          setBnLang(s.bnLang)
+          setBnPreviewLang(s.bnLang)
+        }
+        if (s.bnPos === 'bottom' || s.bnPos === 'bottom-right') setBnPos(s.bnPos)
+        if (typeof s.bnColor === 'string') setBnColor(s.bnColor)
+        if (typeof s.bnSwitcher === 'boolean') setBnSwitcher(s.bnSwitcher)
+        if (typeof s.bnPurposes === 'string') setBnPurposes(s.bnPurposes)
+        if (typeof s.bnLog === 'boolean') setBnLog(s.bnLog)
+        if (typeof s.pnCompany === 'string') setPnCompany(s.pnCompany)
+        if (typeof s.pnDomain === 'string') setPnDomain(s.pnDomain)
+        if (typeof s.pnEmail === 'string') setPnEmail(s.pnEmail)
+        if (typeof s.pnRetention === 'string') setPnRetention(s.pnRetention)
+        if (typeof s.pnAddress === 'string') setPnAddress(s.pnAddress)
+        if (typeof s.pnPurpose === 'string') setPnPurpose(s.pnPurpose)
+        if (typeof s.pnProcessors === 'string') setPnProcessors(s.pnProcessors)
+        if (typeof s.pnDate === 'string') setPnDate(s.pnDate)
+        if (Array.isArray(s.pnFields)) setPnFields(s.pnFields)
+        if (typeof s.dsrBrand === 'string') setDsrBrand(s.dsrBrand)
+        if (s.dsrMode === 'mailto' || s.dsrMode === 'whatsapp' || s.dsrMode === 'webhook') setDsrMode(s.dsrMode)
+        if (typeof s.dsrTarget === 'string') setDsrTarget(s.dsrTarget)
+        if (typeof s.dsrSla === 'string') setDsrSla(s.dsrSla)
+      }
+    } catch {
+      // Ignore storage errors
+    } finally {
+      setHydrated(true)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!hydrated) return
+    try {
+      window.localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          checked,
+          bnBrand,
+          bnPolicy,
+          bnLang,
+          bnPos,
+          bnColor,
+          bnSwitcher,
+          bnPurposes,
+          bnLog,
+          pnCompany,
+          pnDomain,
+          pnEmail,
+          pnRetention,
+          pnAddress,
+          pnPurpose,
+          pnProcessors,
+          pnDate,
+          pnFields,
+          dsrBrand,
+          dsrMode,
+          dsrTarget,
+          dsrSla,
+        }),
+      )
+    } catch {
+      // Ignore storage errors
+    }
+  }, [
+    hydrated,
+    checked,
+    bnBrand,
+    bnPolicy,
+    bnLang,
+    bnPos,
+    bnColor,
+    bnSwitcher,
+    bnPurposes,
+    bnLog,
+    pnCompany,
+    pnDomain,
+    pnEmail,
+    pnRetention,
+    pnAddress,
+    pnPurpose,
+    pnProcessors,
+    pnDate,
+    pnFields,
+    dsrBrand,
+    dsrMode,
+    dsrTarget,
+    dsrSla,
+  ])
 
   const pvLang = LANG_PACK[bnPreviewLang] || LANG_PACK.en
 
@@ -153,7 +275,7 @@ export function DpdpReady() {
         highlight="India Compliance Kit"
         description="Prepare technical readiness artifacts for India's DPDP Act (May 13, 2027 deadline): run a 10-point audit, generate a multilingual consent banner script, publish a privacy notice, and export a customer data request form."
         badges={[
-          { icon: ShieldCheck, label: '5 Indian languages' },
+          { icon: ShieldCheck, label: '10 Indian languages' },
           { icon: Lock, label: '100% browser-local' },
         ]}
       />
@@ -164,6 +286,21 @@ export function DpdpReady() {
             { label: 'Readiness Score', value: `${score} / 100`, icon: ShieldCheck, tone: score >= 80 ? 'ok' : undefined },
             { label: 'DPDP Deadline', value: daysLeft !== null ? `${daysLeft} days left` : 'May 13, 2027', icon: Globe },
             { label: 'Privacy', value: 'Zero Uploads', icon: Lock, tone: 'ok' },
+          ]}
+        />
+
+        <StepRoadmap
+          steps={[
+            { label: '10-Point Readiness Audit', done: Object.values(checked).some(Boolean), active: tab === 'audit' },
+            { label: 'Consent Banner & Notice', done: tab === 'dsr', active: tab === 'banner' || tab === 'notice' },
+            { label: 'Export DSR Form', done: false, active: tab === 'dsr' },
+          ]}
+        />
+
+        <PipelineBar
+          targets={[
+            { label: 'PII Shield Redactor', to: '/tools/pii-shield', payload: noticeMarkdown },
+            { label: 'Markdown to Clean PDF', to: '/tools/markdown-to-pdf', payload: noticeMarkdown },
           ]}
         />
 
@@ -366,7 +503,7 @@ export function DpdpReady() {
                       <div className="mb-1 flex items-center justify-between gap-2">
                         <strong>{pvLang.title}</strong>
                         {bnSwitcher && (
-                          <select value={bnPreviewLang} onChange={(e) => setBnPreviewLang(e.target.value)} className="rounded border border-slate-300 bg-white px-1 py-0.5 text-[10px]">
+                          <select value={bnPreviewLang} onChange={(e) => setBnPreviewLang(e.target.value)} className="rounded border border-slate-300 bg-white px-1 py-0.5 text-[10px] text-slate-900">
                             {Object.entries(LANG_PACK).map(([code, obj]) => (
                               <option key={code} value={code}>
                                 {obj.label}
@@ -422,10 +559,16 @@ export function DpdpReady() {
                     <input value={pnRetention} onChange={(e) => setPnRetention(e.target.value)} className={INPUT_CLS} />
                   </div>
                 </div>
-                <div>
-                  <label className="text-[10px] font-medium uppercase text-slate-500">Business Address / City</label>
-                  <input value={pnAddress} onChange={(e) => setPnAddress(e.target.value)} className={INPUT_CLS} />
-                </div>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div>
+                      <label className="text-[10px] font-medium uppercase text-slate-500">Business Address / City</label>
+                      <input value={pnAddress} onChange={(e) => setPnAddress(e.target.value)} className={INPUT_CLS} />
+                    </div>
+                    <div>
+                      <label className="text-[10px] font-medium uppercase text-slate-500">Effective Date</label>
+                      <input value={pnDate} onChange={(e) => setPnDate(e.target.value)} className={INPUT_CLS} />
+                    </div>
+                  </div>
                 <div>
                   <div className="text-[10px] font-medium uppercase text-slate-500">Personal Data Collected</div>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">

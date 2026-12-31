@@ -60,7 +60,7 @@ export function AccessibilityAuditor() {
     standard: 'EAA (EN 301 549 / WCAG 2.2 AA)',
     conformance: 'Partially Conformant',
     knownLimitations: '',
-    dateIso: '2026-12-26',
+    dateIso: new Date().toISOString().slice(0, 10),
   })
 
   const hasHtml = html.trim().length > 0

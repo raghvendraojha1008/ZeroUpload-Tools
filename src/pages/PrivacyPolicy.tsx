@@ -57,13 +57,13 @@ export function PrivacyPolicy() {
           <section className="space-y-3">
             <h2 className="flex items-center gap-2 text-lg font-semibold text-slate-900 dark:text-slate-100">
               <Cookie className="size-5 text-indigo-500" />
-              3. Cookies & Advertising Partners
+              3. Analytics, Cookies &amp; Advertising Partners
             </h2>
             <p>
-              To keep our tools 100% free forever without subscriptions or paywalls, we may display third-party advertisements (such as Google AdSense). Third-party advertising vendors, including Google, use cookies to serve ads based on prior visits to this or other websites.
+              CleanDevTools currently operates with <strong>zero live advertising trackers</strong>. If privacy-safe aggregate analytics (such as Cloudflare Web Analytics or consent-gated Google Analytics) or Google AdSense are enabled in the future to sustain free hosting, third-party vendors may set standard measurement cookies only when permitted by your browser consent setting.
             </p>
             <p>
-              Google's use of advertising cookies enables it and its partners to serve ads based on your visit to our site and/or other sites on the Internet. Users may opt out of personalized advertising by visiting{' '}
+              Users can always opt out of personalized advertising by visiting{' '}
               <a
                 href="https://www.google.com/settings/ads"
                 target="_blank"
@@ -77,10 +77,10 @@ export function PrivacyPolicy() {
 
           <section className="space-y-3">
             <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-              4. Local Storage
+              4. Browser-Local Storage
             </h2>
             <p>
-              We use standard browser <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-slate-200">localStorage</code> exclusively to remember your UI theme preference (dark mode vs. light mode). No personal data or tracking identifiers are stored.
+              We use browser <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-slate-200">localStorage</code> strictly on your own device to remember your light/dark theme (<code className="font-mono text-xs">zu-theme</code>), recently opened tools (<code className="font-mono text-xs">cdt-recent-tools</code>), and optional unsaved tool drafts (<code className="font-mono text-xs">cdt-*</code>). Nothing saved in <code className="font-mono text-xs">localStorage</code> is transmitted to any server, and clicking <strong>Start Over</strong> on any tool clears saved drafts immediately.
             </p>
           </section>
 

@@ -786,6 +786,36 @@ export const TOOLS: Tool[] = [
     icon: Mail,
     tags: ['email signature', 'outlook', 'gmail', 'css inliner', 'html email', 'no watermark'],
   },
+  {
+    id: 'gst-rcm-self-invoice',
+    name: 'GST RCM Self-Invoice JSON (v1.2)',
+    description:
+      'Build and validate Jan 2027 NIC e-Invoice Schema v1.2 payloads for RCMDOM domestic URP supplies and RCMIMP service imports locally.',
+    href: '/tools/gst-rcm-self-invoice',
+    category: 'Finance',
+    icon: ReceiptText,
+    tags: ['gst', 'rcmdom', 'rcmimp', 'schema 1.2', 'self invoice', 'einvoice', 'urp', '2027'],
+  },
+  {
+    id: 'gst-irp-debugger',
+    name: 'GST IRP e-Invoice Rejection Debugger',
+    description:
+      'Look up NIC IRP error codes (2150, 2172, 2211, 2265, 3028, 3043) and audit e-Invoice JSON payloads locally to spot failing fields.',
+    href: '/tools/gst-irp-debugger',
+    category: 'Finance',
+    icon: ShieldAlert,
+    tags: ['gst', 'irp', 'einvoice', 'error code', '2172', '2265', '2150', 'debugger'],
+  },
+  {
+    id: 'eway-bill-checker',
+    name: '14-Digit E-Way Bill & cEWB Validator',
+    description:
+      'Audit 14-digit EWB and 11-digit cEWB batches locally, flag Excel scientific-notation corruption, and export text-safe CSVs.',
+    href: '/tools/eway-bill-checker',
+    category: 'Finance',
+    icon: FileCheck2,
+    tags: ['eway bill', 'ewb', 'cewb', '14 digit', 'gst', 'excel', 'csv', 'logistics'],
+  },
 ]
 
 export function matchesTool(tool: Tool, query: string): boolean {
