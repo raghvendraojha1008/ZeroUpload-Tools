@@ -119,6 +119,16 @@ export function Footer() {
                   Terms of service
                 </Link>
               </li>
+              <li>
+                <a
+                  href="https://ledgerlint.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-emerald-700 transition hover:underline dark:text-emerald-400"
+                >
+                  LedgerLint (GST Tools) ↗
+                </a>
+              </li>
             </ul>
           </div>
         </div>

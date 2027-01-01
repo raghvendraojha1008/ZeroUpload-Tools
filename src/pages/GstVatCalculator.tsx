@@ -357,6 +357,19 @@ export function GstVatCalculator() {
         ) : null}
       </div>
 
+      <p className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-xs text-emerald-950 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200">
+        <strong>Need India GST e-Invoice tools?</strong> Use our free companion site{' '}
+        <a
+          href="https://ledgerlint.in/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-emerald-800 underline hover:text-emerald-900 dark:text-emerald-300"
+        >
+          LedgerLint
+        </a>{' '}
+        to validate <code>RCMDOM</code>/<code>RCMIMP</code> Schema v1.2 JSON, debug IRP rejection codes, and check 14-digit E-Way Bills locally.
+      </p>
+
       <ToolGuide
         howToTitle="How to Calculate Mixed-Slab GST/VAT & Bank Cash After TDS"
         howToIntro="Compute reverse tax-inclusive splits and statutory TDS base deductions accurately."
